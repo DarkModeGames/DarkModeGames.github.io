@@ -698,6 +698,18 @@ Parameter:
     value:  # Menu
 ```
 
+<a id="open_waypoints"></a>
+## open_waypoints
+
+No parameters. Opens the waypoint list for the caller's player (the target's player, when the caller is not a player): the map page, paged over every map with a waypoint that player has found. Choosing a waypoint opens its menu, but only while that player stands at a found waypoint (Diablo II style). Put it on a waypoint's prop (its on_interact) so using the waypoint lists where it can take you.
+
+```yaml
+Action:
+  exampleAction:
+    do: open_waypoints
+    parameters: []
+```
+
 <a id="open_options"></a>
 ## open_options
 

@@ -144,6 +144,28 @@ The fields are:
 
 The example co-locates the backing Vector, `townCenterPos`, in the same file. This is the common pattern: keep a waypoint and its position together so they are easy to read and edit. The `townCenter` omits the optional `menu` field, so it offers no interaction options.
 
+### How players find and use waypoints
+
+Waypoints work as in Diablo II:
+
+- **Finding one.** A player finds a waypoint by walking within 128 px (isometric distance) of its `location` on its `map`. A waypoint with no `map` counts on any map. The player sees "Waypoint found: <name>" over their head. Found waypoints are saved with the character, and a client's finds reach the host's save.
+- **The list.** The map page (the map key) lists every found waypoint, paged by map. The [`open_waypoints`](/reference/actions.html#open_waypoints) action opens the same list.
+- **Travel.** Choosing a found waypoint opens its `menu`, with caller = target = the player, but only while the player stands at a found waypoint (within 128 px of one). Anywhere else the map says "Stand at a waypoint to travel." Put the travel itself in the menu's actions (for example `teleport_self_to_vector`, or `change_map_self` for another map).
+
+To make the waypoint itself usable, deploy a targetable actor beside it (a lamp, a shrine) whose `on_interact` runs `open_waypoints`:
+
+```yaml
+Actor:
+  townCenterShrine:
+    name: Waypoint
+    sprite: shrineSprite
+    on_interact: openWaypointsAction
+Action:
+  openWaypointsAction:
+    do: open_waypoints
+    parameters: []
+```
+
 ## Groups: factions and color
 
 A Group is a faction or team. The engine uses a group's color to outline its actors and to identify them in the interface, so players can tell allies from enemies at a glance. Both fields are optional.

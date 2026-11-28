@@ -8,7 +8,7 @@ gamepad) from the options menu.
 ### Movement
 
 - **Right Click** — set a destination; your character paths to it around
-  obstacles.
+  obstacles. On a gamepad, move with the left stick; **B** interacts with your target (see Menus & Views).
 - **W / A / S / D** — move directly in a direction (hold to keep moving).
 - **Arrow Keys** — change your facing direction (bearing).
 - **N** — switch between running and walking. Walking is half pace.
@@ -65,7 +65,10 @@ boss's while you target something else. Each corner holds one.
   (replacing whoever was there); with no target, a click targets the pinned character. Right-click clears it.
   The icons hide with the other HUD buttons (**Show Menu Buttons** in the options menu).
 - **H** — clear every focus corner and start fresh.
-- A pinned character who leaves the world (dies and despawns, or goes where you can't see them) leaves its
+- **Party plates.** A pinned **player** stays in their corner while they are on another map, between a death and
+  their return, and through a change of form. While you can't see them the plate is greyed and names the map they
+  are on. They leave the corner only when they log out (or you clear it).
+- Any other pinned character who leaves the world (dies and despawns, or goes where you can't see them) leaves its
   corner by itself after a couple of seconds.
 
 ### Skills
@@ -82,9 +85,10 @@ boss's while you target something else. Each corner holds one.
 
 ### Menus & Views
 
-- **Enter** — open the selection menu for the current target.
+- **Enter** (**B** on a gamepad) — interact with the current target: talk, trade, loot, use it or attack it. On a
+  gamepad, B also closes a menu; the press that closes one never reopens it.
 - **Backspace** — open the global menu.
-- **M** — toggle the map view.
+- **M** — toggle the map view. It also lists your waypoints (below).
 - **O** — toggle the resources view.
   - **Q / E** (left / right shoulder on a gamepad) — step through the category chips over the list.
   - **/** (**Y** on a gamepad) — search by name. Esc clears the search; a second Esc closes the view.
@@ -96,6 +100,19 @@ boss's while you target something else. Each corner holds one.
   **I** hides or shows the strip. On a gamepad, **Back** enters command mode: **D-pad left/right** pick, **X / A / Y**
   give Attack / Follow / Stay; **Back** or **B** leaves it.
 - **Esc** — close the current menu.
+
+### Waypoints
+
+Waypoints work as in Diablo II. Walk up to one to find it ("Waypoint found"). Use a waypoint (interact with it, or
+open the map while standing at it) to see every waypoint you have found, on every map, and pick one to travel
+there. Travel starts only while you stand at a found waypoint; anywhere else the map says "Stand at a waypoint to
+travel." Found waypoints are saved with your character.
+
+### Sound
+
+The options menu has three volumes: **Master Volume** (everything), **Music & Ambience** (each map's own music and
+background sound) and **Effects Volume** (footsteps, blows, spells and other sounds in the world). Each changes in
+steps of 10% and is saved at once.
 
 ### Typing with a gamepad
 
