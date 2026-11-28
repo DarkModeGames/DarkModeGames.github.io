@@ -152,6 +152,8 @@ Waypoints work as in Diablo II:
 - **The list.** The map page (the map key) lists every found waypoint, paged by map. The [`open_waypoints`](/reference/actions.html#open_waypoints) action opens the same list.
 - **Travel.** Choosing a found waypoint opens its `menu`, with caller = target = the player, but only while the player stands at a found waypoint (within 128 px of one). Anywhere else the map says "Stand at a waypoint to travel." Put the travel itself in the menu's actions (for example `teleport_self_to_vector`, or `change_map_self` for another map).
 
+**Place names.** A Waypoint with no `menu` is a place name, not a travel point. The map page writes its `name` at its `location` once the player has explored the ground there, so the map reads as places rather than a blob. Players never "find" it and cannot travel to it. Map icons grow and shrink as the player zooms the map.
+
 To make the waypoint itself usable, deploy a targetable actor beside it (a lamp, a shrine) whose `on_interact` runs `open_waypoints`:
 
 ```yaml
