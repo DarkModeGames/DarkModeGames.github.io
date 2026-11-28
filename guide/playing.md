@@ -46,7 +46,7 @@ gamepad) from the options menu.
 - **C** — cycle to the next target group.
 - **Z** — cycle to the previous target group.
 - **Click a group's icon** (the row above the target plate) — Tab, E and Q then pick only from that group. Click
-  **All** at the front of the row, or the group's icon again, to pick from everyone again.
+  the **circle** at the front of the row, or the group's icon again, to pick from everyone again.
 - **X** — target yourself.
 - **Esc** — clear the current target.
 - **Click the icon on a plate** — interact with that character, as **Enter** does with a target: you walk up to
