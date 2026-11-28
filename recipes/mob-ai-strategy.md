@@ -193,6 +193,8 @@ Players need `group: playersGroup` and `isPlayerResource` set to `1` by a
   goal fails and the monster looks again.
 - `$distance_to_target` is in isometric pixels, so 360 reaches 360 px sideways but only 180 px up or down the
   screen. See [Distances and sizes](/reference/units.html).
+- `move_to_target` stops as soon as the two bases touch, not on the target's centre. The 40 px melee check fits two
+  16 px bases (they touch at 36 px); for a bigger monster or target, also accept `$touching_target == 1`.
 - After the evade ends, a player still in sight is picked up again. To make a monster commit only to close
   players, keep an "aware" resource that turns on when a player comes within a short distance or the monster is
   hit, and give the acquire action an `if` on it.

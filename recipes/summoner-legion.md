@@ -143,6 +143,8 @@ the necromancer's [skills](/manual/guides/add-skills.html).
 
 **Gotchas.**
 
+- `move_to_target` stops as soon as the two bases touch. The 40 px reach fits a 16 px skeleton and a 16 px foe (they
+  touch at 36 px); against a bigger foe, also accept `$touching_target == 1` in the reach check.
 - The skeleton is raised 40 px behind the necromancer (`radial: 180`), close to its place in the column, so it
   falls in without a long walk.
 - `target_master_target` never hands a skeleton itself as a target, so a necromancer who clicks on her own

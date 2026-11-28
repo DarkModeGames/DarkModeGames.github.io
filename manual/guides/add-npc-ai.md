@@ -54,6 +54,7 @@ Condition:
 
 - `has_target` and `distance_to_target` are built-in values every actor has.
 - `distance_to_target` is in pixels on the isometric ground, measured centre to centre. Vertical distance counts double. See [Distances and sizes](/reference/units.html).
+- `move_to_target` stops as soon as the two bases touch, not on the target's centre. A melee reach check must be at least that wide (two 16 px bases touch at 36 px), or also accept `$touching_target == 1`.
 
 ## A monster that hunts players
 

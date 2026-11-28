@@ -97,6 +97,7 @@ Some operands reference built-in measures rather than resources you defined. The
 - `distance_to_target` — the distance to the actor's current target in pixels on the isometric ground, or `0` if there is no target. Vertical distance counts double (the same ellipse as sight and bases): 100 px above reads `200`, 100 px beside reads `100`. The value keeps its fraction; dice round the final result.
 - `distance_to_destination` — the distance to the actor's destination, in pixels on the same ellipse as `distance_to_target`.
 - `distance_to_home` — the distance to where the actor spawned (its Deployment, or where it was spawned), on the same ellipse; a very large number on another map. `move_home_self` walks it back.
+- `touching_target` — `1` while the actor's base touches its target's base (where `move_to_target` stops), otherwise `0`. Use it as "close enough" after a `move_to_target`: a fixed distance smaller than the two bases can never be reached.
 - `auto_interacting` — `1` while the actor is auto-interacting (repeating its `auto_interact` skill on a target), otherwise `0`. A `reaction` can check `$auto_interacting == 0` so it never switches what the player is already doing.
 - `moving` — `1` while the actor is moving, for any reason, otherwise `0`. A `reaction` can check `$moving == 0` so it never stops a player who is walking away.
 - `is_target` — `1` when the *target* is the *caller's* current target, otherwise `0`. Read it as `@is_target`: like `mine` it relates the two actors, so `$is_target` is always `0`. In a `reaction` it answers "is the one who acted on me the one I'm fighting?".
@@ -182,7 +183,7 @@ Behavior:
     action: pursueAction
 ```
 
-`patrolBehavior` patrols **until** the actor has a target. `followBehavior` pursues **until** the target is within 32 px (`$distance_to_target <= 32`, about one tile across). See [Add NPC AI](/manual/guides/add-npc-ai.html) for how behaviors combine into a [strategy](/manual/getting-started/glossary.html).
+`patrolBehavior` patrols **until** the actor has a target. `followBehavior` pursues **until** the two actors' bases touch (`$touching_target == 1`, where `move_to_target` stops). See [Add NPC AI](/manual/guides/add-npc-ai.html) for how behaviors combine into a [strategy](/manual/getting-started/glossary.html).
 
 ## The example Conditions at a glance
 
@@ -193,7 +194,7 @@ The example campaign defines these Conditions:
 | `isDead` | `$health <= 0` | my health is at or below zero (for a trigger on my own health) |
 | `isHurt` | `$health < 20` | my health is below twenty |
 | `hasTarget` | `$has_target = 1` | I have a target |
-| `isCloseToTarget` | `$distance_to_target <= 32` | my target is within 32 px (about one tile across) |
+| `isCloseToTarget` | `$touching_target == 1` | my base touches my target's (where `move_to_target` stops) |
 | `isAtDestination` | `$distance_to_destination < 1` | I have reached my destination |
 
 Use these as templates: change the operand key, operator, and right-hand value to ask your own question.

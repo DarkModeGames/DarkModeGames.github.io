@@ -634,7 +634,7 @@ Parameter:
 <a id="move_to_target"></a>
 ## move_to_target
 
-Sets caller's destination to target actor's position. No parameters required.
+Walks the caller toward the target and stops as soon as their bases touch (base to base, the reach of interact and auto_interact), not on the target's centre. Already touching: no move. No parameters required.
 
 ```yaml
 Action:

@@ -38,13 +38,15 @@ gamepad) from the options menu.
 - **Alt (hold)** — outline everything you can target nearby, like Diablo's Alt. On a gamepad: the Share / capture
   button (rebind it in the gamepad menu).
 - **Tab** — cycle to the next target (nearest first, then each one in view in turn).
-- **`` ` `` (Grave)** — move to the current target.
+- **`` ` `` (Grave)** — walk to the current target, stopping when you reach it.
 - **V** — follow the current target. Your character keeps walking after it and waits when close. Press
   **V** again, move, or change target to stop.
 - **E** — select the nearest target.
 - **Q** — cycle to the previous target.
 - **C** — cycle to the next target group.
 - **Z** — cycle to the previous target group.
+- **Click a group's icon** (the row above the target plate) — Tab, E and Q then pick only from that group. Click
+  **All** at the front of the row, or the group's icon again, to pick from everyone again.
 - **X** — target yourself.
 - **Esc** — clear the current target.
 - **Click the icon on a plate** — interact with that character, as **Enter** does with a target: you walk up to
