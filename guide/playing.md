@@ -8,7 +8,7 @@ gamepad) from the options menu.
 ### Movement
 
 - **Right Click** — set a destination; your character paths to it around
-  obstacles. On a gamepad, move with the left stick; **B** interacts with your target (see Menus & Views).
+  obstacles. On a gamepad, move with the left stick (see Gamepad below).
 - **W / A / S / D** — move directly in a direction (hold to keep moving).
 - **Arrow Keys** — change your facing direction (bearing).
 - **N** — switch between running and walking. Walking is half pace.
@@ -85,8 +85,7 @@ boss's while you target something else. Each corner holds one.
 
 ### Menus & Views
 
-- **Enter** (**B** on a gamepad) — interact with the current target: talk, trade, loot, use it or attack it. On a
-  gamepad, B also closes a menu; the press that closes one never reopens it.
+- **Enter** (**A** on a gamepad) — interact with the current target: talk, trade, loot, use it or attack it.
 - **Backspace** — open the global menu.
 - **M** — toggle the map view. It also lists your waypoints (below).
 - **O** — toggle the resources view.
@@ -100,6 +99,24 @@ boss's while you target something else. Each corner holds one.
   **I** hides or shows the strip. On a gamepad, **Back** enters command mode: **D-pad left/right** pick, **X / A / Y**
   give Attack / Follow / Stay; **Back** or **B** leaves it.
 - **Esc** — close the current menu.
+
+### Gamepad
+
+The gamepad defaults follow Final Fantasy XIV's controller layout, adapted. Every button can be rebound in the
+options menu.
+
+- **Left stick** — move. **L3** — switch between walking and running. **Right stick** — look; **R3** recentres the
+  camera, **LB + R3** locks it.
+- **A** — interact with your target (talk, loot, use, attack). **B** — clear your target; in menus, back.
+- **Skills (the cross hotbar)** — hold **LT**, then press **D-pad left / up / right / down** for skills 1–4 or
+  **X / Y / B / A** for skills 5–8. Hold **RT** and press **D-pad left** for skill 9.
+- **D-pad left / right** — previous / next target. **D-pad up / down** — next / previous target group. **X** —
+  nearest target. **Y** — walk up to your target.
+- **LB + A** — target yourself. **LB + Y** — follow your target. **LB / RB + D-pad up / down** — pin or recall a
+  focus corner (hold to clear it). **LB + X** — clear every focus corner.
+- **RB + D-pad right / left** — zoom in / out.
+- **Start** — the menu (map, resources, skills, talents, character, quests). **Back** — command your minions.
+  **Share** — hold to outline everything you can target.
 
 ### Waypoints
 
