@@ -80,7 +80,7 @@ Add the Timer to the player Actor's `timers` in the test copy only, run it headl
 real action, with only the setup faked, means the test breaks when the real chain breaks.
 
 - Test each branch: run once where the purchase should work and once where each check should refuse it.
-- Built-in values work in messages too: `{{$speed}}` or `{{$my_measure}}` in an `echo_self` message prints the
+- Built-in values work in messages too: {% raw %}`{{$speed}}` or `{{$my_measure}}`{% endraw %} in an `echo_self` message prints the
   current value.
 - Keep the scripts that build these test copies (unzip, patch, re-zip) beside your campaign so you can rerun them
   after every change.
