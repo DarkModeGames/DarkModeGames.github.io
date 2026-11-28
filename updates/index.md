@@ -5,6 +5,29 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v0.418 — Waypoints, gamepads and a clearer map (still beta)
+
+### For players
+- **Volume controls.** Options sets the master volume, music and ambience, and effects.
+- **Gamepad defaults like FFXIV.** Hold a trigger to open a cross hotbar of skills. B talks to and opens things;
+  each button does everything bound to it.
+- **Waypoints you stand at.** Walk up to a lit waypoint to remember it, then use it to travel to any other you've
+  found.
+- **Your explored map is saved when you play as a client.** Before, only the host's was kept.
+- **Party plates.** A player you pin in a focus corner stays there, even on another map.
+- **Place names on the map.** Areas are named on the map page. Names never cover icons or each other; a short line
+  points to a name that had to move. Waypoint icons grow and shrink with the zoom.
+- **Small HUD touches.** The target-group row's "All" is now a circle icon with a tooltip. Plates show crossed swords
+  while you're auto-interacting with that actor. Minion bar icons are smaller.
+- **Fixes.** Enemy attack animations now play for clients. Walking up to a target stops at its edge. The loading
+  screen waits for your own character.
+
+### For campaign makers
+- **`open_waypoints`** opens the waypoint list from any action, for example a lamp you talk to.
+- A Waypoint with no `menu` is a **place name**: it labels the map and can't be travelled to.
+- New page: [Testing your campaign](/manual/guides/testing-your-campaign.html), from `--validate` to scripted
+  two-player tests.
+
 ## v0.410 — An easier map (still beta)
 
 ### For players
