@@ -49,7 +49,7 @@ gamepad) from the options menu.</p>
 <h3>Movement</h3>
 <ul>
 <li><strong>Right Click</strong> — set a destination; your character paths to it around
-  obstacles.</li>
+  obstacles. On a gamepad, move with the left stick (see Gamepad below).</li>
 <li><strong>W / A / S / D</strong> — move directly in a direction (hold to keep moving).</li>
 <li><strong>Arrow Keys</strong> — change your facing direction (bearing).</li>
 <li><strong>N</strong> — switch between running and walking. Walking is half pace.</li>
@@ -79,17 +79,21 @@ gamepad) from the options menu.</p>
 <li><strong>Alt (hold)</strong> — outline everything you can target nearby, like Diablo's Alt. On a gamepad: the Share / capture
   button (rebind it in the gamepad menu).</li>
 <li><strong>Tab</strong> — cycle to the next target (nearest first, then each one in view in turn).</li>
-<li><strong><code>`</code> (Grave)</strong> — move to the current target.</li>
+<li><strong><code>`</code> (Grave)</strong> — walk to the current target, stopping when you reach it.</li>
 <li><strong>V</strong> — follow the current target. Your character keeps walking after it and waits when close. Press
   <strong>V</strong> again, move, or change target to stop.</li>
 <li><strong>E</strong> — select the nearest target.</li>
 <li><strong>Q</strong> — cycle to the previous target.</li>
 <li><strong>C</strong> — cycle to the next target group.</li>
 <li><strong>Z</strong> — cycle to the previous target group.</li>
+<li><strong>Click a group's icon</strong> (the row above the target plate) — Tab, E and Q then pick only from that group. Click
+  the <strong>circle</strong> at the front of the row, or the group's icon again, to pick from everyone again.</li>
 <li><strong>X</strong> — target yourself.</li>
 <li><strong>Esc</strong> — clear the current target.</li>
 <li><strong>Click the icon on a plate</strong> — interact with that character, as <strong>Enter</strong> does with a target: you walk up to
   talk, trade, loot or fight. Works on the target plate and on focus plates.</li>
+<li><strong>Crossed swords on a plate</strong> (amber, beside the small vision icons) — you are auto-attacking or auto-interacting
+  with that character: your plain attack keeps repeating on it.</li>
 <li><strong>Show Outlines button</strong> (bottom of the left-hand HUD buttons, an eye) — hold it down with the mouse to outline
   everything you can target, as holding <strong>Alt</strong> does.</li>
 </ul>
@@ -103,7 +107,10 @@ boss's while you target something else. Each corner holds one.</p>
   (replacing whoever was there); with no target, a click targets the pinned character. Right-click clears it.
   The icons hide with the other HUD buttons (<strong>Show Menu Buttons</strong> in the options menu).</li>
 <li><strong>H</strong> — clear every focus corner and start fresh.</li>
-<li>A pinned character who leaves the world (dies and despawns, or goes where you can't see them) leaves its
+<li><strong>Party plates.</strong> A pinned <strong>player</strong> stays in their corner while they are on another map, between a death and
+  their return, and through a change of form. While you can't see them the plate is greyed and names the map they
+  are on. They leave the corner only when they log out (or you clear it).</li>
+<li>Any other pinned character who leaves the world (dies and despawns, or goes where you can't see them) leaves its
   corner by itself after a couple of seconds.</li>
 </ul>
 <h3>Skills</h3>
@@ -120,9 +127,9 @@ boss's while you target something else. Each corner holds one.</p>
 </ul>
 <h3>Menus &amp; Views</h3>
 <ul>
-<li><strong>Enter</strong> — open the selection menu for the current target.</li>
+<li><strong>Enter</strong> (<strong>A</strong> on a gamepad) — interact with the current target: talk, trade, loot, use it or attack it.</li>
 <li><strong>Backspace</strong> — open the global menu.</li>
-<li><strong>M</strong> — toggle the map view.</li>
+<li><strong>M</strong> — toggle the map view. It also lists your waypoints (below).</li>
 <li><strong>O</strong> — toggle the resources view.</li>
 <li><strong>Q / E</strong> (left / right shoulder on a gamepad) — step through the category chips over the list.</li>
 <li><strong>/</strong> (<strong>Y</strong> on a gamepad) — search by name. Esc clears the search; a second Esc closes the view.</li>
@@ -135,6 +142,32 @@ boss's while you target something else. Each corner holds one.</p>
   give Attack / Follow / Stay; <strong>Back</strong> or <strong>B</strong> leaves it.</li>
 <li><strong>Esc</strong> — close the current menu.</li>
 </ul>
+<h3>Gamepad</h3>
+<p>The gamepad defaults follow Final Fantasy XIV's controller layout, adapted. Every button can be rebound in the
+options menu.</p>
+<ul>
+<li><strong>Left stick</strong> — move. <strong>L3</strong> — switch between walking and running. <strong>Right stick</strong> — look; <strong>R3</strong> recentres the
+  camera, <strong>LB + R3</strong> locks it.</li>
+<li><strong>A</strong> — interact with your target (talk, loot, use, attack). <strong>B</strong> — clear your target; in menus, back.</li>
+<li><strong>Skills (the cross hotbar)</strong> — hold <strong>LT</strong>, then press <strong>D-pad left / up / right / down</strong> for skills 1–4 or
+  <strong>X / Y / B / A</strong> for skills 5–8. Hold <strong>RT</strong> and press <strong>D-pad left</strong> for skill 9.</li>
+<li><strong>D-pad left / right</strong> — previous / next target. <strong>D-pad up / down</strong> — next / previous target group. <strong>X</strong> —
+  nearest target. <strong>Y</strong> — walk up to your target.</li>
+<li><strong>LB + A</strong> — target yourself. <strong>LB + Y</strong> — follow your target. <strong>LB / RB + D-pad up / down</strong> — pin or recall a
+  focus corner (hold to clear it). <strong>LB + X</strong> — clear every focus corner.</li>
+<li><strong>RB + D-pad right / left</strong> — zoom in / out.</li>
+<li><strong>Start</strong> — the menu (map, resources, skills, talents, character, quests). <strong>Back</strong> — command your minions.
+  <strong>Share</strong> — hold to outline everything you can target.</li>
+</ul>
+<h3>Waypoints</h3>
+<p>Waypoints work as in Diablo II. Walk up to one to find it ("Waypoint found"). Use a waypoint (interact with it, or
+open the map while standing at it) to see every waypoint you have found, on every map, and pick one to travel
+there. Travel starts only while you stand at a found waypoint; anywhere else the map says "Stand at a waypoint to
+travel." Found waypoints are saved with your character.</p>
+<h3>Sound</h3>
+<p>The options menu has three volumes: <strong>Master Volume</strong> (everything), <strong>Music &amp; Ambience</strong> (each map's own music and
+background sound) and <strong>Effects Volume</strong> (footsteps, blows, spells and other sounds in the world). Each changes in
+steps of 10% and is saved at once.</p>
 <h3>Typing with a gamepad</h3>
 <p>Chat and the resources search can be typed into with a gamepad alone. When one of them takes the cursor and
 your last press was on a gamepad, an on-screen keyboard opens at the bottom of the screen (at the top if the
@@ -220,7 +253,7 @@ their username and password to join and spawn.</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.410 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.418 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

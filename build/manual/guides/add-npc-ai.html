@@ -88,6 +88,7 @@
 <ul>
 <li><code>has_target</code> and <code>distance_to_target</code> are built-in values every actor has.</li>
 <li><code>distance_to_target</code> is in pixels on the isometric ground, measured centre to centre. Vertical distance counts double. See <a href="/reference/units.html">Distances and sizes</a>.</li>
+<li><code>move_to_target</code> stops as soon as the two bases touch, not on the target's centre. A melee reach check must be at least that wide (two 16 px bases touch at 36 px), or also accept <code>$touching_target == 1</code>.</li>
 </ul>
 <h2>A monster that hunts players</h2>
 <p>This monster waits until a player comes into view, walks up to them, and bites until they fall.</p>
@@ -198,7 +199,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.410 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.418 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

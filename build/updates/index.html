@@ -48,6 +48,30 @@
 <p>Adding a release: copy the most recent <code>## vX.Y — date</code> block to the top and fill in
 grouped bullets in plain language.</p>
 </blockquote>
+<h2>v0.418 — Waypoints, gamepads and a clearer map (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>Volume controls.</strong> Options sets the master volume, music and ambience, and effects.</li>
+<li><strong>Gamepad defaults like FFXIV.</strong> Hold a trigger to open a cross hotbar of skills. B talks to and opens things;
+  each button does everything bound to it.</li>
+<li><strong>Waypoints you stand at.</strong> Walk up to a lit waypoint to remember it, then use it to travel to any other you've
+  found.</li>
+<li><strong>Your explored map is saved when you play as a client.</strong> Before, only the host's was kept.</li>
+<li><strong>Party plates.</strong> A player you pin in a focus corner stays there, even on another map.</li>
+<li><strong>Place names on the map.</strong> Areas are named on the map page. Names never cover icons or each other; a short line
+  points to a name that had to move. Waypoint icons grow and shrink with the zoom.</li>
+<li><strong>Small HUD touches.</strong> The target-group row's "All" is now a circle icon with a tooltip. Plates show crossed swords
+  while you're auto-interacting with that actor. Minion bar icons are smaller.</li>
+<li><strong>Fixes.</strong> Enemy attack animations now play for clients. Walking up to a target stops at its edge. The loading
+  screen waits for your own character.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong><code>open_waypoints</code></strong> opens the waypoint list from any action, for example a lamp you talk to.</li>
+<li>A Waypoint with no <code>menu</code> is a <strong>place name</strong>: it labels the map and can't be travelled to.</li>
+<li>New page: <a href="/manual/guides/testing-your-campaign.html">Testing your campaign</a>, from <code>--validate</code> to scripted
+  two-player tests.</li>
+</ul>
 <h2>v0.410 — An easier map (still beta)</h2>
 <h3>For players</h3>
 <ul>
@@ -238,7 +262,7 @@ documentation site.</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.410 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.418 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

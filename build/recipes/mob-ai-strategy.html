@@ -232,6 +232,8 @@ before we move on", and put the always-running attack last with a goal that is n
   goal fails and the monster looks again.</li>
 <li><code>$distance_to_target</code> is in isometric pixels, so 360 reaches 360 px sideways but only 180 px up or down the
   screen. See <a href="/reference/units.html">Distances and sizes</a>.</li>
+<li><code>move_to_target</code> stops as soon as the two bases touch, not on the target's centre. The 40 px melee check fits two
+  16 px bases (they touch at 36 px); for a bigger monster or target, also accept <code>$touching_target == 1</code>.</li>
 <li>After the evade ends, a player still in sight is picked up again. To make a monster commit only to close
   players, keep an "aware" resource that turns on when a player comes within a short distance or the monster is
   hit, and give the acquire action an <code>if</code> on it.</li>
@@ -242,7 +244,7 @@ before we move on", and put the always-running attack last with a goal that is n
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.410 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.418 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

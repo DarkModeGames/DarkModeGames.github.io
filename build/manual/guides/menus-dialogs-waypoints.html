@@ -156,6 +156,26 @@
 <li><code>description</code> — text shown in the interface.</li>
 </ul>
 <p>The example co-locates the backing Vector, <code>townCenterPos</code>, in the same file. This is the common pattern: keep a waypoint and its position together so they are easy to read and edit. The <code>townCenter</code> omits the optional <code>menu</code> field, so it offers no interaction options.</p>
+<h3>How players find and use waypoints</h3>
+<p>Waypoints work as in Diablo II:</p>
+<ul>
+<li><strong>Finding one.</strong> A player finds a waypoint by walking within 128 px (isometric distance) of its <code>location</code> on its <code>map</code>. A waypoint with no <code>map</code> counts on any map. The player sees "Waypoint found: <name>" over their head. Found waypoints are saved with the character, and a client's finds reach the host's save.</li>
+<li><strong>The list.</strong> The map page (the map key) lists every found waypoint, paged by map. The <a href="/reference/actions.html#open_waypoints"><code>open_waypoints</code></a> action opens the same list.</li>
+<li><strong>Travel.</strong> Choosing a found waypoint opens its <code>menu</code>, with caller = target = the player, but only while the player stands at a found waypoint (within 128 px of one). Anywhere else the map says "Stand at a waypoint to travel." Put the travel itself in the menu's actions (for example <code>teleport_self_to_vector</code>, or <code>change_map_self</code> for another map).</li>
+</ul>
+<p><strong>Place names.</strong> A Waypoint with no <code>menu</code> is a place name, not a travel point. The map page writes its <code>name</code> at its <code>location</code> once the player has explored the ground there, so the map reads as places rather than a blob. Players never "find" it and cannot travel to it. Map icons grow and shrink as the player zooms the map.</p>
+<p>To make the waypoint itself usable, deploy a targetable actor beside it (a lamp, a shrine) whose <code>on_interact</code> runs <code>open_waypoints</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">Actor</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">townCenterShrine</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Waypoint</span>
+<span class="w">    </span><span class="nt">sprite</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shrineSprite</span>
+<span class="w">    </span><span class="nt">on_interact</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openWaypointsAction</span>
+<span class="nt">Action</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">openWaypointsAction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">open_waypoints</span>
+<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+</code></pre></div>
+
 <h2>Groups: factions and color</h2>
 <p>A Group is a faction or team. The engine uses a group's color to outline its actors and to identify them in the interface, so players can tell allies from enemies at a glance. Both fields are optional.</p>
 <p>The example defines three groups.</p>
@@ -203,7 +223,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.410 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.418 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

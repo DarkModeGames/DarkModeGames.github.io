@@ -181,6 +181,8 @@ the necromancer's <a href="/manual/guides/add-skills.html">skills</a>.</p>
 <p><strong>Entities used.</strong> <a href="/reference/entities.html#action"><code>Action</code></a>, <a href="/reference/entities.html#actor"><code>Actor</code></a>, <a href="/reference/entities.html#behavior"><code>Behavior</code></a>, <a href="/reference/entities.html#condition"><code>Condition</code></a>, <a href="/reference/entities.html#parameter"><code>Parameter</code></a>, <a href="/reference/entities.html#resource"><code>Resource</code></a>, <a href="/reference/entities.html#strategy"><code>Strategy</code></a></p>
 <p><strong>Gotchas.</strong></p>
 <ul>
+<li><code>move_to_target</code> stops as soon as the two bases touch. The 40 px reach fits a 16 px skeleton and a 16 px foe (they
+  touch at 36 px); against a bigger foe, also accept <code>$touching_target == 1</code> in the reach check.</li>
 <li>The skeleton is raised 40 px behind the necromancer (<code>radial: 180</code>), close to its place in the column, so it
   falls in without a long walk.</li>
 <li><code>target_master_target</code> never hands a skeleton itself as a target, so a necromancer who clicks on her own
@@ -198,7 +200,7 @@ the necromancer's <a href="/manual/guides/add-skills.html">skills</a>.</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.410 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.418 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

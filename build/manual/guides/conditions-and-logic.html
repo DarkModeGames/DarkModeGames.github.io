@@ -150,6 +150,7 @@
 <li><code>distance_to_target</code> — the distance to the actor's current target in pixels on the isometric ground, or <code>0</code> if there is no target. Vertical distance counts double (the same ellipse as sight and bases): 100 px above reads <code>200</code>, 100 px beside reads <code>100</code>. The value keeps its fraction; dice round the final result.</li>
 <li><code>distance_to_destination</code> — the distance to the actor's destination, in pixels on the same ellipse as <code>distance_to_target</code>.</li>
 <li><code>distance_to_home</code> — the distance to where the actor spawned (its Deployment, or where it was spawned), on the same ellipse; a very large number on another map. <code>move_home_self</code> walks it back.</li>
+<li><code>touching_target</code> — <code>1</code> while the actor's base touches its target's base (where <code>move_to_target</code> stops), otherwise <code>0</code>. Use it as "close enough" after a <code>move_to_target</code>: a fixed distance smaller than the two bases can never be reached.</li>
 <li><code>auto_interacting</code> — <code>1</code> while the actor is auto-interacting (repeating its <code>auto_interact</code> skill on a target), otherwise <code>0</code>. A <code>reaction</code> can check <code>$auto_interacting == 0</code> so it never switches what the player is already doing.</li>
 <li><code>moving</code> — <code>1</code> while the actor is moving, for any reason, otherwise <code>0</code>. A <code>reaction</code> can check <code>$moving == 0</code> so it never stops a player who is walking away.</li>
 <li><code>is_target</code> — <code>1</code> when the <em>target</em> is the <em>caller's</em> current target, otherwise <code>0</code>. Read it as <code>@is_target</code>: like <code>mine</code> it relates the two actors, so <code>$is_target</code> is always <code>0</code>. In a <code>reaction</code> it answers "is the one who acted on me the one I'm fighting?".</li>
@@ -224,7 +225,7 @@
 <span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pursueAction</span>
 </code></pre></div>
 
-<p><code>patrolBehavior</code> patrols <strong>until</strong> the actor has a target. <code>followBehavior</code> pursues <strong>until</strong> the target is within 32 px (<code>$distance_to_target &lt;= 32</code>, about one tile across). See <a href="/manual/guides/add-npc-ai.html">Add NPC AI</a> for how behaviors combine into a <a href="/manual/getting-started/glossary.html">strategy</a>.</p>
+<p><code>patrolBehavior</code> patrols <strong>until</strong> the actor has a target. <code>followBehavior</code> pursues <strong>until</strong> the two actors' bases touch (<code>$touching_target == 1</code>, where <code>move_to_target</code> stops). See <a href="/manual/guides/add-npc-ai.html">Add NPC AI</a> for how behaviors combine into a <a href="/manual/getting-started/glossary.html">strategy</a>.</p>
 <h2>The example Conditions at a glance</h2>
 <p>The example campaign defines these Conditions:</p>
 <table>
@@ -253,8 +254,8 @@
 </tr>
 <tr>
 <td><code>isCloseToTarget</code></td>
-<td><code>$distance_to_target &lt;= 32</code></td>
-<td>my target is within 32 px (about one tile across)</td>
+<td><code>$touching_target == 1</code></td>
+<td>my base touches my target's (where <code>move_to_target</code> stops)</td>
 </tr>
 <tr>
 <td><code>isAtDestination</code></td>
@@ -278,7 +279,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.410 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.418 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>
