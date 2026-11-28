@@ -51,6 +51,8 @@ gamepad) from the options menu.
 - **Esc** — clear the current target.
 - **Click the icon on a plate** — interact with that character, as **Enter** does with a target: you walk up to
   talk, trade, loot or fight. Works on the target plate and on focus plates.
+- **Crossed swords on a plate** (amber, beside the small vision icons) — you are auto-attacking or auto-interacting
+  with that character: your plain attack keeps repeating on it.
 - **Show Outlines button** (bottom of the left-hand HUD buttons, an eye) — hold it down with the mouse to outline
   everything you can target, as holding **Alt** does.
 
