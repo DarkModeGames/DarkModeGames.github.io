@@ -24,6 +24,7 @@ fields of each entity, see [All entity types](/reference/index.html#all-entity-t
 - [XP and level-up](/recipes/xp-and-levels.html) — a guarded Trigger chain that can't run away.
 - [Talents unlocked at a level](/recipes/talents-at-levels.html) — a choice menu that puts a new skill on the hotbar.
 - [Talent trees](/recipes/talent-trees.html) — points from level-ups, talents that unlock from the bottom up.
+- [A trainer who sells new skills](/recipes/skill-trainer.html) — level, attribute and gold barriers; swap a hotbar slot.
 - [A character page with equipment slots](/recipes/character-page.html) — what you wear and your stats on one page.
 - [Respawn a player on death](/recipes/respawn-on-death.html) — fall, a countdown, then rise at a graveyard.
 
@@ -44,6 +45,9 @@ fields of each entity, see [All entity types](/reference/index.html#all-entity-t
 - [Stuns and interrupts with a swing lockout](/recipes/crowd-control.html) — stop a monster attacking for a while.
 - [Slows that don't stack](/recipes/slows-that-dont-stack.html) — `temp_speed_target` with a lock.
 - [Shields and damage reduction with a hurt Trigger](/recipes/shields-and-mitigation.html) — wards and guard stances.
+- [Dodge, block and resist, with a timed Block skill](/recipes/dodge-block-resist.html) — chances from stats; a short window that beats a big hit.
+- [Combat tells and interruptible casts](/recipes/combat-tells-and-interrupts.html) — a wind-up to step away from, a spell to kick.
+- [Arrows and bolts that fly](/recipes/projectiles.html) — a fast, untargetable missile actor that homes on the target.
 
 ## Monsters & bosses
 
@@ -60,6 +64,7 @@ fields of each entity, see [All entity types](/reference/index.html#all-entity-t
 - [Items as resources: equip, use, drop](/recipes/items-as-resources.html) — inventory menus and one weapon at a time.
 - [A vendor with a gold check](/recipes/vendor-with-gold-check.html) — buy and sell from an NPC's menu.
 - [Drop loot on death and let a player claim it](/recipes/loot-drop-and-pickup.html) — a bag that pays whoever walks onto it.
+- [Gathering nodes and a crafter](/recipes/gathering-and-crafting.html) — a node that regrows, a smith that lists only what you can make.
 
 ## Quests & NPCs
 
@@ -67,6 +72,7 @@ fields of each entity, see [All entity types](/reference/index.html#all-entity-t
 - [Show a quest in the Quests page](/recipes/quest-log.html) — `Quest` and `Step` over the same step resource.
 - [Choices that change dialog and shops](/recipes/choices-and-favour.html) — sides, favour and branching dialog.
 - [Ambient barks and failure feedback](/recipes/barks-and-feedback.html) — public and private `echo_self`, with `duration`.
+- [Patrols that walk a round and stop to talk](/recipes/patrols-that-stop-to-talk.html) — `use_track` with a hold; walkers that walk.
 
 ## World & maps
 
@@ -80,6 +86,7 @@ fields of each entity, see [All entity types](/reference/index.html#all-entity-t
 
 - [Credit the people whose work you used](/recipes/campaign-credits.html) — `Main.credits`, read from the System menu.
 - [Floating combat numbers](/recipes/combat-text.html) — `combat_text` on a Resource.
+- [Screen cues for low health and low mana](/recipes/screen-cues.html) — a vignette on the player's own screen.
 - [Recolour one sprite for many actors](/recipes/recolour-with-skins.html) — Skins and Masks.
 - [Parallax backgrounds and floor decals](/recipes/backgrounds-and-floors.html) — scenery behind and under the map.
 - [Sounds on animations and map ambience](/recipes/sounds-and-ambience.html) — one-shot and looping Sounds.
