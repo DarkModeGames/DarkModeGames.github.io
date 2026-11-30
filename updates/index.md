@@ -5,6 +5,21 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v0.422 — New target keys and screen effects that reach every player (still beta)
+
+### For players
+- **New target keys.** Q and E change the target group; Z picks the nearest target, C the previous one. Tab still
+  cycles to the next. If you never changed these keys, your settings move over by themselves; if you rebound any of
+  them, all four are left as you set them.
+- **Smaller target-group icons** on the HUD, and the crossed swords that show you are auto-attacking are now white,
+  like the plate's other icons.
+
+### For campaign makers
+- **Screen effects reach the right player.** `show_overlay`, `hide_overlay`, `clear_overlays` and
+  `set_overlay_opacity` now change the screen of the player they are about: the caller's player, or the target's
+  when the caller isn't a player. With no player involved (weather from a prop or a timer), every player sees it.
+  Before, only the host's screen changed. Effects stack, the one shown last on top.
+
 ## v0.418 — Waypoints, gamepads and a clearer map (still beta)
 
 ### For players
