@@ -67,6 +67,8 @@ Actor:
     perception: null  # Integer
     # Private resources visible only on own data plate.
     private: null  # Array[Resource]
+    # If true, the player whose minion this is (its master) may give it a name with the rename_target action, e.g. a hunter's pet. The owner remembers the name for this kind of actor, so it comes back named when summoned again.
+    renamable: false  # Boolean
     # Public resources visible on target focus plate when other actors view this actor.
     public: null  # Array[Resource]
     # Resource entities associated with this actor.

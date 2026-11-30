@@ -911,6 +911,18 @@ Parameter:
     value:  # Particle
 ```
 
+<a id="rename_target"></a>
+## rename_target
+
+No parameters. Asks the caller's player to type a name for the target (the chat pop-up), and renames it, for every player to see. Only for the caller's own minion whose Actor is renamable (e.g. a hunter's pet); otherwise nothing happens. The name is cleaned like chat and cut to 24 characters. The owner remembers it for that kind of actor, so its next summon of that actor comes back with the name (kept in the player's save).
+
+```yaml
+Action:
+  exampleAction:
+    do: rename_target
+    parameters: []
+```
+
 <a id="set_destination_self"></a>
 ## set_destination_self
 
