@@ -5,9 +5,10 @@ a **Problem**, the **Pattern** that solves it, a complete YAML example, the enti
 watch for. Every example validates on its own; sprites and the map's tiles are left for you to supply. For the
 fields of each entity, see [All entity types](/reference/index.html#all-entity-types).
 
-> Adding a recipe: drop a new `web/recipes/<slug>.md` file (the filename is the URL slug,
+> Adding a recipe: drop a new `recipes/<slug>.md` file (the filename is the URL slug,
 > the first `# heading` is the title), then add one bullet to the list below. Nothing else
-> to wire up.
+> to wire up. Check it with `python3 tools/check_recipes.py recipes/<slug>.md`: every recipe's YAML must validate
+> with the real engine (sprites, maps and sounds may stay placeholders).
 
 ## Actors & stats
 
