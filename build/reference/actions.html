@@ -248,7 +248,7 @@
 
 <p><a id="clear_overlays"></a></p>
 <h2>clear_overlays</h2>
-<p>No parameters required Hides every foreground effect.</p>
+<p>No parameters required. Hides every foreground effect, on the same screens show_overlay reaches.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">clear_overlays</span>
@@ -418,7 +418,7 @@
 
 <p><a id="hide_overlay"></a></p>
 <h2>hide_overlay</h2>
-<p>Hides a single foreground effect.</p>
+<p>Hides a single foreground effect, on the same screens show_overlay reaches.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hide_overlay</span>
@@ -836,7 +836,7 @@
 
 <p><a id="set_overlay_opacity"></a></p>
 <h2>set_overlay_opacity</h2>
-<p>Sets the opacity of a shown foreground effect.</p>
+<p>Sets the opacity of a shown foreground effect, on the same screens show_overlay reaches.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set_overlay_opacity</span>
@@ -981,7 +981,7 @@
 
 <p><a id="show_overlay"></a></p>
 <h2>show_overlay</h2>
-<p>Shows a full-screen foreground effect (rain/fire/fog) between the world and the UI.</p>
+<p>Shows a full-screen foreground effect (rain/fire/fog) between the world and the UI: on the caller's player's screen (or the target's player's when the caller isn't a player); when neither is a player, on every player's screen. Effects stack: each Overlay is its own layer, the one shown last on top. Showing one that is already shown restarts it.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">show_overlay</span>
@@ -1400,7 +1400,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.418 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.423 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

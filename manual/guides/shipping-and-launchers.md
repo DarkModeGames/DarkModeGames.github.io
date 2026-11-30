@@ -10,19 +10,19 @@ asks for everything the command line would:
 
 - **Host**, **Join** or **Server**.
 - The **campaign**: every `.zip` in the campaign folder. **Folder...** picks a different folder.
-- **Username** and **Secret** (the `?` next to Secret explains it to new players).
+- **Username** and **Password** (the `?` next to it explains it to new players).
 - **Address** (Join only), **Port**, and **Admin port** (Server only).
 - **Window size**, **Interface scale** and **Fullscreen**. "Saved setting" keeps what the player chose in Options.
 - **Log level**, for bug reports.
 
-It also shows the matching **command line**, with the secret hidden, and a **Copy** button. That is a quick way to
+It also shows the matching **command line**, with the password hidden, and a **Copy** button. That is a quick way to
 see exactly which flags a setup needs.
 
 Pressing the button starts the engine again with those flags and closes the form. A **Server** starts with no
 window. The form stays open with a **Stop server** button, which saves every player before shutting the server
 down. Closing the form stops the server the same way.
 
-The form remembers the last choices (never the secret) in `launch_form.cfg`, in the engine's data folder.
+The form remembers the last choices (never the password) in `launch_form.cfg`, in the engine's data folder.
 
 Any flag at all skips the form, so scripts, shortcuts and custom launchers work exactly as before. Godot's own flags
 such as `--fullscreen` don't count: `isometry --fullscreen` still shows the form, with Fullscreen ticked.
