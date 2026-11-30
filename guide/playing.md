@@ -41,11 +41,11 @@ gamepad) from the options menu.
 - **`` ` `` (Grave)** — walk to the current target, stopping when you reach it.
 - **V** — follow the current target. Your character keeps walking after it and waits when close. Press
   **V** again, move, or change target to stop.
-- **E** — select the nearest target.
-- **Q** — cycle to the previous target.
-- **C** — cycle to the next target group.
-- **Z** — cycle to the previous target group.
-- **Click a group's icon** (the row above the target plate) — Tab, E and Q then pick only from that group. Click
+- **Z** — select the nearest target.
+- **C** — cycle to the previous target.
+- **E** — cycle to the next target group.
+- **Q** — cycle to the previous target group.
+- **Click a group's icon** (the row above the target plate) — Tab, Z and C then pick only from that group. Click
   the **circle** at the front of the row, or the group's icon again, to pick from everyone again.
 - **X** — target yourself.
 - **Esc** — clear the current target.
