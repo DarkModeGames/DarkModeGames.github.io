@@ -241,7 +241,7 @@ Parameter:
 <a id="clear_overlays"></a>
 ## clear_overlays
 
-No parameters required Hides every foreground effect.
+No parameters required. Hides every foreground effect, on the same screens show_overlay reaches.
 
 ```yaml
 Action:
@@ -450,7 +450,7 @@ Parameter:
 <a id="hide_overlay"></a>
 ## hide_overlay
 
-Hides a single foreground effect.
+Hides a single foreground effect, on the same screens show_overlay reaches.
 
 ```yaml
 Action:
@@ -960,7 +960,7 @@ Parameter:
 <a id="set_overlay_opacity"></a>
 ## set_overlay_opacity
 
-Sets the opacity of a shown foreground effect.
+Sets the opacity of a shown foreground effect, on the same screens show_overlay reaches.
 
 ```yaml
 Action:
@@ -1135,7 +1135,7 @@ Action:
 <a id="show_overlay"></a>
 ## show_overlay
 
-Shows a full-screen foreground effect (rain/fire/fog) between the world and the UI.
+Shows a full-screen foreground effect (rain/fire/fog) between the world and the UI: on the caller's player's screen (or the target's player's when the caller isn't a player); when neither is a player, on every player's screen. Effects stack: each Overlay is its own layer, the one shown last on top. Showing one that is already shown restarts it.
 
 ```yaml
 Action:
