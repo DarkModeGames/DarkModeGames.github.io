@@ -286,6 +286,23 @@ Action:
     parameters: []
 ```
 
+<a id="control_target"></a>
+## control_target
+
+The caller (a player) steers the target for `duration` seconds: the camera follows the target, the player's right-click, Interact flag and WASD / stick move it, a target the player picks becomes its target, and right-click on another actor starts the target's auto_interact on it (or walks up to it). The player's own body stands still, the target's Strategy waits, and the fog lifts around the target on the player's screen. It ends when the time runs out, when either actor leaves the world or the map (a death by change of form counts), or with release_control_self. Nothing happens when the caller is not a player, the target is a player or the caller, the target is on another map, or another player already controls it; any other rule (only your own pet, only a weakened enemy) goes in the action's `if`. Casting it again on the same target renews the time; on another target, control moves there. The built-in measures `$controlling` (on the player) and `$controlled` (on the target) are 1 meanwhile.
+
+```yaml
+Action:
+  exampleAction:
+    do: control_target
+    parameters: [p_duration]
+Parameter:
+  p_duration:
+    # Seconds the control lasts (required)
+    key: duration
+    value:  # Dice
+```
+
 <a id="despawn_self"></a>
 ## despawn_self
 
@@ -877,6 +894,18 @@ Parameter:
     # How far to push the target away from caller, in isometric pixels (required)
     key: distance
     value:  # Dice
+```
+
+<a id="release_control_self"></a>
+## release_control_self
+
+No parameters. Ends the caller's control_target now: input and the camera go back to the player's own body, and the controlled actor's Strategy resumes. Nothing happens when the caller controls nothing.
+
+```yaml
+Action:
+  exampleAction:
+    do: release_control_self
+    parameters: []
 ```
 
 <a id="remove_particle_self"></a>

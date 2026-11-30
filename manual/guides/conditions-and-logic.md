@@ -106,6 +106,8 @@ Some operands reference built-in measures rather than resources you defined. The
 - `can_land` — `1` if the actor is over walkable ground, so a flier could land where it is (a walker on the ground reads `1`), otherwise `0`.
 - `minions` — how many of the actor's [minions](/manual/guides/minions-and-formations.html) are in the world: actors its `spawn_actor_*` actions spawned.
 - `has_master` — `1` if the actor was spawned by another actor that is still in the world, otherwise `0`.
+- `controlling` — `1` while the actor (a player) steers another actor with `control_target`, otherwise `0`. Gate skills on `$controlling = 0` so the player can't cast while steering a pet.
+- `controlled` — `1` while a player steers the actor with `control_target`, otherwise `0`.
 - `mine` — `1` when the *target* is the *caller's* minion, otherwise `0`. Read it as `@mine`: it relates the two actors, so `$mine` is always `0`. It works anywhere a target is in hand: an action's `if`, an area-of-effect sub-action, a menu, a behavior goal.
 
 So `$has_target = 1` reads as "I have a target", while `@has_target = 1` would ask whether *my target* has a target.
