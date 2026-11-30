@@ -5,7 +5,7 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
-## v0.422 — New target keys and screen effects that reach every player (still beta)
+## v0.423 — New target keys and screen effects that reach every player (still beta)
 
 ### For players
 - **New target keys.** Q and E change the target group; Z picks the nearest target, C the previous one. Tab still
