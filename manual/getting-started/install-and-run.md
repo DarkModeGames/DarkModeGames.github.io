@@ -24,7 +24,7 @@ Download the build for your platform and unzip it. The download contains the eng
 
 ## Run the engine
 
-Run the engine executable with command-line flags that name the campaign, the network mode (host or join), and your username and password; see the [CLI reference](/reference/cli.html) and the host boot command below. There is no built-in launcher screen, though a campaign may ship its own launcher that passes these flags for you.
+Double-click the engine executable to open its launch form: pick a campaign, Host, Join or Server, and your username and password. Or run it with command-line flags that name the same things; see the [CLI reference](/reference/cli.html) and the host boot command below. Any flag skips the form. A campaign may also ship its own launcher; see [Shipping your campaign and launchers](/manual/guides/shipping-and-launchers.html).
 
 <a id="where-files-go"></a>
 ### Where files go

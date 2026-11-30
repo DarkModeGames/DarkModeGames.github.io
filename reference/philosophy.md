@@ -61,7 +61,7 @@ This is only possible because logic lives in the engine, not in your files. YAML
 
 You configure {{ product_name }} through command-line arguments, parsed at startup. The common flags are `--campaign`, `--network`, `--port`, `--username`, `--secret`, and `--log-level`. The [CLI reference](/reference/cli.html) lists them in full.
 
-This is deliberate. A command-line front door keeps any launcher a separate layer: the engine ships without one, and a campaign can wrap the binary in its own launcher UI that passes these flags. The launcher is a front end, not part of the engine.
+This is deliberate. A command-line front door keeps any launcher a separate layer. Started with no flags at all, the engine shows a small launch form that builds these flags for the player, so a campaign doesn't need a launcher of its own. A campaign can still wrap the binary in its own launcher UI that passes the same flags. See [Shipping your campaign and launchers](/manual/guides/shipping-and-launchers.html).
 
 ## Multiplayer-first
 

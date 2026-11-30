@@ -30,10 +30,11 @@ Run `isometry --print-paths` to see exactly where it looks.
 
 ## Starting a Game
 
-{{ product_name }} has no built-in launcher screen. You start a game by running the
-executable with a few settings: the campaign, whether you host or join, the address
-and port, and your username and password. A campaign may ship its own launcher that
-fills these in for you; otherwise, use the command line below.
+Double-click the executable and {{ product_name }} opens a launch form. Pick the
+campaign, whether you host or join, the address and port, and your username and
+password, then press the button. A campaign may ship its own launcher that fills
+these in for you. You can also start a game from the command line below; any flag
+skips the form.
 
 **Choosing a username & password.** Your in-game username is displayed to other
 players. Your password is encrypted on the host's machine, and a new

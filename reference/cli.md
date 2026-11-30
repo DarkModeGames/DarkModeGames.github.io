@@ -6,6 +6,9 @@ This page documents every command-line argument the {{ product_name }} binary pa
 
 {{ product_name }} is a single binary that reads command-line arguments at startup to pick a campaign, choose a network mode, and supply credentials. Every build reads these flags, windowed or headless. A custom launcher can collect the same settings in its own UI and pass them to the binary as flags.
 
+Started with **no flags at all**, the engine opens a launch form that collects these settings and starts the game with
+them (see [Shipping your campaign and launchers](/manual/guides/shipping-and-launchers.html)). Any flag skips the form.
+
 This reference covers {{ product_name }}'s own arguments. It also notes the one engine flag you commonly pair with them, `--headless`, which runs the binary without opening a window.
 
 ## Prerequisites
@@ -40,6 +43,7 @@ Here `--headless` is an engine flag that suppresses the window; the rest are {{ 
 | `--secret` | non-empty string | (empty) | Login secret (password). |
 | `--dir` | absolute path or subdirectory name | (see below) | Folder that holds campaign archives. |
 | `--resolution` | WIDTHxHEIGHT | saved option | Window size, e.g. 1920x1080; overrides the saved option. |
+| `--fullscreen` | (flag) | saved option | Opens the game fullscreen; overrides the saved option (Godot reads the flag, the game keeps it). |
 | `--interface_scale` | number 0.5-3.0 | saved option | Scales the menus and HUD; 1.0 is normal size. |
 | `--log-level` | NONE/FATAL/ERROR/WARN/INFO/DEBUG/TRACE | NONE | Minimum severity written to the log file. |
 | `--validate` | campaign directory or .zip path | - | Validates a campaign, prints the result and exits (0 = passed). |
@@ -152,6 +156,16 @@ numbers joined by `x`) is ignored and the saved resolution is used instead.
 
 ```bash
 --resolution=1280x720
+```
+
+### `--fullscreen`
+
+Opens the game fullscreen, whatever the saved option says. Godot itself reads this flag and
+opens the window fullscreen; the game keeps it when the options load. With `--resolution`
+too, fullscreen wins.
+
+```
+--fullscreen
 ```
 
 ### `--interface_scale=FACTOR`

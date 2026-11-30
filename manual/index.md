@@ -33,6 +33,7 @@ Read getting-started in order, then branch into guides and reference as needed.
 - [Screen effects and particles](/manual/guides/effects-overlays-particles.html)
 - [Menus, dialogs, and waypoints](/manual/guides/menus-dialogs-waypoints.html)
 - [Testing your campaign](/manual/guides/testing-your-campaign.html)
+- [Shipping your campaign and launchers](/manual/guides/shipping-and-launchers.html)
 - [Test your campaign with UI scripts](/manual/guides/test-with-ui-scripts.html)
 
 ## Multiplayer
