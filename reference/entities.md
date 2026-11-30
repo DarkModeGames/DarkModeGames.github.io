@@ -69,6 +69,8 @@ Actor:
     private: null  # Array[Resource]
     # If true, the player whose minion this is (its master) may give it a name with the rename_target action, e.g. a hunter's pet. The owner remembers the name for this kind of actor, so it comes back named when summoned again.
     renamable: false  # Boolean
+    # If true and this actor is a player's minion (its master), it sees for that player: the fog lifts around it on their screen and whatever it sees shows there, like a ward, a scout or a familiar. Its perception sets how far. Targeting still needs the player's own view.
+    vision: false  # Boolean
     # Public resources visible on target focus plate when other actors view this actor.
     public: null  # Array[Resource]
     # Resource entities associated with this actor.
