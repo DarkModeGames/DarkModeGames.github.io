@@ -97,9 +97,11 @@ boss's while you target something else. Each corner holds one.
 - **K** — toggle the skills view. Pick a skill up (click or accept) and put it on another key to swap them.
 - **P** — toggle the talents view: your talent trees, read from the bottom up. Click a talent to put a point in.
 - **Minions** (only while you have some): a strip under the target plate lists them with their orders. Click chips to
-  pick some (none = all), then Attack, Follow or Stay. **F1 / F2 / F3** give the orders, **F4** picks the next minion,
+  pick some (none = all), then Attack, Follow or Stay. **Ctrl+1 / Ctrl+2 / Ctrl+3** give the orders, **Ctrl+4** picks the next minion,
   **I** hides or shows the strip. On a gamepad, **Back** enters command mode: **D-pad left/right** pick, **X / A / Y**
   give Attack / Follow / Stay; **Back** or **B** leaves it.
+- **Shift+1 … Shift+9** — use the first nine tiles above your skill bar (Health, a pet, a utility…), as a click
+  on the tile does: it opens that tile's menu. Each tile's tooltip names its key.
 - **Esc** — close the current menu.
 
 ### Gamepad
@@ -111,7 +113,9 @@ options menu.
   camera, **LB + R3** locks it.
 - **A** — interact with your target (talk, loot, use, attack). **B** — clear your target; in menus, back.
 - **Skills (the cross hotbar)** — hold **LT**, then press **D-pad left / up / right / down** for skills 1–4 or
-  **X / Y / B / A** for skills 5–8. Hold **RT** and press **D-pad left** for skill 9.
+  **X / Y / B / A** for skills 5–8, or **R3** for skill 9.
+- **Resource tiles (a second cross bar)** — hold **RT**, then **D-pad left / up / right / down** for the first
+  four tiles above your skill bar, **X / Y / B / A** for tiles 5–8, **R3** for tile 9.
 - **D-pad left / right** — previous / next target. **D-pad up / down** — next / previous target group. **X** —
   nearest target. **Y** — walk up to your target.
 - **LB + A** — target yourself. **LB + Y** — follow your target. **LB / RB + D-pad up / down** — pin or recall a

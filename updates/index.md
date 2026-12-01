@@ -5,6 +5,36 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v0.438 — Skill shots, ground you can feel, and keys for every tile (still beta)
+
+### For players
+- **Aim where you mean.** Your aim is called your heading. The mouse aims, or the arrow keys, or the right stick:
+  whichever you used last. Casting at a target no longer steals the aim you set.
+- **Skill shots.** Skills that fly along your aim and hit what they meet, blasts that land where the mouse points, and
+  blinks to where you aim. A projectile shows at once, so you can watch it fly.
+- **Keys for the tiles above your skill bar.** Shift+1–9 use the first nine (on a gamepad, hold RT: the D-pad for 1–4,
+  X/Y/B/A for 5–8, R3 for 9). A tile's tooltip names its key. On the gamepad, skill 9 moves to LT+R3.
+- **Minion orders on Ctrl+1–4** (were F1–F4). If you never changed those keys, your settings move over by themselves.
+- **Shift+1 is not 1.** A key held with Shift or Ctrl no longer also does what the plain key does.
+- **Ground you can feel.** Footsteps change with the ground, and some ground slows you or does something as you step on
+  it. Fliers are above it all.
+- **No more getting stuck.** Keyboard and stick movement stay on ground you can walk on.
+- **Smoother dialogs.** Moving to a new page in a dialog shows the finished page, with no flash of the old one.
+- **Faster map changes.** Entering a crowded map no longer freezes for seconds.
+- **Small fixes.** Sending a character again to a spot it fell short of now walks there. HUD tooltips say what a
+  button is. The Minions button on the left is gone (the minion strip still shows and hides with I). The launch form
+  calls the secret a Password.
+
+### For campaign makers
+- **`heading`** replaces `bearing` everywhere: the Actor field, the radial actions, particle drift. Built-in measures
+  `heading` and `aim_reach` (how far the mouse points, while it aims).
+- **Skill-shot actions:** `shoot_projectile` (a look actor flies along the heading; the first actor it meets, or every
+  one with `pierce`, gets the action with the shooter as caller), `area_of_effect_at_aim` and `teleport_to_aim`.
+- **Ground surfaces:** a `Surface` entity and `Tile.surface` give footsteps, pace and enter/exit actions by tile;
+  measure `surface_speed`.
+- **New actions from earlier this cycle:** `rename_target` (players name their pets), `control_target` /
+  `release_control_self` (mind control, possession), vision sources for minions, and `open_waypoints` with `anywhere`.
+
 ## v0.423 — New target keys and screen effects that reach every player (still beta)
 
 ### For players
