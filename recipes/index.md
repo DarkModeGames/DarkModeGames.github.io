@@ -81,6 +81,7 @@ fields of each entity, see [All entity types](/reference/index.html#all-entity-t
 - [Trees, walls and other tall art](/recipes/tall-art-props.html) — untargetable actors over ghost obstacle tiles.
 - [Help pathfinding round corners with Nav points](/recipes/corner-pathing-with-nav.html) — doorways and tight gaps.
 - [Ranges, sight and area sizes](/recipes/distances-and-areas.html) — isometric pixels, everywhere.
+- [Ground that changes pace and footsteps](/recipes/ground-surfaces.html) — snow, bog and road with `Surface`.
 
 ## Look & sound
 

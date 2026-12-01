@@ -1,7 +1,7 @@
 {% raw %}
 # Entity Reference
 
-Every one of the 36 entity types and its fields. Each block is a ready-to-copy YAML scaffold — required fields carry a default, optional fields are `null` (and dissolve away on load). Generated from the engine.
+Every one of the 44 entity types and its fields. Each block is a ready-to-copy YAML scaffold — required fields carry a default, optional fields are `null` (and dissolve away on load). Generated from the engine.
 
 <a id="action"></a>
 ## Action
@@ -705,6 +705,28 @@ Strategy:
     behaviors: null  # Array[Behavior]
 ```
 
+<a id="surface"></a>
+## Surface
+
+Surface Entity The kind of ground a Tile is: snow, bog, road, lamplight. Named by Tile.surface. An actor standing on it moves at its pace, hears its footsteps while it walks or runs, and has its on_enter and on_exit actions run on it. Where layers stack, the topmost tile with a surface wins. Flying actors stand on no surface. See the recipe [Ground that changes pace and footsteps](/recipes/ground-surfaces.html).
+
+```yaml
+Surface:
+  exampleSurface:
+    # Display name of the ground (optional).
+    name: null  # String
+    # Reference to an Action entity run each time an actor steps onto this ground (caller = target = the actor, like a Trigger). Runs on the host.
+    on_enter: null  # Action
+    # Reference to an Action entity run each time an actor steps off this ground, before the next ground's on_enter (caller = target = the actor). Taking off into flight counts as stepping off. Runs on the host.
+    on_exit: null  # Action
+    # Reference to a Sound entity: the footsteps while the actor plays its run clip here, in place of that clip's own sound. Absent = the clip's sound.
+    run_sound: null  # Sound
+    # Pace on this ground, multiplied into the actor's speed (0.5 = half pace, 1.5 = half again). Default 1.0. It never changes the actor's own speed, so speed actions, slows and roots stack with it. Must be above 0 (at least 0.01).
+    speed: 1.0  # Float
+    # Reference to a Sound entity: the footsteps while the actor plays its walk clip here, in place of that clip's own sound. Absent = the clip's sound.
+    walk_sound: null  # Sound
+```
+
 <a id="quest"></a>
 ## Quest
 
@@ -797,6 +819,8 @@ Tile:
     obstacle: null  # Face
     # Y-sort origin offset for rendering layering.
     origin: null  # Integer
+    # Reference to a Surface entity: the kind of ground this tile is (its pace, footsteps and enter/exit actions). Absent = plain ground.
+    surface: null  # Surface
     # Symbol identifier for this tile type.
     symbol: null  # String
 ```

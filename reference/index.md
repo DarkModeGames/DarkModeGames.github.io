@@ -47,7 +47,8 @@ page that shows it in use.
 | [`Sound`](/reference/entities.html#sound) | An audio file with looping and pitch, for a map's ambience or an animation. | [guide](/manual/guides/audio-and-backgrounds.html) |
 | [`Sprite`](/reference/entities.html#sprite) | A sprite sheet: texture, frame size, margin and its AnimationSet. | [guide](/manual/guides/visuals-sprites-animations.html) |
 | [`Strategy`](/reference/entities.html#strategy) | An NPC's AI: an ordered list of Behaviors. | [guide](/manual/guides/add-npc-ai.html) |
-| [`Tile`](/reference/entities.html#tile) | One cell type in a TileSet: its symbol, picture and faces. | [guide](/manual/guides/build-a-map.html) |
+| [`Surface`](/reference/entities.html#surface) | A kind of ground (snow, bog, road): its pace, footsteps and actions on stepping in and out. | [guide](/recipes/ground-surfaces.html) |
+| [`Tile`](/reference/entities.html#tile) | One cell type in a TileSet: its symbol, picture, faces and ground. | [guide](/manual/guides/build-a-map.html) |
 | [`TileMap`](/reference/entities.html#tilemap) | A map's ground: a TileSet and its Layers. | [guide](/manual/guides/build-a-map.html) |
 | [`TileSet`](/reference/entities.html#tileset) | A tile atlas texture and the Tiles cut from it. | [guide](/manual/guides/build-a-map.html) |
 | [`Timer`](/reference/entities.html#timer) | Runs an action on an actor every `interval` seconds. | [guide](/manual/guides/triggers-and-timers.html) |
