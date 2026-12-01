@@ -117,6 +117,7 @@ and keep its progress when it reconnects?
 - [ ] New interface flows pass a UI script.
 - [ ] Anything a client does has been tried with a client connected.
 - [ ] Saves: log out and back in, and check the character kept what it should.
+- [ ] Every place players should reach is walkable ground. The keys can't leave walkable ground, so a spot clicks can't reach is a spot the keys can't reach either.
 
 ## Related
 
