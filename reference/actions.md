@@ -1,7 +1,36 @@
 {% raw %}
 # Action Function Reference
 
-All 91 action functions. Each block is a ready-to-copy YAML scaffold wiring the function into an Action (and its Parameter entries). Generated from the engine.
+All 101 action functions. Each block is a ready-to-copy YAML scaffold wiring the function into an Action (and its Parameter entries). Generated from the engine.
+
+<a id="area_of_effect_at_aim"></a>
+## area_of_effect_at_aim
+
+Executes action on every actor in an area centred where the caller aims: along its heading, where the mouse points (no further than range), or at range when aiming with the keys or the stick (and for mobs). The caller turns that way.
+
+```yaml
+Action:
+  exampleAction:
+    do: area_of_effect_at_aim
+    parameters: [p_action, p_radius, p_range, p_actor]
+Parameter:
+  p_action:
+    # KeyRef to Action entity to execute on each affected actor (required)
+    key: action
+    value:  # Action
+  p_radius:
+    # Radius in isometric pixels: hits every actor whose centre is within it, r px sideways and r/2 px up or down on screen (required)
+    key: radius
+    value:  # Dice
+  p_range:
+    # The farthest the centre may land, in isometric pixels (required)
+    key: range
+    value:  # Dice
+  p_actor:
+    # KeyRef to Actor entity spawned at the centre first, to show where it lands, e.g. a burst that despawns itself (optional)
+    key: actor
+    value:  # Actor
+```
 
 <a id="area_of_effect_at_self"></a>
 ## area_of_effect_at_self
@@ -44,7 +73,7 @@ Parameter:
     key: distance
     value:  # Dice
   p_radial:
-    # Angle in degrees (0-360) relative to caller's bearing (required)
+    # Angle in degrees (0-360) relative to caller's heading (required)
     key: radial
     value:  # Dice
   p_radius:
@@ -94,7 +123,7 @@ Parameter:
     key: distance
     value:  # Dice
   p_radial:
-    # Angle in degrees (0-360) relative to caller's bearing (required)
+    # Angle in degrees (0-360) relative to caller's heading (required)
     key: radial
     value:  # Dice
   p_radius:
@@ -446,7 +475,7 @@ Action:
 <a id="follow_master"></a>
 ## follow_master
 
-Moves the caller to its slot in its master's formation, turned with the way the master faces: its direction of travel while it moves, or a bearing it turns to while it stands. A minion's slot is its place among its master's minions, in the order they were spawned, so a gap closes when one goes. It walks at its master's speed near its slot and faster the further it is from it, to catch up (this sets the caller's speed). Run it often, e.g. as a Strategy behaviour's action: a new path is only planned when the slot has moved a little way, or the minion stands off its slot.
+Moves the caller to its slot in its master's formation, turned with the way the master faces: its direction of travel while it moves, or a heading it turns to while it stands. A minion's slot is its place among its master's minions, in the order they were spawned, so a gap closes when one goes. It walks at its master's speed near its slot and faster the further it is from it, to catch up (this sets the caller's speed). Run it often, e.g. as a Strategy behaviour's action: a new path is only planned when the slot has moved a little way, or the minion stands off its slot.
 
 ```yaml
 Action:
@@ -643,7 +672,7 @@ Parameter:
     key: distance
     value:  # Dice
   p_radial:
-    # Angle in degrees (0-360) relative to caller's bearing, where 0° is forward (required)
+    # Angle in degrees (0-360) relative to caller's heading, where 0° is forward (required)
     key: radial
     value:  # Dice
 ```
@@ -676,7 +705,7 @@ Parameter:
     key: distance
     value:  # Dice
   p_radial:
-    # Angle in degrees (0-360) relative to caller's bearing, where 0° is forward (required)
+    # Angle in degrees (0-360) relative to caller's heading, where 0° is forward (required)
     key: radial
     value:  # Dice
 ```
@@ -1166,6 +1195,47 @@ Action:
     parameters: []
 ```
 
+<a id="shoot_projectile"></a>
+## shoot_projectile
+
+Shoots a projectile along the caller's heading. It flies straight until it hits, reaches its range or meets a wall. The caller and untargetable actors are never hit. The caller turns that way.
+
+```yaml
+Action:
+  exampleAction:
+    do: shoot_projectile
+    parameters: [p_action, p_actor, p_range, p_group, p_pierce, p_speed, p_width]
+Parameter:
+  p_action:
+    # KeyRef to Action entity run on each actor hit, with the caller as caller and the actor hit as target (required)
+    key: action
+    value:  # Action
+  p_actor:
+    # KeyRef to Actor entity: how the projectile looks. It is spawned at the caller and moved by the engine; give it no Strategy (required)
+    key: actor
+    value:  # Actor
+  p_range:
+    # How far it flies, in isometric pixels (required)
+    key: range
+    value:  # Dice
+  p_group:
+    # KeyRef to Group entity: only its members are hit (optional; default every targetable actor)
+    key: group
+    value:  # Group
+  p_pierce:
+    # true: it goes on through what it hits, hitting each actor once; false (default): the first hit ends it
+    key: pierce
+    value:  # true | false
+  p_speed:
+    # Isometric pixels a second (default 600)
+    key: speed
+    value:  # Dice
+  p_width:
+    # How close an actor's centre must come to be hit, in isometric pixels (default 16)
+    key: width
+    value:  # Dice
+```
+
 <a id="show_connection_info"></a>
 ## show_connection_info
 
@@ -1232,7 +1302,7 @@ Parameter:
     key: distance
     value:  # Dice
   p_radial:
-    # Angle in degrees (0-360) relative to caller's bearing (required)
+    # Angle in degrees (0-360) relative to caller's heading (required)
     key: radial
     value:  # Dice
 ```
@@ -1274,7 +1344,7 @@ Parameter:
     key: distance
     value:  # Dice
   p_radial:
-    # Angle in degrees (0-360) relative to caller's bearing (required)
+    # Angle in degrees (0-360) relative to caller's heading (required)
     key: radial
     value:  # Dice
 ```
@@ -1456,7 +1526,7 @@ Parameter:
 <a id="teleport"></a>
 ## teleport
 
-Teleports caller forward in current bearing direction by specified distance.
+Teleports caller forward in current heading by specified distance.
 
 ```yaml
 Action:
@@ -1498,7 +1568,7 @@ Parameter:
     key: distance
     value:  # Dice
   p_radial:
-    # Angle in degrees (0-360) relative to caller's bearing, where 0° is forward (required)
+    # Angle in degrees (0-360) relative to caller's heading, where 0° is forward (required)
     key: radial
     value:  # Dice
 ```
@@ -1548,7 +1618,7 @@ Parameter:
     key: distance
     value:  # Dice
   p_radial:
-    # Angle in degrees (0-360) relative to target's bearing, where 0° is forward (required)
+    # Angle in degrees (0-360) relative to target's heading, where 0° is forward (required)
     key: radial
     value:  # Dice
 ```
@@ -1570,6 +1640,23 @@ Parameter:
     value:  # Vector
 ```
 
+<a id="teleport_to_aim"></a>
+## teleport_to_aim
+
+Teleports the caller to where it aims: along its heading, where the mouse points (no further than range), or range away when aiming with the keys or the stick (and for mobs). If that point can't be stood on, the farthest point along the way that can. The caller turns that way.
+
+```yaml
+Action:
+  exampleAction:
+    do: teleport_to_aim
+    parameters: [p_range]
+Parameter:
+  p_range:
+    # The farthest the caller may go, in isometric pixels (required)
+    key: range
+    value:  # Dice
+```
+
 <a id="teleport_to_radial"></a>
 ## teleport_to_radial
 
@@ -1586,7 +1673,7 @@ Parameter:
     key: distance
     value:  # Dice
   p_radial:
-    # Angle in degrees (0-360) relative to caller's bearing, where 0° is forward (required)
+    # Angle in degrees (0-360) relative to caller's heading, where 0° is forward (required)
     key: radial
     value:  # Dice
 ```

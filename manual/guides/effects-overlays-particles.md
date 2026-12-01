@@ -76,8 +76,8 @@ playing.
 A Particle uses the same sheet fields (`texture`, `size`, `frames`, `rate`, `loop`, `opacity`) plus movement:
 
 - `speed` — drift in pixels per second away from the actor (0 stays on it);
-- `direction` — drift bearing in degrees relative to the way the actor faces (0 forward, 90 clockwise);
-- `lock` — `true` fixes the bearing when attached; `false` turns with the actor.
+- `direction` — drift direction in degrees relative to the way the actor faces (0 forward, 90 clockwise);
+- `lock` — `true` fixes the direction when attached; `false` turns with the actor.
 
 Attach one with `attach_particle_self` or `attach_particle_target`. The optional `duration` (seconds) removes it
 automatically; without it, it stays until `remove_particle_self` / `remove_particle_target`. Attached particles are

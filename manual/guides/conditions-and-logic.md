@@ -104,6 +104,8 @@ Some operands reference built-in measures rather than resources you defined. The
 - `order` — a minion's order from its master in the Minions menu: 0 Follow (the default), 1 Attack (it is also pointed at the master's target), 2 Stay (its current spot also becomes its home).
 - `flying` — `1` if the actor is currently flying, otherwise `0`. For example, gate a melee action on `@flying = 0` so it misses airborne targets.
 - `surface_speed` — the pace of the ground the actor stands on: its [Surface](/reference/entities.html#surface)'s `speed`, or `1` off any Surface and while flying. It has a fraction, and both sides of a Condition are whole numbers, so multiply it: `$surface_speed*100 < 100` reads "on slow ground".
+- `heading` — the direction the actor aims, in degrees `0` to `359` (`0` east, `90` down the screen). A player aims with the mouse, the arrow keys or the right stick, whichever was used last; a mob aims at what it attacks.
+- `aim_reach` — while a player aims with the mouse, how far away the mouse points, in isometric px; otherwise `0`. The aim-point actions use it to land where the mouse is.
 - `can_land` — `1` if the actor is over walkable ground, so a flier could land where it is (a walker on the ground reads `1`), otherwise `0`.
 - `minions` — how many of the actor's [minions](/manual/guides/minions-and-formations.html) are in the world: actors its `spawn_actor_*` actions spawned.
 - `has_master` — `1` if the actor was spawned by another actor that is still in the world, otherwise `0`.

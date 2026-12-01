@@ -10,7 +10,7 @@ gamepad) from the options menu.
 - **Right Click** — set a destination; your character paths to it around
   obstacles. On a gamepad, move with the left stick (see Gamepad below).
 - **W / A / S / D** — move directly in a direction (hold to keep moving).
-- **Arrow Keys** — change your facing direction (bearing).
+- **Arrow Keys** — aim (your heading). The mouse aims too: whichever you used last, the arrow keys, the mouse or the right stick, sets where skills that need a direction go.
 - **N** — switch between running and walking. Walking is half pace.
 - **Flag button** (left-hand HUD buttons, above the eye) — pick up a flag, then left-click to place it. On open
   ground your character walks to the flag. On a character, yours follows them, and talks to them or opens their

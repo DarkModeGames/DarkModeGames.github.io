@@ -39,8 +39,8 @@ Actor:
   exampleActor:
     # Size of actor's base circle in pixels. An actor with base 0 (the default) has no base collider, so area effects never hit it.
     base: null  # Integer
-    # Current facing direction in degrees (0-360). Default north (0).
-    bearing: 0  # Integer
+    # The direction the actor aims, in degrees 0-359 (0 east, 90 down the screen). Set at run time: a player aims with the mouse, the arrow keys or the right stick; a mob aims at what it attacks. Read it with the `heading` measure.
+    heading: 0  # Integer
     # Dialog entity shown when a player interacts with this actor.
     dialog: null  # Dialog
     # If true, the actor starts flying: it ignores walls and the navmesh (moves straight to its destination) and is stopped only by boundary tiles. Toggle at runtime with the fly_*/land_* actions.
@@ -495,11 +495,11 @@ Particle Entity A cosmetic sprite attached to an actor via the attach_particle a
 ```yaml
 Particle:
   exampleParticle:
-    # Drift direction as a bearing: degrees relative to the way the actor faces (0 = forward, 90 = clockwise). 0..360.
+    # Drift direction: degrees relative to the actor's heading (0 = the way it aims, 90 = clockwise). 0..360.
     direction: 0  # Integer
     # Frame indices into the sheet, in play order.
     frames: []  # Array[Integer]
-    # If true, the drift bearing is captured once when the particle is attached (fixed to the facing at that moment); if false (default), it tracks the actor's current facing each frame.
+    # If true, the drift direction is captured once when the particle is attached (fixed to the facing at that moment); if false (default), it tracks the actor's current facing each frame.
     lock: null  # Boolean
     # If true, the animation repeats; otherwise it holds on the last frame.
     loop: null  # Boolean

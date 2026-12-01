@@ -72,11 +72,11 @@ Actor:
 
 Both fields must be `0` or greater. Together they decide whether one actor can see another: a target with high `salience` is spotted from farther away, while an observer with high `perception` spots more.
 
-## Movement: speed and bearing
+## Movement: speed and heading
 
 `speed` is a movement multiplier: `1.0` is normal walking pace. The hero moves at `1.0`; the slower guard at `0.5` moves at half that pace.
 
-`bearing` is the current facing direction in degrees, from `0` to `360`, where `0` is north. It defaults to `0`, and neither example actor sets it.
+`heading` is the direction the actor aims, in degrees from `0` to `359`: `0` is east (right on the screen), `90` is down the screen, `180` west, `270` up. It is where skills that need a direction go (the radial actions, `teleport`, the skill-shot actions). It defaults to `0`, and neither example actor sets it: a player aims with the mouse, the arrow keys or the right stick, and a mob aims at what it attacks.
 
 ```yaml
 Actor:
