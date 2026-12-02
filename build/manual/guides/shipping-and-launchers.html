@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Your Campaign and Launchers &middot; Isometry</title>
+    <meta name="description" content="Isometry: a data-driven isometric RPG framework. Build a multiplayer game by writing JSON or YAML, not code.">
+    <meta name="author" content="Dark Mode Games">
+    <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+    
+    <link rel="stylesheet" href="/css/custom.css">
+    
+    <link rel="stylesheet" href="/css/default.css">
+    
+</head>
+<body>
+    <header class="site-header">
+        <div class="bar">
+            <a class="brand" href="/"><img class="brand-logo" src="/assets/img/logo.svg" alt="" width="30" height="30">Isometry</a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">&#9776;</label>
+            <nav class="site-nav">
+                
+                <a href="/">Home</a>
+                
+                <a href="/platform/">Download</a>
+                
+                <a href="/guide/">Player Guide</a>
+                
+                <a href="/manual/">Manual</a>
+                
+                <a href="/reference/">Reference</a>
+                
+                <a href="/recipes/">Recipes</a>
+                
+                <a href="/updates/">Updates</a>
+                
+                <a href="/about/">About</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="content">
+        <h1>Shipping Your Campaign and Launchers</h1>
+<p>Players need two things to play your campaign: the Isometry engine and your campaign's <code>.zip</code>. This page
+covers the easy way (the engine's own launch form), and how to build your own launcher if you want one.</p>
+<h2>The built-in launch form</h2>
+<p>Start the engine with <strong>no flags at all</strong> (double-click it) and it opens a launch form instead of a game. The form
+asks for everything the command line would:</p>
+<ul>
+<li><strong>Host</strong>, <strong>Join</strong> or <strong>Server</strong>.</li>
+<li>The <strong>campaign</strong>: every <code>.zip</code> in the campaign folder. <strong>Folder...</strong> picks a different folder.</li>
+<li><strong>Username</strong> and <strong>Password</strong> (the <code>?</code> next to it explains it to new players).</li>
+<li><strong>Address</strong> (Join only), <strong>Port</strong>, and <strong>Admin port</strong> (Server only).</li>
+<li><strong>Window size</strong>, <strong>Interface scale</strong> and <strong>Fullscreen</strong>. "Saved setting" keeps what the player chose in Options.</li>
+<li><strong>Log level</strong>, for bug reports.</li>
+</ul>
+<p>It also shows the matching <strong>command line</strong>, with the password hidden, and a <strong>Copy</strong> button. That is a quick way to
+see exactly which flags a setup needs.</p>
+<p>Pressing the button starts the engine again with those flags and closes the form. A <strong>Server</strong> starts with no
+window. The form stays open with a <strong>Stop server</strong> button, which saves every player before shutting the server
+down. Closing the form stops the server the same way.</p>
+<p>The form remembers the last choices (never the password) in <code>launch_form.cfg</code>, in the engine's data folder.</p>
+<p>Any flag at all skips the form, so scripts, shortcuts and custom launchers work exactly as before. Godot's own flags
+such as <code>--fullscreen</code> don't count: <code>isometry --fullscreen</code> still shows the form, with Fullscreen ticked.</p>
+<h2>Shipping with the form</h2>
+<p>The simplest release is a folder with the engine and your campaign beside it:</p>
+<div class="codehilite"><pre><span></span><code>MyCampaign/
+  Isometry.app            (or Isometry.exe, Isometry.x86_64)
+  campaigns/
+    MyCampaign.zip
+</code></pre></div>
+
+<p>The engine looks for a <code>campaigns</code> folder next to itself, so the form lists your campaign straight away. Run
+<code>isometry --print-paths</code> to see every folder it checks.</p>
+<h2>Building your own launcher</h2>
+<p>A launcher is any program that runs the engine with flags. Build one when you want your own look, a news panel, a
+server list, or a download step. The engine doesn't care what the launcher is written in.</p>
+<ol>
+<li><strong>Find the engine.</strong> Ship it beside the launcher, or download the release that matches your campaign.</li>
+<li><strong>Collect the settings</strong> in your own UI: the same fields as the form above.</li>
+<li><strong>Run the engine</strong> with them:</li>
+</ol>
+<p><code>isometry --campaign=MyCampaign --network=host --port=5000 --username=wren --secret=... --dir=/path/to/campaigns</code></p>
+<p>Use <code>--network=client --uri=&lt;address&gt;</code> to join, or <code>--headless --network=server</code> for a dedicated server.
+   <code>--resolution</code>, <code>--interface_scale</code> and <code>--fullscreen</code> set up the window. The <a href="/reference/cli.html">CLI reference</a>
+   lists every flag.
+4. <strong>Keep the secret out of logs and saved settings.</strong> Pass it on the command line; don't store it.</p>
+<h3>Running a server from a launcher</h3>
+<p>Start the server with a fresh admin secret (<code>--admin-secret=&lt;random&gt;</code>, kept in memory only). Then talk to it on the
+admin port (game port + 1, this computer only):</p>
+<ul>
+<li><code>info</code>: who is playing, and on which map.</li>
+<li><code>shutdown</code>: saves every player, then exits.</li>
+<li><code>restart</code>: saves every player and starts a fresh server.</li>
+</ul>
+<p><a href="/manual/multiplayer/server-administration.html">Server administration</a> describes the protocol. Stop a server with
+<code>shutdown</code> rather than killing the process, or players lose what they did since their last save. If you do have to
+force it, kill only the process ID your launcher started.</p>
+<h3>Check it</h3>
+<ul>
+<li>Validate the campaign the launcher ships: <code>isometry --headless --validate=MyCampaign.zip</code>.</li>
+<li>Start each mode once from the launcher, and compare its command line with the one the built-in form shows.</li>
+</ul>
+    </main>
+
+    <footer class="site-footer">
+        <div class="bar">
+            <span>Isometry v0.438 &middot; &copy; Dark Mode Games</span>
+            <span class="links">
+                <a href="/updates/">Updates</a>
+                <a href="/about/">About</a>
+                <span class="lic">Dark Mode Games &mdash; CC BY-NC 4.0</span>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>

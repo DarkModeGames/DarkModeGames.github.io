@@ -156,9 +156,14 @@
 <li><code>is_target</code> — <code>1</code> when the <em>target</em> is the <em>caller's</em> current target, otherwise <code>0</code>. Read it as <code>@is_target</code>: like <code>mine</code> it relates the two actors, so <code>$is_target</code> is always <code>0</code>. In a <code>reaction</code> it answers "is the one who acted on me the one I'm fighting?".</li>
 <li><code>order</code> — a minion's order from its master in the Minions menu: 0 Follow (the default), 1 Attack (it is also pointed at the master's target), 2 Stay (its current spot also becomes its home).</li>
 <li><code>flying</code> — <code>1</code> if the actor is currently flying, otherwise <code>0</code>. For example, gate a melee action on <code>@flying = 0</code> so it misses airborne targets.</li>
+<li><code>surface_speed</code> — the pace of the ground the actor stands on: its <a href="/reference/entities.html#surface">Surface</a>'s <code>speed</code>, or <code>1</code> off any Surface and while flying. It has a fraction, and both sides of a Condition are whole numbers, so multiply it: <code>$surface_speed*100 &lt; 100</code> reads "on slow ground".</li>
+<li><code>heading</code> — the direction the actor aims, in degrees <code>0</code> to <code>359</code> (<code>0</code> east, <code>90</code> down the screen). A player aims with the mouse, the arrow keys or the right stick, whichever was used last; a mob aims at what it attacks.</li>
+<li><code>aim_reach</code> — while a player aims with the mouse, how far away the mouse points, in isometric px; otherwise <code>0</code>. The aim-point actions use it to land where the mouse is.</li>
 <li><code>can_land</code> — <code>1</code> if the actor is over walkable ground, so a flier could land where it is (a walker on the ground reads <code>1</code>), otherwise <code>0</code>.</li>
 <li><code>minions</code> — how many of the actor's <a href="/manual/guides/minions-and-formations.html">minions</a> are in the world: actors its <code>spawn_actor_*</code> actions spawned.</li>
 <li><code>has_master</code> — <code>1</code> if the actor was spawned by another actor that is still in the world, otherwise <code>0</code>.</li>
+<li><code>controlling</code> — <code>1</code> while the actor (a player) steers another actor with <code>control_target</code>, otherwise <code>0</code>. Gate skills on <code>$controlling = 0</code> so the player can't cast while steering a pet.</li>
+<li><code>controlled</code> — <code>1</code> while a player steers the actor with <code>control_target</code>, otherwise <code>0</code>.</li>
 <li><code>mine</code> — <code>1</code> when the <em>target</em> is the <em>caller's</em> minion, otherwise <code>0</code>. Read it as <code>@mine</code>: it relates the two actors, so <code>$mine</code> is always <code>0</code>. It works anywhere a target is in hand: an action's <code>if</code>, an area-of-effect sub-action, a menu, a behavior goal.</li>
 </ul>
 <p>So <code>$has_target = 1</code> reads as "I have a target", while <code>@has_target = 1</code> would ask whether <em>my target</em> has a target.</p>
@@ -279,7 +284,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.423 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.438 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

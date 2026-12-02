@@ -97,9 +97,9 @@
 </code></pre></div>
 
 <p>Both fields must be <code>0</code> or greater. Together they decide whether one actor can see another: a target with high <code>salience</code> is spotted from farther away, while an observer with high <code>perception</code> spots more.</p>
-<h2>Movement: speed and bearing</h2>
+<h2>Movement: speed and heading</h2>
 <p><code>speed</code> is a movement multiplier: <code>1.0</code> is normal walking pace. The hero moves at <code>1.0</code>; the slower guard at <code>0.5</code> moves at half that pace.</p>
-<p><code>bearing</code> is the current facing direction in degrees, from <code>0</code> to <code>360</code>, where <code>0</code> is north. It defaults to <code>0</code>, and neither example actor sets it.</p>
+<p><code>heading</code> is the direction the actor aims, in degrees from <code>0</code> to <code>359</code>: <code>0</code> is east (right on the screen), <code>90</code> is down the screen, <code>180</code> west, <code>270</code> up. It is where skills that need a direction go (the radial actions, <code>teleport</code>, the skill-shot actions). It defaults to <code>0</code>, and neither example actor sets it: a player aims with the mouse, the arrow keys or the right stick, and a mob aims at what it attacks.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Actor</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">heroActor</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Hero</span>
@@ -247,7 +247,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.423 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.438 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

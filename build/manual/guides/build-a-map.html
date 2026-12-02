@@ -116,6 +116,7 @@
 </ul>
 <blockquote>
 <p>Tip: A tile defaults to neither walkable nor solid (both references absent). A floor tile you want actors to cross needs <code>navigation</code> pointing at a walkable <code>Face</code>, as <code>grass</code> shows. Reuse one <code>Face</code> entity (like <code>roof</code>) across many tiles.</p>
+<p>Note: A map's walkable ground is exactly where players can go. Moving with the keys or a stick stops at the edge of the walkable tiles, just as a click does, so a gap with no wall and no walkable tiles stops them too. Fliers are the exception: they fly over walls and water.</p>
 </blockquote>
 <p>Two more Tile fields exist for special cases. <code>origin</code> adjusts what draws in front, and <code>ghost</code> makes a tile invisible while it still blocks movement. Leave both off unless you have a specific need; the example uses neither.</p>
 <blockquote>
@@ -281,7 +282,7 @@ obstacle is skipped with a warning when the map is built. See
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.423 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.438 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

@@ -48,6 +48,37 @@
 <p>Adding a release: copy the most recent <code>## vX.Y — date</code> block to the top and fill in
 grouped bullets in plain language.</p>
 </blockquote>
+<h2>v0.438 — Skill shots, ground you can feel, and keys for every tile (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>Aim where you mean.</strong> Your aim is called your heading. The mouse aims, or the arrow keys, or the right stick:
+  whichever you used last. Casting at a target no longer steals the aim you set.</li>
+<li><strong>Skill shots.</strong> Skills that fly along your aim and hit what they meet, blasts that land where the mouse points, and
+  blinks to where you aim. A projectile shows at once, so you can watch it fly.</li>
+<li><strong>Keys for the tiles above your skill bar.</strong> Shift+1–9 use the first nine (on a gamepad, hold RT: the D-pad for 1–4,
+  X/Y/B/A for 5–8, R3 for 9). A tile's tooltip names its key. On the gamepad, skill 9 moves to LT+R3.</li>
+<li><strong>Minion orders on Ctrl+1–4</strong> (were F1–F4). If you never changed those keys, your settings move over by themselves.</li>
+<li><strong>Shift+1 is not 1.</strong> A key held with Shift or Ctrl no longer also does what the plain key does.</li>
+<li><strong>Ground you can feel.</strong> Footsteps change with the ground, and some ground slows you or does something as you step on
+  it. Fliers are above it all.</li>
+<li><strong>No more getting stuck.</strong> Keyboard and stick movement stay on ground you can walk on.</li>
+<li><strong>Smoother dialogs.</strong> Moving to a new page in a dialog shows the finished page, with no flash of the old one.</li>
+<li><strong>Faster map changes.</strong> Entering a crowded map no longer freezes for seconds.</li>
+<li><strong>Small fixes.</strong> Sending a character again to a spot it fell short of now walks there. HUD tooltips say what a
+  button is. The Minions button on the left is gone (the minion strip still shows and hides with I). The launch form
+  calls the secret a Password.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong><code>heading</code></strong> replaces <code>bearing</code> everywhere: the Actor field, the radial actions, particle drift. Built-in measures
+  <code>heading</code> and <code>aim_reach</code> (how far the mouse points, while it aims).</li>
+<li><strong>Skill-shot actions:</strong> <code>shoot_projectile</code> (a look actor flies along the heading; the first actor it meets, or every
+  one with <code>pierce</code>, gets the action with the shooter as caller), <code>area_of_effect_at_aim</code> and <code>teleport_to_aim</code>.</li>
+<li><strong>Ground surfaces:</strong> a <code>Surface</code> entity and <code>Tile.surface</code> give footsteps, pace and enter/exit actions by tile;
+  measure <code>surface_speed</code>.</li>
+<li><strong>New actions from earlier this cycle:</strong> <code>rename_target</code> (players name their pets), <code>control_target</code> /
+  <code>release_control_self</code> (mind control, possession), vision sources for minions, and <code>open_waypoints</code> with <code>anywhere</code>.</li>
+</ul>
 <h2>v0.423 — New target keys and screen effects that reach every player (still beta)</h2>
 <h3>For players</h3>
 <ul>
@@ -278,7 +309,7 @@ documentation site.</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.423 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.438 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

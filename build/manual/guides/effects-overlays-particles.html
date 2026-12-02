@@ -114,8 +114,8 @@ prefer the map's <code>overlay</code> list, which every player's screen applies 
 <p>A Particle uses the same sheet fields (<code>texture</code>, <code>size</code>, <code>frames</code>, <code>rate</code>, <code>loop</code>, <code>opacity</code>) plus movement:</p>
 <ul>
 <li><code>speed</code> — drift in pixels per second away from the actor (0 stays on it);</li>
-<li><code>direction</code> — drift bearing in degrees relative to the way the actor faces (0 forward, 90 clockwise);</li>
-<li><code>lock</code> — <code>true</code> fixes the bearing when attached; <code>false</code> turns with the actor.</li>
+<li><code>direction</code> — drift direction in degrees relative to the way the actor faces (0 forward, 90 clockwise);</li>
+<li><code>lock</code> — <code>true</code> fixes the direction when attached; <code>false</code> turns with the actor.</li>
 </ul>
 <p>Attach one with <code>attach_particle_self</code> or <code>attach_particle_target</code>. The optional <code>duration</code> (seconds) removes it
 automatically; without it, it stays until <code>remove_particle_self</code> / <code>remove_particle_target</code>. Attached particles are
@@ -168,7 +168,7 @@ shown to every player.</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.423 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.438 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

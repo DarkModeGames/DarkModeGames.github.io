@@ -48,9 +48,10 @@ a <strong>Problem</strong>, the <strong>Pattern</strong> that solves it, a compl
 watch for. Every example validates on its own; sprites and the map's tiles are left for you to supply. For the
 fields of each entity, see <a href="/reference/index.html#all-entity-types">All entity types</a>.</p>
 <blockquote>
-<p>Adding a recipe: drop a new <code>web/recipes/&lt;slug&gt;.md</code> file (the filename is the URL slug,
+<p>Adding a recipe: drop a new <code>recipes/&lt;slug&gt;.md</code> file (the filename is the URL slug,
 the first <code># heading</code> is the title), then add one bullet to the list below. Nothing else
-to wire up.</p>
+to wire up. Check it with <code>python3 tools/check_recipes.py recipes/&lt;slug&gt;.md</code>: every recipe's YAML must validate
+with the real engine (sprites, maps and sounds may stay placeholders).</p>
 </blockquote>
 <h2>Actors &amp; stats</h2>
 <ul>
@@ -66,6 +67,7 @@ to wire up.</p>
 <li><a href="/recipes/xp-and-levels.html">XP and level-up</a> — a guarded Trigger chain that can't run away.</li>
 <li><a href="/recipes/talents-at-levels.html">Talents unlocked at a level</a> — a choice menu that puts a new skill on the hotbar.</li>
 <li><a href="/recipes/talent-trees.html">Talent trees</a> — points from level-ups, talents that unlock from the bottom up.</li>
+<li><a href="/recipes/skill-trainer.html">A trainer who sells new skills</a> — level, attribute and gold barriers; swap a hotbar slot.</li>
 <li><a href="/recipes/character-page.html">A character page with equipment slots</a> — what you wear and your stats on one page.</li>
 <li><a href="/recipes/respawn-on-death.html">Respawn a player on death</a> — fall, a countdown, then rise at a graveyard.</li>
 </ul>
@@ -86,6 +88,9 @@ to wire up.</p>
 <li><a href="/recipes/crowd-control.html">Stuns and interrupts with a swing lockout</a> — stop a monster attacking for a while.</li>
 <li><a href="/recipes/slows-that-dont-stack.html">Slows that don't stack</a> — <code>temp_speed_target</code> with a lock.</li>
 <li><a href="/recipes/shields-and-mitigation.html">Shields and damage reduction with a hurt Trigger</a> — wards and guard stances.</li>
+<li><a href="/recipes/dodge-block-resist.html">Dodge, block and resist, with a timed Block skill</a> — chances from stats; a short window that beats a big hit.</li>
+<li><a href="/recipes/combat-tells-and-interrupts.html">Combat tells and interruptible casts</a> — a wind-up to step away from, a spell to kick.</li>
+<li><a href="/recipes/projectiles.html">Arrows and bolts that fly</a> — a fast, untargetable missile actor that homes on the target.</li>
 </ul>
 <h2>Monsters &amp; bosses</h2>
 <ul>
@@ -102,6 +107,7 @@ to wire up.</p>
 <li><a href="/recipes/items-as-resources.html">Items as resources: equip, use, drop</a> — inventory menus and one weapon at a time.</li>
 <li><a href="/recipes/vendor-with-gold-check.html">A vendor with a gold check</a> — buy and sell from an NPC's menu.</li>
 <li><a href="/recipes/loot-drop-and-pickup.html">Drop loot on death and let a player claim it</a> — a bag that pays whoever walks onto it.</li>
+<li><a href="/recipes/gathering-and-crafting.html">Gathering nodes and a crafter</a> — a node that regrows, a smith that lists only what you can make.</li>
 </ul>
 <h2>Quests &amp; NPCs</h2>
 <ul>
@@ -109,6 +115,7 @@ to wire up.</p>
 <li><a href="/recipes/quest-log.html">Show a quest in the Quests page</a> — <code>Quest</code> and <code>Step</code> over the same step resource.</li>
 <li><a href="/recipes/choices-and-favour.html">Choices that change dialog and shops</a> — sides, favour and branching dialog.</li>
 <li><a href="/recipes/barks-and-feedback.html">Ambient barks and failure feedback</a> — public and private <code>echo_self</code>, with <code>duration</code>.</li>
+<li><a href="/recipes/patrols-that-stop-to-talk.html">Patrols that walk a round and stop to talk</a> — <code>use_track</code> with a hold; walkers that walk.</li>
 </ul>
 <h2>World &amp; maps</h2>
 <ul>
@@ -117,11 +124,13 @@ to wire up.</p>
 <li><a href="/recipes/tall-art-props.html">Trees, walls and other tall art</a> — untargetable actors over ghost obstacle tiles.</li>
 <li><a href="/recipes/corner-pathing-with-nav.html">Help pathfinding round corners with Nav points</a> — doorways and tight gaps.</li>
 <li><a href="/recipes/distances-and-areas.html">Ranges, sight and area sizes</a> — isometric pixels, everywhere.</li>
+<li><a href="/recipes/ground-surfaces.html">Ground that changes pace and footsteps</a> — snow, bog and road with <code>Surface</code>.</li>
 </ul>
 <h2>Look &amp; sound</h2>
 <ul>
 <li><a href="/recipes/campaign-credits.html">Credit the people whose work you used</a> — <code>Main.credits</code>, read from the System menu.</li>
 <li><a href="/recipes/combat-text.html">Floating combat numbers</a> — <code>combat_text</code> on a Resource.</li>
+<li><a href="/recipes/screen-cues.html">Screen cues for low health and low mana</a> — a vignette on the player's own screen.</li>
 <li><a href="/recipes/recolour-with-skins.html">Recolour one sprite for many actors</a> — Skins and Masks.</li>
 <li><a href="/recipes/backgrounds-and-floors.html">Parallax backgrounds and floor decals</a> — scenery behind and under the map.</li>
 <li><a href="/recipes/sounds-and-ambience.html">Sounds on animations and map ambience</a> — one-shot and looping Sounds.</li>
@@ -131,7 +140,7 @@ to wire up.</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.423 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.438 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

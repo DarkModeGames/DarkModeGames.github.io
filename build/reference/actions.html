@@ -43,7 +43,33 @@
 
     <main class="content">
         <h1>Action Function Reference</h1>
-<p>All 91 action functions. Each block is a ready-to-copy YAML scaffold wiring the function into an Action (and its Parameter entries). Generated from the engine.</p>
+<p>All 101 action functions. Each block is a ready-to-copy YAML scaffold wiring the function into an Action (and its Parameter entries). Generated from the engine.</p>
+<p><a id="area_of_effect_at_aim"></a></p>
+<h2>area_of_effect_at_aim</h2>
+<p>Executes action on every actor in an area centred where the caller aims: along its heading, where the mouse points (no further than range), or at range when aiming with the keys or the stick (and for mobs). The caller turns that way.</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">area_of_effect_at_aim</span>
+<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">p_action</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">p_radius</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">p_range</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">p_actor</span><span class="p p-Indicator">]</span>
+<span class="nt">Parameter</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">p_action</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># KeyRef to Action entity to execute on each affected actor (required)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">action</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Action</span>
+<span class="w">  </span><span class="nt">p_radius</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># Radius in isometric pixels: hits every actor whose centre is within it, r px sideways and r/2 px up or down on screen (required)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">radius</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
+<span class="w">  </span><span class="nt">p_range</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># The farthest the centre may land, in isometric pixels (required)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">range</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
+<span class="w">  </span><span class="nt">p_actor</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># KeyRef to Actor entity spawned at the centre first, to show where it lands, e.g. a burst that despawns itself (optional)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actor</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Actor</span>
+</code></pre></div>
+
 <p><a id="area_of_effect_at_self"></a></p>
 <h2>area_of_effect_at_self</h2>
 <p>Executes specified action on all actors within elliptical area centered at caller's position.</p>
@@ -79,7 +105,7 @@
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">distance</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 <span class="w">  </span><span class="nt">p_radial</span><span class="p">:</span>
-<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s bearing (required)</span>
+<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s heading (required)</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">radial</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 <span class="w">  </span><span class="nt">p_radius</span><span class="p">:</span>
@@ -123,7 +149,7 @@
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">distance</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 <span class="w">  </span><span class="nt">p_radial</span><span class="p">:</span>
-<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s bearing (required)</span>
+<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s heading (required)</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">radial</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 <span class="w">  </span><span class="nt">p_radius</span><span class="p">:</span>
@@ -282,6 +308,20 @@
 <span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
 </code></pre></div>
 
+<p><a id="control_target"></a></p>
+<h2>control_target</h2>
+<p>The caller (a player) steers the target for <code>duration</code> seconds: the camera follows the target, the player's right-click, Interact flag and WASD / stick move it, a target the player picks becomes its target, and right-click on another actor starts the target's auto_interact on it (or walks up to it). The player's own body stands still, the target's Strategy waits, and the fog lifts around the target on the player's screen. It ends when the time runs out, when either actor leaves the world or the map (a death by change of form counts), or with release_control_self. Nothing happens when the caller is not a player, the target is a player or the caller, the target is on another map, or another player already controls it; any other rule (only your own pet, only a weakened enemy) goes in the action's <code>if</code>. Casting it again on the same target renews the time; on another target, control moves there. The built-in measures <code>$controlling</code> (on the player) and <code>$controlled</code> (on the target) are 1 meanwhile.</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">control_target</span>
+<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">p_duration</span><span class="p p-Indicator">]</span>
+<span class="nt">Parameter</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">p_duration</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># Seconds the control lasts (required)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">duration</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
+</code></pre></div>
+
 <p><a id="despawn_self"></a></p>
 <h2>despawn_self</h2>
 <p>No parameters required Removes calling actor from the game world permanently.</p>
@@ -400,7 +440,7 @@
 
 <p><a id="follow_master"></a></p>
 <h2>follow_master</h2>
-<p>Moves the caller to its slot in its master's formation, turned with the way the master faces: its direction of travel while it moves, or a bearing it turns to while it stands. A minion's slot is its place among its master's minions, in the order they were spawned, so a gap closes when one goes. It walks at its master's speed near its slot and faster the further it is from it, to catch up (this sets the caller's speed). Run it often, e.g. as a Strategy behaviour's action: a new path is only planned when the slot has moved a little way, or the minion stands off its slot.</p>
+<p>Moves the caller to its slot in its master's formation, turned with the way the master faces: its direction of travel while it moves, or a heading it turns to while it stands. A minion's slot is its place among its master's minions, in the order they were spawned, so a gap closes when one goes. It walks at its master's speed near its slot and faster the further it is from it, to catch up (this sets the caller's speed). Run it often, e.g. as a Strategy behaviour's action: a new path is only planned when the slot has moved a little way, or the minion stands off its slot.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">follow_master</span>
@@ -559,7 +599,7 @@
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">distance</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 <span class="w">  </span><span class="nt">p_radial</span><span class="p">:</span>
-<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s bearing, where 0° is forward (required)</span>
+<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s heading, where 0° is forward (required)</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">radial</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 </code></pre></div>
@@ -586,7 +626,7 @@
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">distance</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 <span class="w">  </span><span class="nt">p_radial</span><span class="p">:</span>
-<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s bearing, where 0° is forward (required)</span>
+<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s heading, where 0° is forward (required)</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">radial</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 </code></pre></div>
@@ -621,11 +661,16 @@
 
 <p><a id="open_waypoints"></a></p>
 <h2>open_waypoints</h2>
-<p>No parameters. Opens the waypoint list for the caller's player (the target's player, when the caller is not a player): the map page, paged over every map with a waypoint that player has found. Choosing a waypoint opens its menu, but only while that player stands at a found waypoint (Diablo II style). Put it on a waypoint's prop (its on_interact) so using the waypoint lists where it can take you.</p>
+<p>from: "waypoint" (default) or "anywhere" (optional). Opens the waypoint list for the caller's player (the target's player, when the caller is not a player): the map page, paged over every map with a waypoint that player has found. Choosing a waypoint opens its menu, but only while that player stands at a found waypoint (Diablo II style). Put it on a waypoint's prop (its on_interact) so using the waypoint lists where it can take you. With from: anywhere the list travels from wherever the player stands, until the map closes: a portable waypoint (an item, a skill), with any cooldown or cost kept by the campaign.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">open_waypoints</span>
-<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">p_from</span><span class="p p-Indicator">]</span>
+<span class="nt">Parameter</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">p_from</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># &quot;waypoint&quot; (travel only while standing at a found waypoint) or &quot;anywhere&quot; (a portable waypoint) (optional; default waypoint)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">from</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anywhere</span>
 </code></pre></div>
 
 <p><a id="open_options"></a></p>
@@ -765,6 +810,15 @@
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 </code></pre></div>
 
+<p><a id="release_control_self"></a></p>
+<h2>release_control_self</h2>
+<p>No parameters. Ends the caller's control_target now: input and the camera go back to the player's own body, and the controlled actor's Strategy resumes. Nothing happens when the caller controls nothing.</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">release_control_self</span>
+<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+</code></pre></div>
+
 <p><a id="remove_particle_self"></a></p>
 <h2>remove_particle_self</h2>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
@@ -790,6 +844,15 @@
 <span class="w">    </span><span class="c1"># Particle key to remove (optional; absent = clear all)</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">particle</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Particle</span>
+</code></pre></div>
+
+<p><a id="rename_target"></a></p>
+<h2>rename_target</h2>
+<p>No parameters. Asks the caller's player to type a name for the target (the chat pop-up), and renames it, for every player to see. Only for the caller's own minion whose Actor is renamable (e.g. a hunter's pet); otherwise nothing happens. The name is cleaned like chat and cut to 24 characters. The owner remembers it for that kind of actor, so its next summon of that actor comes back with the name (kept in the player's save).</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rename_target</span>
+<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
 </code></pre></div>
 
 <p><a id="set_destination_self"></a></p>
@@ -970,6 +1033,44 @@
 <span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
 </code></pre></div>
 
+<p><a id="shoot_projectile"></a></p>
+<h2>shoot_projectile</h2>
+<p>Shoots a projectile along the caller's heading. It flies straight until it hits, reaches its range or meets a wall. The caller and untargetable actors are never hit. The caller turns that way.</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shoot_projectile</span>
+<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">p_action</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">p_actor</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">p_range</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">p_group</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">p_pierce</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">p_speed</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">p_width</span><span class="p p-Indicator">]</span>
+<span class="nt">Parameter</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">p_action</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># KeyRef to Action entity run on each actor hit, with the caller as caller and the actor hit as target (required)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">action</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Action</span>
+<span class="w">  </span><span class="nt">p_actor</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># KeyRef to Actor entity: how the projectile looks. It is spawned at the caller and moved by the engine; give it no Strategy (required)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actor</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Actor</span>
+<span class="w">  </span><span class="nt">p_range</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># How far it flies, in isometric pixels (required)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">range</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
+<span class="w">  </span><span class="nt">p_group</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># KeyRef to Group entity: only its members are hit (optional; default every targetable actor)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">group</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Group</span>
+<span class="w">  </span><span class="nt">p_pierce</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># true: it goes on through what it hits, hitting each actor once; false (default): the first hit ends it</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pierce</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># true | false</span>
+<span class="w">  </span><span class="nt">p_speed</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># Isometric pixels a second (default 600)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">speed</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
+<span class="w">  </span><span class="nt">p_width</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># How close an actor&#39;s centre must come to be hit, in isometric pixels (default 16)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">width</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
+</code></pre></div>
+
 <p><a id="show_connection_info"></a></p>
 <h2>show_connection_info</h2>
 <p>No parameters required Displays connection and network information. Currently a placeholder.</p>
@@ -1024,7 +1125,7 @@
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">distance</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 <span class="w">  </span><span class="nt">p_radial</span><span class="p">:</span>
-<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s bearing (required)</span>
+<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s heading (required)</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">radial</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 </code></pre></div>
@@ -1060,7 +1161,7 @@
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">distance</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 <span class="w">  </span><span class="nt">p_radial</span><span class="p">:</span>
-<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s bearing (required)</span>
+<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s heading (required)</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">radial</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 </code></pre></div>
@@ -1205,7 +1306,7 @@
 
 <p><a id="teleport"></a></p>
 <h2>teleport</h2>
-<p>Teleports caller forward in current bearing direction by specified distance.</p>
+<p>Teleports caller forward in current heading by specified distance.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">teleport</span>
@@ -1239,7 +1340,7 @@
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">distance</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 <span class="w">  </span><span class="nt">p_radial</span><span class="p">:</span>
-<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s bearing, where 0° is forward (required)</span>
+<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s heading, where 0° is forward (required)</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">radial</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 </code></pre></div>
@@ -1280,7 +1381,7 @@
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">distance</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 <span class="w">  </span><span class="nt">p_radial</span><span class="p">:</span>
-<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to target&#39;s bearing, where 0° is forward (required)</span>
+<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to target&#39;s heading, where 0° is forward (required)</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">radial</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 </code></pre></div>
@@ -1299,6 +1400,20 @@
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Vector</span>
 </code></pre></div>
 
+<p><a id="teleport_to_aim"></a></p>
+<h2>teleport_to_aim</h2>
+<p>Teleports the caller to where it aims: along its heading, where the mouse points (no further than range), or range away when aiming with the keys or the stick (and for mobs). If that point can't be stood on, the farthest point along the way that can. The caller turns that way.</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">teleport_to_aim</span>
+<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">p_range</span><span class="p p-Indicator">]</span>
+<span class="nt">Parameter</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">p_range</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># The farthest the caller may go, in isometric pixels (required)</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">range</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
+</code></pre></div>
+
 <p><a id="teleport_to_radial"></a></p>
 <h2>teleport_to_radial</h2>
 <p>Teleports caller to position at specified radial angle and distance from current location.</p>
@@ -1312,7 +1427,7 @@
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">distance</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 <span class="w">  </span><span class="nt">p_radial</span><span class="p">:</span>
-<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s bearing, where 0° is forward (required)</span>
+<span class="w">    </span><span class="c1"># Angle in degrees (0-360) relative to caller&#39;s heading, where 0° is forward (required)</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">radial</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w">  </span><span class="c1"># Dice</span>
 </code></pre></div>
@@ -1400,7 +1515,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.423 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.438 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

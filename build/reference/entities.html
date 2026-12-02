@@ -43,7 +43,7 @@
 
     <main class="content">
         <h1>Entity Reference</h1>
-<p>Every one of the 36 entity types and its fields. Each block is a ready-to-copy YAML scaffold — required fields carry a default, optional fields are <code>null</code> (and dissolve away on load). Generated from the engine.</p>
+<p>Every one of the 44 entity types and its fields. Each block is a ready-to-copy YAML scaffold — required fields carry a default, optional fields are <code>null</code> (and dissolve away on load). Generated from the engine.</p>
 <p><a id="action"></a></p>
 <h2>Action</h2>
 <p>Action Entity An action used by an actor to effect resources.</p>
@@ -74,8 +74,8 @@
 <span class="w">  </span><span class="nt">exampleActor</span><span class="p">:</span>
 <span class="w">    </span><span class="c1"># Size of actor&#39;s base circle in pixels. An actor with base 0 (the default) has no base collider, so area effects never hit it.</span>
 <span class="w">    </span><span class="nt">base</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Integer</span>
-<span class="w">    </span><span class="c1"># Current facing direction in degrees (0-360). Default north (0).</span>
-<span class="w">    </span><span class="nt">bearing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">  </span><span class="c1"># Integer</span>
+<span class="w">    </span><span class="c1"># The direction the actor aims, in degrees 0-359 (0 east, 90 down the screen). Set at run time: a player aims with the mouse, the arrow keys or the right stick; a mob aims at what it attacks. Read it with the `heading` measure.</span>
+<span class="w">    </span><span class="nt">heading</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">  </span><span class="c1"># Integer</span>
 <span class="w">    </span><span class="c1"># Dialog entity shown when a player interacts with this actor.</span>
 <span class="w">    </span><span class="nt">dialog</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Dialog</span>
 <span class="w">    </span><span class="c1"># If true, the actor starts flying: it ignores walls and the navmesh (moves straight to its destination) and is stopped only by boundary tiles. Toggle at runtime with the fly_*/land_* actions.</span>
@@ -102,6 +102,10 @@
 <span class="w">    </span><span class="nt">perception</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Integer</span>
 <span class="w">    </span><span class="c1"># Private resources visible only on own data plate.</span>
 <span class="w">    </span><span class="nt">private</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Array[Resource]</span>
+<span class="w">    </span><span class="c1"># If true, the player whose minion this is (its master) may give it a name with the rename_target action, e.g. a hunter&#39;s pet. The owner remembers the name for this kind of actor, so it comes back named when summoned again.</span>
+<span class="w">    </span><span class="nt">renamable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># If true and this actor is a player&#39;s minion (its master), it sees for that player: the fog lifts around it on their screen and whatever it sees shows there, like a ward, a scout or a familiar. Its perception sets how far. Targeting still needs the player&#39;s own view.</span>
+<span class="w">    </span><span class="nt">vision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">  </span><span class="c1"># Boolean</span>
 <span class="w">    </span><span class="c1"># Public resources visible on target focus plate when other actors view this actor.</span>
 <span class="w">    </span><span class="nt">public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Array[Resource]</span>
 <span class="w">    </span><span class="c1"># Resource entities associated with this actor.</span>
@@ -463,11 +467,11 @@
 <p>Particle Entity A cosmetic sprite attached to an actor via the attach_particle actions. It follows the actor and optionally drifts (direction degrees + speed). Purely visual — the attached set replicates, so it shows on every client with no extra networking.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Particle</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleParticle</span><span class="p">:</span>
-<span class="w">    </span><span class="c1"># Drift direction as a bearing: degrees relative to the way the actor faces (0 = forward, 90 = clockwise). 0..360.</span>
+<span class="w">    </span><span class="c1"># Drift direction: degrees relative to the actor&#39;s heading (0 = the way it aims, 90 = clockwise). 0..360.</span>
 <span class="w">    </span><span class="nt">direction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">  </span><span class="c1"># Integer</span>
 <span class="w">    </span><span class="c1"># Frame indices into the sheet, in play order.</span>
 <span class="w">    </span><span class="nt">frames</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span><span class="w">  </span><span class="c1"># Array[Integer]</span>
-<span class="w">    </span><span class="c1"># If true, the drift bearing is captured once when the particle is attached (fixed to the facing at that moment); if false (default), it tracks the actor&#39;s current facing each frame.</span>
+<span class="w">    </span><span class="c1"># If true, the drift direction is captured once when the particle is attached (fixed to the facing at that moment); if false (default), it tracks the actor&#39;s current facing each frame.</span>
 <span class="w">    </span><span class="nt">lock</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Boolean</span>
 <span class="w">    </span><span class="c1"># If true, the animation repeats; otherwise it holds on the last frame.</span>
 <span class="w">    </span><span class="nt">loop</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Boolean</span>
@@ -646,6 +650,25 @@
 <span class="w">    </span><span class="nt">behaviors</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Array[Behavior]</span>
 </code></pre></div>
 
+<p><a id="surface"></a></p>
+<h2>Surface</h2>
+<p>Surface Entity The kind of ground a Tile is: snow, bog, road, lamplight. Named by Tile.surface. An actor standing on it moves at its pace, hears its footsteps while it walks or runs, and has its on_enter and on_exit actions run on it. Where layers stack, the topmost tile with a surface wins. Flying actors stand on no surface. See the recipe <a href="/recipes/ground-surfaces.html">Ground that changes pace and footsteps</a>.</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">Surface</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">exampleSurface</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># Display name of the ground (optional).</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># String</span>
+<span class="w">    </span><span class="c1"># Reference to an Action entity run each time an actor steps onto this ground (caller = target = the actor, like a Trigger). Runs on the host.</span>
+<span class="w">    </span><span class="nt">on_enter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Action</span>
+<span class="w">    </span><span class="c1"># Reference to an Action entity run each time an actor steps off this ground, before the next ground&#39;s on_enter (caller = target = the actor). Taking off into flight counts as stepping off. Runs on the host.</span>
+<span class="w">    </span><span class="nt">on_exit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Action</span>
+<span class="w">    </span><span class="c1"># Reference to a Sound entity: the footsteps while the actor plays its run clip here, in place of that clip&#39;s own sound. Absent = the clip&#39;s sound.</span>
+<span class="w">    </span><span class="nt">run_sound</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Sound</span>
+<span class="w">    </span><span class="c1"># Pace on this ground, multiplied into the actor&#39;s speed (0.5 = half pace, 1.5 = half again). Default 1.0. It never changes the actor&#39;s own speed, so speed actions, slows and roots stack with it. Must be above 0 (at least 0.01).</span>
+<span class="w">    </span><span class="nt">speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span><span class="w">  </span><span class="c1"># Float</span>
+<span class="w">    </span><span class="c1"># Reference to a Sound entity: the footsteps while the actor plays its walk clip here, in place of that clip&#39;s own sound. Absent = the clip&#39;s sound.</span>
+<span class="w">    </span><span class="nt">walk_sound</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Sound</span>
+</code></pre></div>
+
 <p><a id="quest"></a></p>
 <h2>Quest</h2>
 <p>Quest Entity A quest in the player's Quests page (ticket 275). Its state is one Resource the campaign already sets: 0 means not started (not listed); the Step with the highest <code>value</code> at or below the resource's value is the current one; a Step with <code>done: true</code> moves the quest to Completed. No actions of its own.</p>
@@ -726,6 +749,8 @@
 <span class="w">    </span><span class="nt">obstacle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Face</span>
 <span class="w">    </span><span class="c1"># Y-sort origin offset for rendering layering.</span>
 <span class="w">    </span><span class="nt">origin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Integer</span>
+<span class="w">    </span><span class="c1"># Reference to a Surface entity: the kind of ground this tile is (its pace, footsteps and enter/exit actions). Absent = plain ground.</span>
+<span class="w">    </span><span class="nt">surface</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Surface</span>
 <span class="w">    </span><span class="c1"># Symbol identifier for this tile type.</span>
 <span class="w">    </span><span class="nt">symbol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># String</span>
 </code></pre></div>
@@ -828,7 +853,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.423 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.438 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>
