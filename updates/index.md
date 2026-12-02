@@ -22,6 +22,12 @@ Release notes for Isometry, newest first.
   Skill cooldowns show the skill's own icon. The focus-corner pin buttons are gone (the focus keys still pin).
   Utilities have their own chip in the resources view.
 
+- **Scrolls for places.** The Scroll of Lantern's Rest (sold by Widow Pell) takes you to Tallow Square; the Scroll of the
+  Vigil Lamps (sold by Brother-Knight Osk) takes you to his lamps before the Vigil Gate. Each is sold only where it
+  leads. Your old Portal Scrolls are now Scrolls of Lantern's Rest.
+- **The moor's wanderers react to the dead.** The Road Warden fights monsters that come close; the Wick Lamp-Tender
+  runs from them.
+
 ### For campaign makers
 - **NPC Timers stay staggered in long sessions.** A timer's start delay used the actor's instance id as a float,
   which lost its fraction once ids grew large, so every NPC ticked together again.
