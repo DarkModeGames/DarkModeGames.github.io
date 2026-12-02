@@ -48,6 +48,28 @@
 <p>Adding a release: copy the most recent <code>## vX.Y — date</code> block to the top and fill in
 grouped bullets in plain language.</p>
 </blockquote>
+<h2>v0.441 — Footsteps in time, pets that wait for you, and quieter steps (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>Footsteps in time.</strong> Every person, Calling and humanoid monster puts its feet down as often as its steps sound,
+  walking or running. Footsteps are also much quieter.</li>
+<li><strong>Pets and minions wait for you.</strong> Clicking an enemy to look at it no longer starts a fight. Your pet goes in once
+  you attack, or once the enemy does. The Attack order (Ctrl+1) sends it in first.</li>
+<li><strong>Beast's Eyes</strong> (Hunter, from Kettil): steer your pet by hand for 15 seconds. Use it again to come back.</li>
+<li><strong>Tame and Pet on the bar.</strong> A Hunter with no pet sees Tame on the resource bar; once tamed, Pet takes its place.</li>
+<li><strong>Arrive in front of the gate.</strong> Walking from Lantern's Rest to the moor puts you on the road outside the Mud Gate,
+  and the Cathedral's portcullis lands you straight in front of it.</li>
+<li><strong>The Portal Scroll</strong> shows a casting animation through its 10 seconds.</li>
+<li><strong>Health has a menu:</strong> drink a Healing Draught from it (Shift+1).</li>
+<li><strong>Small changes.</strong> Lie Still is now called Hide. Releasing a pet closes the menu. A fallen hero's skill bar is empty.
+  Skill cooldowns show the skill's own icon. The focus-corner pin buttons are gone (the focus keys still pin).
+  Utilities have their own chip in the resources view.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong>NPC Timers stay staggered in long sessions.</strong> A timer's start delay used the actor's instance id as a float,
+  which lost its fraction once ids grew large, so every NPC ticked together again.</li>
+</ul>
 <h2>v0.438 — Skill shots, ground you can feel, and keys for every tile (still beta)</h2>
 <h3>For players</h3>
 <ul>
@@ -309,7 +331,7 @@ documentation site.</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.438 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.441 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>
