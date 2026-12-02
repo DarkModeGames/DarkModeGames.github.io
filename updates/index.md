@@ -5,6 +5,27 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v0.441 — Footsteps in time, pets that wait for you, and quieter steps (still beta)
+
+### For players
+- **Footsteps in time.** Every person, Calling and humanoid monster puts its feet down as often as its steps sound,
+  walking or running. Footsteps are also much quieter.
+- **Pets and minions wait for you.** Clicking an enemy to look at it no longer starts a fight. Your pet goes in once
+  you attack, or once the enemy does. The Attack order (Ctrl+1) sends it in first.
+- **Beast's Eyes** (Hunter, from Kettil): steer your pet by hand for 15 seconds. Use it again to come back.
+- **Tame and Pet on the bar.** A Hunter with no pet sees Tame on the resource bar; once tamed, Pet takes its place.
+- **Arrive in front of the gate.** Walking from Lantern's Rest to the moor puts you on the road outside the Mud Gate,
+  and the Cathedral's portcullis lands you straight in front of it.
+- **The Portal Scroll** shows a casting animation through its 10 seconds.
+- **Health has a menu:** drink a Healing Draught from it (Shift+1).
+- **Small changes.** Lie Still is now called Hide. Releasing a pet closes the menu. A fallen hero's skill bar is empty.
+  Skill cooldowns show the skill's own icon. The focus-corner pin buttons are gone (the focus keys still pin).
+  Utilities have their own chip in the resources view.
+
+### For campaign makers
+- **NPC Timers stay staggered in long sessions.** A timer's start delay used the actor's instance id as a float,
+  which lost its fraction once ids grew large, so every NPC ticked together again.
+
 ## v0.438 — Skill shots, ground you can feel, and keys for every tile (still beta)
 
 ### For players
