@@ -48,6 +48,58 @@
 <p>Adding a release: copy the most recent <code>## vX.Y — date</code> block to the top and fill in
 grouped bullets in plain language.</p>
 </blockquote>
+<h2>v0.458 — A skills page for every body, a gamepad that reaches everything, and rules for campaigns (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>The Skills page shows everything your body knows.</strong> Each skill is in a grid, with a search box and a tag
+  filter (Q / E). A skill you can't use yet is greyed out and says why ("Level 4", "Talent: …"). Pick one up and
+  put it on a key; pick up a key's skill and press it again to take it off. Each form (a Druid's wolf, a
+  specialty) keeps its own bar. While you are in a fight the bar can't change: the page says "Not while engaged".</li>
+<li><strong>Gamepads reach every page.</strong> The skills are now a trigger and a face button: hold <strong>LT</strong> for skills 1–4 or
+  <strong>RT</strong> for 5–8 and press <strong>X / Y / A / B</strong>; both triggers for skill 9. The resource tiles moved to a trigger and
+  the <strong>D-pad</strong>. The D-pad on its own only targets, so picking a target never fires a skill. Saved pad bindings that
+  were still on the old defaults move over by themselves.</li>
+<li><strong>Buttons show their button.</strong> Yes / No boxes take <strong>A</strong> for Yes and <strong>B</strong> for No. The Keybinds and Gamepad pages
+  save with <strong>Start</strong> and reset with <strong>Y</strong>. On a keyboard: Enter, Esc, Ctrl+S and Backspace.</li>
+<li><strong>Hold to scroll.</strong> Hold a direction in any menu and the selection keeps moving.</li>
+<li><strong>The Character page works with a gamepad</strong>: pick a slot, then an item, and read its tooltip.</li>
+<li><strong>Rewards you can read before you choose.</strong> A quest reward's icon and name sit in the dialog; hover one, or step
+  through them with <strong>Q / E</strong> (the shoulders), to see its tooltip.</li>
+<li><strong>Picking a target is not attacking it.</strong> You fight back on your own only at an enemy you have already hit.</li>
+<li><strong>Talent trees are tabs of icons</strong>, and a tree can be reset from the Talents page (<strong>Y</strong>). Menus with nothing to
+  show are hidden.</li>
+<li><strong>The confirmation box</strong> is centred, with even space around it.</li>
+</ul>
+<h3>Aurelia</h3>
+<ul>
+<li><strong>The story up front.</strong> The welcome note opens with what happened to the king and his heir, lists the Callings by
+  what they do, and names each teacher's place as the map does. New map labels for the town's teachers, and every
+  place has a short description. Each quest tells you who to see next.</li>
+<li><strong>Clearer names.</strong> One name for each thing: Brother-Knight Eskil, the Old Gate, the Moot Stone, the Town Scroll,
+  the church. Description in dialogs is set in italic, apart from what people say.</li>
+<li><strong>Hardcore.</strong> Swear it from your resources: if you fall, nobody reads your name back. A fallen hardcore hero can
+  begin again as a fresh Unsworn.</li>
+<li><strong>Bosses</strong> warn before their worst blows, call adds with a job, and have one cast you can interrupt.</li>
+<li><strong>Balance.</strong> Healers' damage cooldowns, a cheaper Frost-Count, sturdier Warriors and Rogues, and a reworked
+  Druid: Nightmare, and the Wolfskin, Bearskin and Crowskin specialties.</li>
+<li><strong>The launcher</strong> has a Fullscreen box.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong>Main rules.</strong> New optional Main fields set the campaign's global rules; every default plays as before:
+  <code>show_talents</code>, <code>show_map</code>, <code>show_resources</code>, <code>show_character</code>, <code>show_skills</code>, <code>show_quests</code>, <code>allow_chat</code>,
+  <code>allow_bar_changes</code>, <code>lock_bar_while_engaged</code>, <code>engaged_seconds</code>, <code>allow_talent_changes</code>, <code>travel_from_anywhere</code>,
+  <code>allow_minion_renaming</code>, <code>combat_text</code>, <code>default_react_automatically</code>, <code>default_mouse_over_casting</code>,
+  <code>default_walk</code>, <code>respawn_scale</code> and <code>max_players</code>. See the <a href="/reference/entities.html#main">Main reference</a>.</li>
+<li><strong>Known skills.</strong> <code>Actor.skills</code> lists every skill the body knows. A Skill's <code>if</code> locks it until the condition
+  holds, with <code>locked</code> as the reason; the engine fills empty keys as skills unlock. Skills take <code>tags</code> for the
+  Skills page's filter.</li>
+<li><strong>Previews in dialogs.</strong> <code>{{preview:key}}</code> shows a Resource's, Measure's or Skill's icon and name, with its tooltip.</li>
+<li><strong><code>@acted_on</code></strong> is 1 when the caller's last act landed on the target, for reactions that should only answer a
+  fight the player started.</li>
+<li><strong>Fixes.</strong> NPC Timer start delays and Strategy ticks are spread by spawn order, so NPCs no longer bunch onto the
+  same frames.</li>
+</ul>
 <h2>v0.441 — Footsteps in time, pets that wait for you, and quieter steps (still beta)</h2>
 <h3>For players</h3>
 <ul>
@@ -340,7 +392,7 @@ documentation site.</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.441 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.458 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

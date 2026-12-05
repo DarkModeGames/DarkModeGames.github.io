@@ -130,6 +130,15 @@
 <blockquote>
 <p>Tip: Use templating tokens only inside a Dialog's <code>text</code> field. They work for both resources and measures.</p>
 </blockquote>
+<h3>Previewing a resource, measure or skill</h3>
+<p>A third token, <code>preview:</code>, shows an entity in the text instead of a value: its icon and its name, as with a quest's rewards. The player can rest the mouse on it, or click it, to see its tooltip (its name and description). With a keyboard or gamepad, the tab keys step through the previews on the page.</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">Dialog</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rewardDialog</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The Smith</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Bring</span><span class="nv"> </span><span class="s">me</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">pelts</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">choose</span><span class="nv"> </span><span class="s">one:</span><span class="nv"> </span><span class="s">{{preview:swordResource}}</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">{{preview:tunicResource}}.&quot;</span>
+</code></pre></div>
+
+<p>A preview can name a <a href="/reference/entities.html#resource">Resource</a>, a Measure or a <a href="/reference/entities.html#skill">Skill</a>. Validation reports a preview of a key that does not exist, or of any other kind of entity.</p>
 <h2>Waypoints: map markers</h2>
 <p>A Waypoint is a named, discoverable location on a <a href="/manual/guides/build-a-map.html">map</a>. It gives the player a marker to recognize and travel toward. Every Waypoint field is optional.</p>
 <p>The example defines one waypoint, <code>townCenter</code>.</p>
@@ -223,7 +232,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.441 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.458 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

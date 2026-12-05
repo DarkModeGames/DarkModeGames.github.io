@@ -49,7 +49,7 @@ Release notes for Isometry, newest first.
 - **Known skills.** `Actor.skills` lists every skill the body knows. A Skill's `if` locks it until the condition
   holds, with `locked` as the reason; the engine fills empty keys as skills unlock. Skills take `tags` for the
   Skills page's filter.
-- **Previews in dialogs.** `{{preview:key}}` shows a Resource's, Measure's or Skill's icon and name, with its tooltip.
+- **Previews in dialogs.** {% raw %}`{{preview:key}}`{% endraw %} shows a Resource's, Measure's or Skill's icon and name, with its tooltip.
 - **`@acted_on`** is 1 when the caller's last act landed on the target, for reactions that should only answer a
   fight the player started.
 - **Fixes.** NPC Timer start delays and Strategy ticks are spread by spawn order, so NPCs no longer bunch onto the

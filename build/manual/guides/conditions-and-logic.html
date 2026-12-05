@@ -154,6 +154,7 @@
 <li><code>auto_interacting</code> — <code>1</code> while the actor is auto-interacting (repeating its <code>auto_interact</code> skill on a target), otherwise <code>0</code>. A <code>reaction</code> can check <code>$auto_interacting == 0</code> so it never switches what the player is already doing.</li>
 <li><code>moving</code> — <code>1</code> while the actor is moving, for any reason, otherwise <code>0</code>. A <code>reaction</code> can check <code>$moving == 0</code> so it never stops a player who is walking away.</li>
 <li><code>is_target</code> — <code>1</code> when the <em>target</em> is the <em>caller's</em> current target, otherwise <code>0</code>. Read it as <code>@is_target</code>: like <code>mine</code> it relates the two actors, so <code>$is_target</code> is always <code>0</code>. In a <code>reaction</code> it answers "is the one who acted on me the one I'm fighting?".</li>
+<li><code>acted_on</code> — <code>1</code> when the <em>caller's</em> last action on another actor (one that engages them) landed on the <em>target</em>, otherwise <code>0</code>. Read it as <code>@acted_on</code>; <code>$acted_on</code> is always <code>0</code>. Selecting a target is not acting on it, so a <code>reaction</code> gated on <code>@acted_on</code> fights back only at a target the player has already hit, never at one they have only picked.</li>
 <li><code>order</code> — a minion's order from its master in the Minions menu: 0 Follow (the default), 1 Attack (it is also pointed at the master's target), 2 Stay (its current spot also becomes its home).</li>
 <li><code>flying</code> — <code>1</code> if the actor is currently flying, otherwise <code>0</code>. For example, gate a melee action on <code>@flying = 0</code> so it misses airborne targets.</li>
 <li><code>surface_speed</code> — the pace of the ground the actor stands on: its <a href="/reference/entities.html#surface">Surface</a>'s <code>speed</code>, or <code>1</code> off any Surface and while flying. It has a fraction, and both sides of a Condition are whole numbers, so multiply it: <code>$surface_speed*100 &lt; 100</code> reads "on slow ground".</li>
@@ -284,7 +285,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.441 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.458 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

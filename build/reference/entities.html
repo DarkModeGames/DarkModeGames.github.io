@@ -112,7 +112,7 @@
 <span class="w">    </span><span class="nt">resources</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Array[Resource]</span>
 <span class="w">    </span><span class="c1"># How far away, in pixels, others can notice this actor: the radius across of its own ellipse (half that up and down). Another actor sees it when their sight ellipses overlap. 0 = never seen or drawn. Example: 10.</span>
 <span class="w">    </span><span class="nt">salience</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Integer</span>
-<span class="w">    </span><span class="c1"># Skills available to actor. Maximum 9 skills.</span>
+<span class="w">    </span><span class="c1"># Every skill this body knows, any number (ticket 339). The first nine are its bar (keys 1-9) until the player places others there in the Skills menu; each body keeps its own bar. A skill whose `if` fails is shown greyed but can&#39;t be cast or placed.</span>
 <span class="w">    </span><span class="nt">skills</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Array[Skill]</span>
 <span class="w">    </span><span class="c1"># Optional Skin entity applying a color remap to this actor&#39;s sprite texture at render time. Lets many Actor entities share one Sprite/texture with different recolors. Omit for the sprite&#39;s unmodified colors.</span>
 <span class="w">    </span><span class="nt">skin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Skin</span>
@@ -334,6 +334,44 @@
 <span class="w">    </span><span class="nt">plugins</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span><span class="w">  </span><span class="c1"># Array[String]</span>
 <span class="w">    </span><span class="c1"># Save-compatibility version. Bump when an entity change would invalidate older player saves; saves from a lower version are migrated, higher are discarded. Default 0.</span>
 <span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">  </span><span class="c1"># Integer</span>
+<span class="w">    </span><span class="c1"># Seconds an actor stays engaged after its action acts on another actor, or another actor&#39;s action acts on it (moving, placing, acting on oneself and dialog or menu choices don&#39;t count). While engaged the player can&#39;t change the skill bar: the Skills menu says &quot;Not while engaged&quot; (ticket 338). Default 9.</span>
+<span class="w">    </span><span class="nt">engaged_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9.0</span><span class="w">  </span><span class="c1"># Float</span>
+<span class="w">    </span><span class="c1"># The Talents page is available (its key, HUD button and main-menu entry). Default true.</span>
+<span class="w">    </span><span class="nt">show_talents</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># The Map page is available from its key, HUD button and main menu. Using a waypoint still opens its travel list. Default true.</span>
+<span class="w">    </span><span class="nt">show_map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># The Resources page is available. Default true.</span>
+<span class="w">    </span><span class="nt">show_resources</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># The Character page is available. Default true.</span>
+<span class="w">    </span><span class="nt">show_character</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># The Skills page is available. Default true.</span>
+<span class="w">    </span><span class="nt">show_skills</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># The Quests page is available. Default true.</span>
+<span class="w">    </span><span class="nt">show_quests</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># Players can open the chat. Default true.</span>
+<span class="w">    </span><span class="nt">allow_chat</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># Players can rearrange their skill bar in the Skills page; false keeps every bar as the campaign builds it (&quot;Your skills are fixed&quot;). Default true.</span>
+<span class="w">    </span><span class="nt">allow_bar_changes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># The skill bar can&#39;t change while the player is engaged (engaged_seconds). Default true.</span>
+<span class="w">    </span><span class="nt">lock_bar_while_engaged</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># Players can reset a talent tree themselves: the Talents page&#39;s Reset gives every point in it back (not while engaged). A talent&#39;s on_learn is not undone; gate what a talent grants on its rank. Default true.</span>
+<span class="w">    </span><span class="nt">allow_talent_changes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># The Map page&#39;s waypoint list travels from wherever the player stands, not only while standing at a found waypoint. Default false.</span>
+<span class="w">    </span><span class="nt">travel_from_anywhere</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># rename_target may rename a player&#39;s renamable minion. Default true.</span>
+<span class="w">    </span><span class="nt">allow_minion_renaming</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># Floating damage and heal numbers (a Resource&#39;s combat_text) show at all; each player can still turn them off in Options. Default true.</span>
+<span class="w">    </span><span class="nt">combat_text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># The &quot;React automatically&quot; option&#39;s value until a player changes it. Default true.</span>
+<span class="w">    </span><span class="nt">default_react_automatically</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># The &quot;Mouse-over casting&quot; option&#39;s value until a player changes it. Default true.</span>
+<span class="w">    </span><span class="nt">default_mouse_over_casting</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># Players start walking rather than running; the Walk / Run key still switches. Default false.</span>
+<span class="w">    </span><span class="nt">default_walk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># Multiplies every Deployment&#39;s respawn time; 0 means nothing respawns. Default 1.</span>
+<span class="w">    </span><span class="nt">respawn_scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span><span class="w">  </span><span class="c1"># Float</span>
+<span class="w">    </span><span class="c1"># The most players logged in at once (the host&#39;s own player counts); a login past it is refused with &quot;The server is full&quot;. 0 is no limit. Default 0.</span>
+<span class="w">    </span><span class="nt">max_players</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">  </span><span class="c1"># Integer</span>
 </code></pre></div>
 
 <p><a id="map"></a></p>
@@ -592,10 +630,16 @@
 <span class="w">    </span><span class="nt">in_range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Condition</span>
 <span class="w">    </span><span class="c1"># Icon path for UI display in skill bar.</span>
 <span class="w">    </span><span class="nt">icon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># String</span>
+<span class="w">    </span><span class="c1"># A Condition on the player (caller and target) that holds while the skill can be used at all (a level, a talent). While it fails the skill is locked: listed in the Skills menu, greyed, with `locked` as the reason; it can&#39;t be cast or put on the bar. When it starts to hold in play, the engine puts the skill on the first empty key, else on a key holding a locked skill (ticket 339). Optional.</span>
+<span class="w">    </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Condition</span>
+<span class="w">    </span><span class="c1"># Why the skill is locked, shown while its `if` fails (for example &quot;Level 4&quot;). Default &quot;Not yet&quot;.</span>
+<span class="w">    </span><span class="nt">locked</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Not yet</span><span class="w">  </span><span class="c1"># String</span>
 <span class="w">    </span><span class="c1"># Human-readable name displayed in UI.</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># String</span>
 <span class="w">    </span><span class="c1"># Action triggered when skill button is pressed.</span>
 <span class="w">    </span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Action</span>
+<span class="w">    </span><span class="c1"># Short strings the Skills menu filters by, one tag at a time (for example [attack, fire]), as Resource tags. Optional.</span>
+<span class="w">    </span><span class="nt">tags</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span><span class="w">  </span><span class="c1"># Array[String]</span>
 </code></pre></div>
 
 <p><a id="skin"></a></p>
@@ -853,7 +897,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.441 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.458 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>
