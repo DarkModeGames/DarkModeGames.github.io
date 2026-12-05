@@ -5,6 +5,56 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v0.458 — A skills page for every body, a gamepad that reaches everything, and rules for campaigns (still beta)
+
+### For players
+- **The Skills page shows everything your body knows.** Each skill is in a grid, with a search box and a tag
+  filter (Q / E). A skill you can't use yet is greyed out and says why ("Level 4", "Talent: …"). Pick one up and
+  put it on a key; pick up a key's skill and press it again to take it off. Each form (a Druid's wolf, a
+  specialty) keeps its own bar. While you are in a fight the bar can't change: the page says "Not while engaged".
+- **Gamepads reach every page.** The skills are now a trigger and a face button: hold **LT** for skills 1–4 or
+  **RT** for 5–8 and press **X / Y / A / B**; both triggers for skill 9. The resource tiles moved to a trigger and
+  the **D-pad**. The D-pad on its own only targets, so picking a target never fires a skill. Saved pad bindings that
+  were still on the old defaults move over by themselves.
+- **Buttons show their button.** Yes / No boxes take **A** for Yes and **B** for No. The Keybinds and Gamepad pages
+  save with **Start** and reset with **Y**. On a keyboard: Enter, Esc, Ctrl+S and Backspace.
+- **Hold to scroll.** Hold a direction in any menu and the selection keeps moving.
+- **The Character page works with a gamepad**: pick a slot, then an item, and read its tooltip.
+- **Rewards you can read before you choose.** A quest reward's icon and name sit in the dialog; hover one, or step
+  through them with **Q / E** (the shoulders), to see its tooltip.
+- **Picking a target is not attacking it.** You fight back on your own only at an enemy you have already hit.
+- **Talent trees are tabs of icons**, and a tree can be reset from the Talents page (**Y**). Menus with nothing to
+  show are hidden.
+- **The confirmation box** is centred, with even space around it.
+
+### Aurelia
+- **The story up front.** The welcome note opens with what happened to the king and his heir, lists the Callings by
+  what they do, and names each teacher's place as the map does. New map labels for the town's teachers, and every
+  place has a short description. Each quest tells you who to see next.
+- **Clearer names.** One name for each thing: Brother-Knight Eskil, the Old Gate, the Moot Stone, the Town Scroll,
+  the church. Description in dialogs is set in italic, apart from what people say.
+- **Hardcore.** Swear it from your resources: if you fall, nobody reads your name back. A fallen hardcore hero can
+  begin again as a fresh Unsworn.
+- **Bosses** warn before their worst blows, call adds with a job, and have one cast you can interrupt.
+- **Balance.** Healers' damage cooldowns, a cheaper Frost-Count, sturdier Warriors and Rogues, and a reworked
+  Druid: Nightmare, and the Wolfskin, Bearskin and Crowskin specialties.
+- **The launcher** has a Fullscreen box.
+
+### For campaign makers
+- **Main rules.** New optional Main fields set the campaign's global rules; every default plays as before:
+  `show_talents`, `show_map`, `show_resources`, `show_character`, `show_skills`, `show_quests`, `allow_chat`,
+  `allow_bar_changes`, `lock_bar_while_engaged`, `engaged_seconds`, `allow_talent_changes`, `travel_from_anywhere`,
+  `allow_minion_renaming`, `combat_text`, `default_react_automatically`, `default_mouse_over_casting`,
+  `default_walk`, `respawn_scale` and `max_players`. See the [Main reference](/reference/entities.html#main).
+- **Known skills.** `Actor.skills` lists every skill the body knows. A Skill's `if` locks it until the condition
+  holds, with `locked` as the reason; the engine fills empty keys as skills unlock. Skills take `tags` for the
+  Skills page's filter.
+- **Previews in dialogs.** `{{preview:key}}` shows a Resource's, Measure's or Skill's icon and name, with its tooltip.
+- **`@acted_on`** is 1 when the caller's last act landed on the target, for reactions that should only answer a
+  fight the player started.
+- **Fixes.** NPC Timer start delays and Strategy ticks are spread by spawn order, so NPCs no longer bunch onto the
+  same frames.
+
 ## v0.441 — Footsteps in time, pets that wait for you, and quieter steps (still beta)
 
 ### For players

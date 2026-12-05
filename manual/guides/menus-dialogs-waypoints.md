@@ -113,6 +113,21 @@ Here `{% raw %}{{@health}}{% endraw %}` and `{% raw %}{{@mana}}{% endraw %}` sho
 
 > Tip: Use templating tokens only inside a Dialog's `text` field. They work for both resources and measures.
 
+### Previewing a resource, measure or skill
+
+A third token, `preview:`, shows an entity in the text instead of a value: its icon and its name, as with a quest's rewards. The player can rest the mouse on it, or click it, to see its tooltip (its name and description). With a keyboard or gamepad, the tab keys step through the previews on the page.
+
+{% raw %}
+```yaml
+Dialog:
+  rewardDialog:
+    title: The Smith
+    text: "Bring me the pelts and choose one: {{preview:swordResource}} or {{preview:tunicResource}}."
+```
+{% endraw %}
+
+A preview can name a [Resource](/reference/entities.html#resource), a Measure or a [Skill](/reference/entities.html#skill). Validation reports a preview of a key that does not exist, or of any other kind of entity.
+
 ## Waypoints: map markers
 
 A Waypoint is a named, discoverable location on a [map](/manual/guides/build-a-map.html). It gives the player a marker to recognize and travel toward. Every Waypoint field is optional.

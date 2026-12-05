@@ -77,7 +77,7 @@ Actor:
     resources: null  # Array[Resource]
     # How far away, in pixels, others can notice this actor: the radius across of its own ellipse (half that up and down). Another actor sees it when their sight ellipses overlap. 0 = never seen or drawn. Example: 10.
     salience: null  # Integer
-    # Skills available to actor. Maximum 9 skills.
+    # Every skill this body knows, any number (ticket 339). The first nine are its bar (keys 1-9) until the player places others there in the Skills menu; each body keeps its own bar. A skill whose `if` fails is shown greyed but can't be cast or placed.
     skills: null  # Array[Skill]
     # Optional Skin entity applying a color remap to this actor's sprite texture at render time. Lets many Actor entities share one Sprite/texture with different recolors. Omit for the sprite's unmodified colors.
     skin: null  # Skin
@@ -335,6 +335,44 @@ Main:
     plugins: []  # Array[String]
     # Save-compatibility version. Bump when an entity change would invalidate older player saves; saves from a lower version are migrated, higher are discarded. Default 0.
     version: 0  # Integer
+    # Seconds an actor stays engaged after its action acts on another actor, or another actor's action acts on it (moving, placing, acting on oneself and dialog or menu choices don't count). While engaged the player can't change the skill bar: the Skills menu says "Not while engaged" (ticket 338). Default 9.
+    engaged_seconds: 9.0  # Float
+    # The Talents page is available (its key, HUD button and main-menu entry). Default true.
+    show_talents: true  # Boolean
+    # The Map page is available from its key, HUD button and main menu. Using a waypoint still opens its travel list. Default true.
+    show_map: true  # Boolean
+    # The Resources page is available. Default true.
+    show_resources: true  # Boolean
+    # The Character page is available. Default true.
+    show_character: true  # Boolean
+    # The Skills page is available. Default true.
+    show_skills: true  # Boolean
+    # The Quests page is available. Default true.
+    show_quests: true  # Boolean
+    # Players can open the chat. Default true.
+    allow_chat: true  # Boolean
+    # Players can rearrange their skill bar in the Skills page; false keeps every bar as the campaign builds it ("Your skills are fixed"). Default true.
+    allow_bar_changes: true  # Boolean
+    # The skill bar can't change while the player is engaged (engaged_seconds). Default true.
+    lock_bar_while_engaged: true  # Boolean
+    # Players can reset a talent tree themselves: the Talents page's Reset gives every point in it back (not while engaged). A talent's on_learn is not undone; gate what a talent grants on its rank. Default true.
+    allow_talent_changes: true  # Boolean
+    # The Map page's waypoint list travels from wherever the player stands, not only while standing at a found waypoint. Default false.
+    travel_from_anywhere: false  # Boolean
+    # rename_target may rename a player's renamable minion. Default true.
+    allow_minion_renaming: true  # Boolean
+    # Floating damage and heal numbers (a Resource's combat_text) show at all; each player can still turn them off in Options. Default true.
+    combat_text: true  # Boolean
+    # The "React automatically" option's value until a player changes it. Default true.
+    default_react_automatically: true  # Boolean
+    # The "Mouse-over casting" option's value until a player changes it. Default true.
+    default_mouse_over_casting: true  # Boolean
+    # Players start walking rather than running; the Walk / Run key still switches. Default false.
+    default_walk: false  # Boolean
+    # Multiplies every Deployment's respawn time; 0 means nothing respawns. Default 1.
+    respawn_scale: 1.0  # Float
+    # The most players logged in at once (the host's own player counts); a login past it is refused with "The server is full". 0 is no limit. Default 0.
+    max_players: 0  # Integer
 ```
 
 <a id="map"></a>
@@ -635,10 +673,16 @@ Skill:
     in_range: null  # Condition
     # Icon path for UI display in skill bar.
     icon: null  # String
+    # A Condition on the player (caller and target) that holds while the skill can be used at all (a level, a talent). While it fails the skill is locked: listed in the Skills menu, greyed, with `locked` as the reason; it can't be cast or put on the bar. When it starts to hold in play, the engine puts the skill on the first empty key, else on a key holding a locked skill (ticket 339). Optional.
+    if: null  # Condition
+    # Why the skill is locked, shown while its `if` fails (for example "Level 4"). Default "Not yet".
+    locked: Not yet  # String
     # Human-readable name displayed in UI.
     name: null  # String
     # Action triggered when skill button is pressed.
     start: null  # Action
+    # Short strings the Skills menu filters by, one tag at a time (for example [attack, fire]), as Resource tags. Optional.
+    tags: []  # Array[String]
 ```
 
 <a id="skin"></a>

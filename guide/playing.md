@@ -112,10 +112,10 @@ options menu.
 - **Left stick** — move. **L3** — switch between walking and running. **Right stick** — look; **R3** recentres the
   camera, **LB + R3** locks it.
 - **A** — interact with your target (talk, loot, use, attack). **B** — clear your target; in menus, back.
-- **Skills (the cross hotbar)** — hold **LT**, then press **D-pad left / up / right / down** for skills 1–4 or
-  **X / Y / B / A** for skills 5–8, or **R3** for skill 9.
-- **Resource tiles (a second cross bar)** — hold **RT**, then **D-pad left / up / right / down** for the first
-  four tiles above your skill bar, **X / Y / B / A** for tiles 5–8, **R3** for tile 9.
+- **Skills** — hold **LT** and press **X / Y / A / B** for skills 1–4; hold **RT** and press **X / Y / A / B** for
+  skills 5–8; hold both triggers for skill 9.
+- **Resource tiles** — hold **LT** and press **D-pad left / up / right / down** for the first four tiles above your
+  skill bar; hold **RT** and press the D-pad for tiles 5–8; **RT + R3** for tile 9.
 - **D-pad left / right** — previous / next target. **D-pad up / down** — next / previous target group. **X** —
   nearest target. **Y** — walk up to your target.
 - **LB + A** — target yourself. **LB + Y** — follow your target. **LB / RB + D-pad up / down** — pin or recall a
@@ -123,6 +123,9 @@ options menu.
 - **RB + D-pad right / left** — zoom in / out.
 - **Start** — the menu (map, resources, skills, talents, character, quests). **Back** — command your minions.
   **Share** — hold to outline everything you can target.
+- **In menus** — the D-pad or left stick moves; hold it to keep moving. **A** picks, **B** goes back. A button that
+  has its own input shows it beside it: in a Yes / No box **A** is Yes and **B** is No; on the Keybinds and Gamepad
+  pages **Y** resets and **Start** saves (on a keyboard: Enter, Esc, Backspace and Ctrl+S).
 
 ### Waypoints
 
