@@ -5,6 +5,12 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v0.461 — A bumper alone no longer sets two focus corners (still beta)
+
+### For players
+- **Gamepad focus corners fixed.** Pressing and letting go of LB or RB on its own set your target into both of that
+  side's focus corners. Now only LB / RB + D-pad Up or Down sets a corner, and only the one you pressed.
+
 ## v0.459 — Exit saves your hero, and Yes / No boxes answer your buttons (still beta)
 
 ### For players
