@@ -5,6 +5,20 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v0.459 — Exit saves your hero, and Yes / No boxes answer your buttons (still beta)
+
+### For players
+- **Exit saves your hero.** Leaving through the System menu's Exit now saves every hero first, as closing the
+  window always did. Before, a hero hosted on your own machine (every single-player game) lost what it had done
+  since the last save.
+- **Yes / No boxes answer your buttons.** A or Enter is Yes and B or Esc is No, even over the Keybinds and Gamepad
+  pages (the reset box there only closed with a click).
+- **Cleaner buttons.** Back, Reset, Save, Yes and No show the button that presses them and no longer wear a selection
+  outline; the D-pad moves only through the rows.
+
+### Aurelia
+- Every skill now carries at least one tag, so the Skills page's filter finds all of them.
+
 ## v0.458 — A skills page for every body, a gamepad that reaches everything, and rules for campaigns (still beta)
 
 ### For players
