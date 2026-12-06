@@ -45,7 +45,7 @@
         <h1>Playing Isometry</h1>
 <h2>Controls</h2>
 <p>These are the default keybinds. Every binding can be remapped (keyboard/mouse and
-gamepad) from the options menu.</p>
+gamepad) from the <strong>Keyboard</strong> and <strong>Gamepad</strong> tabs of the settings.</p>
 <h3>Movement</h3>
 <ul>
 <li><strong>Right Click</strong> — set a destination; your character paths to it around
@@ -103,9 +103,14 @@ boss's while you target something else. Each corner holds one.</p>
 <ul>
 <li><strong>R / T / F / G</strong> — the four corners (top left, top right, bottom left, bottom right). Tap with a target to pin
   it there. Tap again later to target the pinned character. Hold to clear the corner.</li>
-<li><strong>Corner icons</strong> — each corner shows a small figure in crosshairs. Hover it for a reminder. Click it to pin your target there
-  (replacing whoever was there); with no target, a click targets the pinned character. Right-click clears it.
-  The icons hide with the other HUD buttons (<strong>Show Menu Buttons</strong> in the options menu).</li>
+<li><strong>Reading a plate.</strong> Each plate is one card: a strip in the character's group colour, its name and the direction
+  it lies in, and small icons for what it is doing: red crosshairs when it is <strong>targeting you</strong>, an eye when it <strong>can
+  see you</strong>, a struck-out eye when it is <strong>out of sight</strong>, and a half-hidden eye when it is <strong>behind cover</strong> (a wall
+  between you). If it targets someone else, plain crosshairs come before their name. Below that come the resources the campaign shows: some as bars with their
+  value, each as tall as its icon (in Aurelia, health and the class resource), the rest as small tiles. Hover the name for its group.</li>
+<li><strong>Corner keys.</strong> A pinned plate shows its corner's key at its top-right; the corner holding your current target is
+  outlined in the accent colour. While you have a target, an empty corner shows the key (or pad buttons, by your <strong>Input Icons</strong> setting) that pins it
+  there.</li>
 <li><strong>H</strong> — clear every focus corner and start fresh.</li>
 <li><strong>Party plates.</strong> A pinned <strong>player</strong> stays in their corner while they are on another map, between a death and
   their return, and through a change of form. While you can't see them the plate is greyed and names the map they
@@ -148,7 +153,7 @@ boss's while you target something else. Each corner holds one.</p>
 <p>The gamepad defaults follow Final Fantasy XIV's controller layout, adapted. Every button can be rebound in the
 options menu.</p>
 <ul>
-<li><strong>Left stick</strong> — move. <strong>L3</strong> — switch between walking and running. <strong>Right stick</strong> — look; <strong>R3</strong> recentres the
+<li><strong>Left stick</strong> — move; push it a little to walk, further to run. <strong>L3</strong> — switch between walking and running. <strong>Right stick</strong> — look; <strong>R3</strong> recentres the
   camera, <strong>LB + R3</strong> locks it.</li>
 <li><strong>A</strong> — interact with your target (talk, loot, use, attack). <strong>B</strong> — clear your target; in menus, back.</li>
 <li><strong>Skills</strong> — hold <strong>LT</strong> and press <strong>X / Y / A / B</strong> for skills 1–4; hold <strong>RT</strong> and press <strong>X / Y / A / B</strong> for
@@ -163,8 +168,19 @@ options menu.</p>
 <li><strong>Start</strong> — the menu (map, resources, skills, talents, character, quests). <strong>Back</strong> — command your minions.
   <strong>Share</strong> — hold to outline everything you can target.</li>
 <li><strong>In menus</strong> — the D-pad or left stick moves; hold it to keep moving. <strong>A</strong> picks, <strong>B</strong> goes back. A button that
-  has its own input shows it beside it: in a Yes / No box <strong>A</strong> is Yes and <strong>B</strong> is No; on the Keybinds and Gamepad
-  pages <strong>Y</strong> resets and <strong>Start</strong> saves (on a keyboard: Enter, Esc, Backspace and Ctrl+S).</li>
+  has its own input shows it beside it: in a Yes / No box <strong>A</strong> is Yes and <strong>B</strong> is No (on a keyboard: Enter and Esc).</li>
+</ul>
+<h3>Settings</h3>
+<p>The settings (System menu: Options, Keybinds or Gamepad) are one screen with five tabs: <strong>Display</strong>, <strong>Gameplay</strong>,
+<strong>Sound</strong>, <strong>Keyboard</strong> and <strong>Gamepad</strong>. <strong>LB / RB</strong> (Q / E) change tab and <strong>LT / RT</strong> (Page Up / Page Down) turn the
+page; each page is one named section, such as <em>Screen</em> or <em>Targeting</em>, and nothing scrolls. <strong>Up / Down</strong> picks a row
+and a line under the rows says what it does. The bar at the bottom lists what the buttons do there:</p>
+<ul>
+<li><strong>Display, Gameplay, Sound:</strong> <strong>Left / Right</strong> change the selected setting, <strong>A</strong> flips a switch. Screen changes
+  (fullscreen, resolution, theme, scale) wait for <strong>Start</strong> (Ctrl+S) and a "Keep these settings?" check.</li>
+<li><strong>Keyboard, Gamepad:</strong> <strong>A</strong> (Enter) rebinds the selected row, <strong>X</strong> (Delete) clears it, <strong>Y</strong> (Backspace) resets
+  the page to its defaults and <strong>Start</strong> (Ctrl+S) saves. A key or button used by two actions is shown in red, with
+  the other action named.</li>
 </ul>
 <h3>Waypoints</h3>
 <p>Waypoints work as in Diablo II. Walk up to one to find it ("Waypoint found"). Use a waypoint (interact with it, or
@@ -260,7 +276,7 @@ their username and password to join and spawn.</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.461 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

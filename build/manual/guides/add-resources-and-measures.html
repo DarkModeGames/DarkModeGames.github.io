@@ -83,6 +83,11 @@
 <li><code>menu</code> — a <a href="/manual/getting-started/glossary.html#terms">KeyRef</a> to a <a href="/reference/entities.html#menu">Menu</a> entity for interaction options. See <a href="/manual/guides/menus-dialogs-waypoints.html">Menus, dialogs, and waypoints</a>.</li>
 <li><code>reveal</code> — a visibility threshold. The resource is shown only when its value is at least <code>reveal</code>; <code>0</code> (the default) means always visible.</li>
 <li><code>combat_text</code>, <code>gain_color</code>, <code>loss_color</code> — set <code>combat_text: true</code> to float the change (<code>+5</code>, <code>-12</code>) over the actor whenever this value changes, in the given hex colours. Good for health, gold, and experience.</li>
+<li><code>bar</code>, <code>bar_color</code> — set <code>bar: true</code> to show this resource on target and focus plates as a thin bar: its icon, a
+  line filled from <code>min</code> to <code>max</code>, and the value (<code>31/120</code>), in <code>bar_color</code>. Only for an actor's <code>public</code> resources,
+  and only when <code>max</code> is a real limit (a plain cap of 999 or more, or no <code>max</code>, stays a small tile). The engine knows
+  nothing of health: the campaign picks which resources read best as bars, as many as it likes, in the actor's
+  <code>public</code> order. Every other public resource stays a tile.</li>
 <li><code>tags</code> — a list of short words that sort the resource into categories, such as <code>[gear, head]</code> or <code>[material, ore]</code>. The resources view shows one filter chip per tag, so a player can list only their gear or only their ore. Tags are shown title-cased ("Material"). An entry with no tags appears only under "All".</li>
 </ul>
 <blockquote>
@@ -204,7 +209,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.461 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

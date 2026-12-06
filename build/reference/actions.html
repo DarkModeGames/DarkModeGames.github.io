@@ -46,7 +46,7 @@
 <p>All 101 action functions. Each block is a ready-to-copy YAML scaffold wiring the function into an Action (and its Parameter entries). Generated from the engine.</p>
 <p><a id="area_of_effect_at_aim"></a></p>
 <h2>area_of_effect_at_aim</h2>
-<p>Executes action on every actor in an area centred where the caller aims: along its heading, where the mouse points (no further than range), or at range when aiming with the keys or the stick (and for mobs). The caller turns that way.</p>
+<p>Executes action on every actor in an area centred on the caller's target (the cast's target, else the one it holds; a target past range: as far as range goes toward it), or with no target at range along the caller's heading. The caller turns that way.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">area_of_effect_at_aim</span>
@@ -1035,7 +1035,7 @@
 
 <p><a id="shoot_projectile"></a></p>
 <h2>shoot_projectile</h2>
-<p>Shoots a projectile along the caller's heading. It flies straight until it hits, reaches its range or meets a wall. The caller and untargetable actors are never hit. The caller turns that way.</p>
+<p>Shoots a projectile toward the caller's target (the cast's target, else the one it holds), or with no target along the caller's heading. It flies straight until it hits, reaches its range or meets a wall. The caller and untargetable actors are never hit. The caller turns that way.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shoot_projectile</span>
@@ -1402,7 +1402,7 @@
 
 <p><a id="teleport_to_aim"></a></p>
 <h2>teleport_to_aim</h2>
-<p>Teleports the caller to where it aims: along its heading, where the mouse points (no further than range), or range away when aiming with the keys or the stick (and for mobs). If that point can't be stood on, the farthest point along the way that can. The caller turns that way.</p>
+<p>Teleports the caller beside its target (the cast's target, else the one it holds), just short of it on the caller's side, no further than range; with no target, range away along its heading. If that point can't be stood on, the farthest point along the way that can. The caller turns that way.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">teleport_to_aim</span>
@@ -1515,7 +1515,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.461 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

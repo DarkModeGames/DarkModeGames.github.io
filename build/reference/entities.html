@@ -192,6 +192,8 @@
 <span class="w">    </span><span class="nt">idle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Animation</span>
 <span class="w">    </span><span class="c1"># Human-readable animation set name.</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># String</span>
+<span class="w">    </span><span class="c1"># The stance played while standing still in a fight (engaged: it acted on, or was acted on by, another actor lately), in place of idle. Optional: without it, a fight stands in the idle clip as before.</span>
+<span class="w">    </span><span class="nt">ready</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Animation</span>
 <span class="w">    </span><span class="c1"># Animation used for fast ground movement (running).</span>
 <span class="w">    </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Animation</span>
 <span class="w">    </span><span class="c1"># Animation used for slow ground movement (walking).</span>
@@ -530,6 +532,10 @@
 <p>Resource Entity A trackable numeric value associated with an actor (health, mana, stamina, etc).</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Resource</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleResource</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># On target and focus plates, draw this resource as a thin bar (its icon, a line from min to max, and the value) instead of a tile, when it is one of the actor&#39;s public resources and has a real maximum. Default false.</span>
+<span class="w">    </span><span class="nt">bar</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Boolean</span>
+<span class="w">    </span><span class="c1"># The bar&#39;s colour, a hex code or colour name (optional; default a neutral grey-blue).</span>
+<span class="w">    </span><span class="nt">bar_color</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># String</span>
 <span class="w">    </span><span class="c1"># If true, changes to this resource float up as numbers over the actor (combat text) for its own player, the player who caused the change, and players targeting or focusing the actor. Default false.</span>
 <span class="w">    </span><span class="nt">combat_text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Boolean</span>
 <span class="w">    </span><span class="c1"># Default starting value.</span>
@@ -897,7 +903,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.461 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

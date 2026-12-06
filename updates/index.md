@@ -5,6 +5,14 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v0.477 — Settings and plate fixes (still beta)
+
+### For players
+- **Key icons no longer overlap their labels** in the settings hint bar and other menus, and they follow a change of
+  Interface Scale or input icons.
+- **The settings screen shows a full page of rows the first time it opens** (it showed one until the scale changed).
+- **Target and focus plates have a little room above the name.**
+
 ## v0.476 — A new settings screen, card plates, ready stances, and skill shots that aim at your target (still beta)
 
 ### For players
