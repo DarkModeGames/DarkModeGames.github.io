@@ -5,6 +5,38 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v0.476 — A new settings screen, card plates, ready stances, and skill shots that aim at your target (still beta)
+
+### For players
+- **One settings screen.** Display, Gameplay, Sound, Keyboard and Gamepad are tabs (LB / RB, Q / E). Each page is
+  one named section (LT / RT, Page Up / Down), nothing scrolls, and a line under the rows says what the selected one
+  does. Bindings show as keycaps and pad buttons; one used twice is red. A bar at the bottom lists what the buttons do
+  there (A rebinds, X clears, Y resets the page, Start saves, B goes back).
+- **Target and focus plates are cards.** The group's colour runs along the top; icons say whether it is targeting
+  you, can see you, is behind cover or out of sight, and crosshairs name whom it targets. Resources a campaign marks
+  as bars show as slim bars with their icon and value; the rest stay tiles. A focus corner shows its key, and the one
+  holding your target is outlined; while you have a target, an empty corner shows the key that pins it there.
+- **Your character faces its target** while standing still. **Skill shots aim at your target**: a blast lands on it,
+  a blink lands beside it, a projectile flies at it (as far as the skill reaches). With no target, the full range in
+  the direction you face.
+- **A ready stance:** characters stand ready between blows in a fight, where the campaign gives them a `ready` clip.
+- **A lightly pushed stick walks;** pushed further, it runs.
+- **The bar's resource tiles and the minion orders show their keys.**
+- **The on-screen keyboard follows the Interface Scale,** and the bottom HUD steps aside while it is docked there.
+- **Fixes:** a hidden resource no longer flashes on a new plate; Esc / B on the bindings tabs asks before dropping
+  unsaved changes.
+
+### For campaign makers
+- Resource `bar` and `bar_color`; AnimationSet `ready`.
+- `area_of_effect_at_aim`, `teleport_to_aim` and `shoot_projectile` aim at the caller's target when there is one.
+
+### Aurelia
+- Health and the class resources show as bars on plates; 36 characters have a ready stance.
+- The Druid's hides: **Unshift** on the hide's own key; no shifting straight from one hide to another.
+- **Charge skills wind up, hold and let go:** The Long Draw pulls back and holds, then looses with its sound on
+  release (Hearthfire too).
+- The Unsworn's lesson keys are gone. Every skill has a tag.
+
 ## v0.461 — A bumper alone no longer sets two focus corners (still beta)
 
 ### For players

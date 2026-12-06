@@ -49,6 +49,11 @@ Each field, in plain terms:
 - `menu` — a [KeyRef](/manual/getting-started/glossary.html#terms) to a [Menu](/reference/entities.html#menu) entity for interaction options. See [Menus, dialogs, and waypoints](/manual/guides/menus-dialogs-waypoints.html).
 - `reveal` — a visibility threshold. The resource is shown only when its value is at least `reveal`; `0` (the default) means always visible.
 - `combat_text`, `gain_color`, `loss_color` — set `combat_text: true` to float the change (`+5`, `-12`) over the actor whenever this value changes, in the given hex colours. Good for health, gold, and experience.
+- `bar`, `bar_color` — set `bar: true` to show this resource on target and focus plates as a thin bar: its icon, a
+  line filled from `min` to `max`, and the value (`31/120`), in `bar_color`. Only for an actor's `public` resources,
+  and only when `max` is a real limit (a plain cap of 999 or more, or no `max`, stays a small tile). The engine knows
+  nothing of health: the campaign picks which resources read best as bars, as many as it likes, in the actor's
+  `public` order. Every other public resource stays a tile.
 - `tags` — a list of short words that sort the resource into categories, such as `[gear, head]` or `[material, ore]`. The resources view shows one filter chip per tag, so a player can list only their gear or only their ore. Tags are shown title-cased ("Material"). An entry with no tags appears only under "All".
 
 > Warning: `min` and `max` are **dice expressions, written as quoted strings**: `max: '20'`, not `max: 20`. That lets a bound be live, like `max: $maxHealthMeasure`, where `$` means the actor that owns the resource. Always set both: a resource with no `max` is clamped to `0`.

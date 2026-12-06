@@ -6,7 +6,7 @@ All 101 action functions. Each block is a ready-to-copy YAML scaffold wiring the
 <a id="area_of_effect_at_aim"></a>
 ## area_of_effect_at_aim
 
-Executes action on every actor in an area centred where the caller aims: along its heading, where the mouse points (no further than range), or at range when aiming with the keys or the stick (and for mobs). The caller turns that way.
+Executes action on every actor in an area centred on the caller's target (the cast's target, else the one it holds; a target past range: as far as range goes toward it), or with no target at range along the caller's heading. The caller turns that way.
 
 ```yaml
 Action:
@@ -1198,7 +1198,7 @@ Action:
 <a id="shoot_projectile"></a>
 ## shoot_projectile
 
-Shoots a projectile along the caller's heading. It flies straight until it hits, reaches its range or meets a wall. The caller and untargetable actors are never hit. The caller turns that way.
+Shoots a projectile toward the caller's target (the cast's target, else the one it holds), or with no target along the caller's heading. It flies straight until it hits, reaches its range or meets a wall. The caller and untargetable actors are never hit. The caller turns that way.
 
 ```yaml
 Action:
@@ -1643,7 +1643,7 @@ Parameter:
 <a id="teleport_to_aim"></a>
 ## teleport_to_aim
 
-Teleports the caller to where it aims: along its heading, where the mouse points (no further than range), or range away when aiming with the keys or the stick (and for mobs). If that point can't be stood on, the farthest point along the way that can. The caller turns that way.
+Teleports the caller beside its target (the cast's target, else the one it holds), just short of it on the caller's side, no further than range; with no target, range away along its heading. If that point can't be stood on, the farthest point along the way that can. The caller turns that way.
 
 ```yaml
 Action:

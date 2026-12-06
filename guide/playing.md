@@ -3,7 +3,7 @@
 ## Controls
 
 These are the default keybinds. Every binding can be remapped (keyboard/mouse and
-gamepad) from the options menu.
+gamepad) from the **Keyboard** and **Gamepad** tabs of the settings.
 
 ### Movement
 
@@ -63,9 +63,14 @@ boss's while you target something else. Each corner holds one.
 
 - **R / T / F / G** — the four corners (top left, top right, bottom left, bottom right). Tap with a target to pin
   it there. Tap again later to target the pinned character. Hold to clear the corner.
-- **Corner icons** — each corner shows a small figure in crosshairs. Hover it for a reminder. Click it to pin your target there
-  (replacing whoever was there); with no target, a click targets the pinned character. Right-click clears it.
-  The icons hide with the other HUD buttons (**Show Menu Buttons** in the options menu).
+- **Reading a plate.** Each plate is one card: a strip in the character's group colour, its name and the direction
+  it lies in, and small icons for what it is doing: red crosshairs when it is **targeting you**, an eye when it **can
+  see you**, a struck-out eye when it is **out of sight**, and a half-hidden eye when it is **behind cover** (a wall
+  between you). If it targets someone else, plain crosshairs come before their name. Below that come the resources the campaign shows: some as bars with their
+  value, each as tall as its icon (in Aurelia, health and the class resource), the rest as small tiles. Hover the name for its group.
+- **Corner keys.** A pinned plate shows its corner's key at its top-right; the corner holding your current target is
+  outlined in the accent colour. While you have a target, an empty corner shows the key (or pad buttons, by your **Input Icons** setting) that pins it
+  there.
 - **H** — clear every focus corner and start fresh.
 - **Party plates.** A pinned **player** stays in their corner while they are on another map, between a death and
   their return, and through a change of form. While you can't see them the plate is greyed and names the map they
@@ -109,7 +114,7 @@ boss's while you target something else. Each corner holds one.
 The gamepad defaults follow Final Fantasy XIV's controller layout, adapted. Every button can be rebound in the
 options menu.
 
-- **Left stick** — move. **L3** — switch between walking and running. **Right stick** — look; **R3** recentres the
+- **Left stick** — move; push it a little to walk, further to run. **L3** — switch between walking and running. **Right stick** — look; **R3** recentres the
   camera, **LB + R3** locks it.
 - **A** — interact with your target (talk, loot, use, attack). **B** — clear your target; in menus, back.
 - **Skills** — hold **LT** and press **X / Y / A / B** for skills 1–4; hold **RT** and press **X / Y / A / B** for
@@ -124,8 +129,20 @@ options menu.
 - **Start** — the menu (map, resources, skills, talents, character, quests). **Back** — command your minions.
   **Share** — hold to outline everything you can target.
 - **In menus** — the D-pad or left stick moves; hold it to keep moving. **A** picks, **B** goes back. A button that
-  has its own input shows it beside it: in a Yes / No box **A** is Yes and **B** is No; on the Keybinds and Gamepad
-  pages **Y** resets and **Start** saves (on a keyboard: Enter, Esc, Backspace and Ctrl+S).
+  has its own input shows it beside it: in a Yes / No box **A** is Yes and **B** is No (on a keyboard: Enter and Esc).
+
+### Settings
+
+The settings (System menu: Options, Keybinds or Gamepad) are one screen with five tabs: **Display**, **Gameplay**,
+**Sound**, **Keyboard** and **Gamepad**. **LB / RB** (Q / E) change tab and **LT / RT** (Page Up / Page Down) turn the
+page; each page is one named section, such as *Screen* or *Targeting*, and nothing scrolls. **Up / Down** picks a row
+and a line under the rows says what it does. The bar at the bottom lists what the buttons do there:
+
+- **Display, Gameplay, Sound:** **Left / Right** change the selected setting, **A** flips a switch. Screen changes
+  (fullscreen, resolution, theme, scale) wait for **Start** (Ctrl+S) and a "Keep these settings?" check.
+- **Keyboard, Gamepad:** **A** (Enter) rebinds the selected row, **X** (Delete) clears it, **Y** (Backspace) resets
+  the page to its defaults and **Start** (Ctrl+S) saves. A key or button used by two actions is shown in red, with
+  the other action named.
 
 ### Waypoints
 

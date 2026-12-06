@@ -163,6 +163,8 @@ AnimationSet:
     idle: null  # Animation
     # Human-readable animation set name.
     name: null  # String
+    # The stance played while standing still in a fight (engaged: it acted on, or was acted on by, another actor lately), in place of idle. Optional: without it, a fight stands in the idle clip as before.
+    ready: null  # Animation
     # Animation used for fast ground movement (running).
     run: null  # Animation
     # Animation used for slow ground movement (walking).
@@ -561,6 +563,10 @@ Resource Entity A trackable numeric value associated with an actor (health, mana
 ```yaml
 Resource:
   exampleResource:
+    # On target and focus plates, draw this resource as a thin bar (its icon, a line from min to max, and the value) instead of a tile, when it is one of the actor's public resources and has a real maximum. Default false.
+    bar: null  # Boolean
+    # The bar's colour, a hex code or colour name (optional; default a neutral grey-blue).
+    bar_color: null  # String
     # If true, changes to this resource float up as numbers over the actor (combat text) for its own player, the player who caused the change, and players targeting or focusing the actor. Default false.
     combat_text: null  # Boolean
     # Default starting value.
