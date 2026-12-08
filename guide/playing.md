@@ -121,11 +121,12 @@ options menu.
   skills 5–8; hold both triggers for skill 9.
 - **Resource tiles** — hold **LT** and press **D-pad left / up / right / down** for the first four tiles above your
   skill bar; hold **RT** and press the D-pad for tiles 5–8; **RT + R3** for tile 9.
-- **D-pad left / right** — previous / next target. **D-pad up / down** — next / previous target group. **X** —
+- **D-pad up / down** — previous / next target. **D-pad left / right** — previous / next target group. **X** —
   nearest target. **Y** — walk up to your target.
 - **LB + A** — target yourself. **LB + Y** — follow your target. **LB / RB + D-pad up / down** — pin or recall a
   focus corner (hold to clear it). **LB + X** — clear every focus corner.
 - **RB + D-pad right / left** — zoom in / out.
+- **The mouse cursor** disappears in full screen once you use the gamepad. Move the mouse or click to bring it back.
 - **Start** — the menu (map, resources, skills, talents, character, quests). **Back** — command your minions.
   **Share** — hold to outline everything you can target.
 - **In menus** — the D-pad or left stick moves; hold it to keep moving. **A** picks, **B** goes back. A button that
