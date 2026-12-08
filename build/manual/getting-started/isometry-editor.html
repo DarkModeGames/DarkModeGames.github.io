@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Isometry Editor &middot; Isometry</title>
+    <meta name="description" content="Isometry: a data-driven isometric RPG framework. Build a multiplayer game by writing JSON or YAML, not code.">
+    <meta name="author" content="Dark Mode Games">
+    <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+    
+    <link rel="stylesheet" href="/css/custom.css">
+    
+    <link rel="stylesheet" href="/css/default.css">
+    
+</head>
+<body>
+    <header class="site-header">
+        <div class="bar">
+            <a class="brand" href="/"><img class="brand-logo" src="/assets/img/logo.svg" alt="" width="30" height="30">Isometry</a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">&#9776;</label>
+            <nav class="site-nav">
+                
+                <a href="/">Home</a>
+                
+                <a href="/platform/">Download</a>
+                
+                <a href="/guide/">Player Guide</a>
+                
+                <a href="/manual/">Manual</a>
+                
+                <a href="/reference/">Reference</a>
+                
+                <a href="/recipes/">Recipes</a>
+                
+                <a href="/updates/">Updates</a>
+                
+                <a href="/about/">About</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="content">
+        <h1>The Isometry Editor</h1>
+<p>The Isometry Editor is a desktop app for building campaigns without writing YAML by hand. You paint maps, place characters and fill in fields, and it saves a normal campaign <code>.zip</code>.</p>
+<p><a href="https://dark-mode-games.itch.io/isometry-editor">Get it on itch.io</a>. It runs on <strong>macOS with Apple Silicon</strong> (M1 or newer). On Windows, Linux and Intel Macs, write the YAML yourself: start with <a href="/manual/getting-started/your-first-campaign.html">Your first campaign</a>.</p>
+<h2>Editor or YAML?</h2>
+<p>You never have to choose. The editor opens and saves the same <code>.zip</code> the engine plays, and every field in it is a field in the <a href="/reference/entities.html">entity reference</a>. Everything in this manual applies to both.</p>
+<ul>
+<li>The <strong>editor</strong> is quickest for maps, for placing things, for picking animation frames and for finding what uses what.</li>
+<li>A <strong>text editor</strong> is quickest for copying a <a href="/recipes/">recipe</a> in, and for large changes.</li>
+</ul>
+<p>Don't have the same campaign open in both at once: whichever saves last wins.</p>
+<h2>Install it</h2>
+<ol>
+<li>Open the downloaded <code>.dmg</code> and drag <strong>Isometry Editor</strong> onto <strong>Applications</strong>.</li>
+<li>The editor needs its own copy of the engine, with the <strong>same version number</strong> as the editor. Open its engine folder from Terminal:</li>
+</ol>
+<p><code>sh
+   mkdir -p ~/Library/Application\ Support/Isometry\ Editor/engine &amp;&amp; open ~/Library/Application\ Support/Isometry\ Editor/engine</code></p>
+<p>Copy <code>Isometry.app</code> into that folder.
+3. Open the editor. The first time, macOS warns that it can't verify the app. Click <strong>Done</strong>, open <strong>System Settings › Privacy &amp; Security</strong>, and click <strong>Open Anyway</strong>.</p>
+<h2>Start from a working campaign</h2>
+<p><strong>File › New</strong> makes a completely empty campaign, without even a Main. It is easier to start from one that already runs:</p>
+<ol>
+<li>Download <a href="/assets/examples/smallrpg.zip">smallrpg.zip</a>, a small finished game (or <a href="/assets/examples/demo.zip">demo.zip</a>, a simpler one).</li>
+<li>Choose <strong>File › Open Campaign…</strong> and pick the zip.</li>
+<li>Choose <strong>Tools › Validate</strong>. It should pass.</li>
+</ol>
+<p><a href="/manual/tutorial/build-a-small-rpg.html">Build a small RPG</a> explains every entity you will find in there.</p>
+<blockquote>
+<p>Note: a campaign's zip and the folder inside it share one name. To keep your own copy, rename both, or make your changes first and rename later.</p>
+</blockquote>
+<h2>Find your way around</h2>
+<p>The window has three tabs:</p>
+<ul>
+<li><strong>Inspector:</strong> a list of every entity, with a search box, and the fields of the one you picked. Each field has the engine's own help text. Fields that point to another entity let you jump to it or create it. <strong>+</strong> makes a new entity.</li>
+<li><strong>Map:</strong> the map, drawn as the engine draws it.</li>
+<li><strong>Assets:</strong> the images, sounds and other files in the zip. Import new ones here.</li>
+</ul>
+<h3>Paint a map</h3>
+<p>Pick a layer, pick a tile, and paint:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brush</td>
+<td>Paints the active layer with the selected tile.</td>
+</tr>
+<tr>
+<td>Eraser</td>
+<td>Clears cells.</td>
+</tr>
+<tr>
+<td>Bucket</td>
+<td>Fills every connected matching cell.</td>
+</tr>
+<tr>
+<td>Eyedropper</td>
+<td>Picks up the tile you click.</td>
+</tr>
+<tr>
+<td>Stamp</td>
+<td>Paints a saved pattern, such as a hut or a bend in a road.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tools › Resize Map…</strong> changes its size.</p>
+<h3>Place things</h3>
+<p>On the Map tab, the <strong>Objects</strong> panel lists what stands on the map. Add a <strong>Deployment</strong> (an actor), a <strong>Waypoint</strong> or a <strong>Nav</strong> point, then click the map. Drag a marker to move it. <strong>Edit › Set as Spawn</strong> makes a spot the place where players appear.</p>
+<h2>Check, play and share</h2>
+<ul>
+<li><strong>Tools › Validate</strong> runs the real engine's validator and lists what it finds.</li>
+<li>To play, save, then start the zip as usual: see <a href="/manual/getting-started/install-and-run.html">Install and run</a>.</li>
+<li><strong>Tools › Build Launcher…</strong> packs your campaign, the engine and a simple launcher into one download for your players. See also <a href="/manual/guides/shipping-and-launchers.html">Shipping your campaign</a>.</li>
+</ul>
+<h2>If something goes wrong</h2>
+<ul>
+<li><strong>"No engine binary found":</strong> <code>Isometry.app</code> is not directly inside the engine folder from step 2.</li>
+<li><strong>An engine version mismatch:</strong> the engine in that folder is not the version this editor was made for. Replace it.</li>
+<li>The editor's log is <code>~/Library/Application Support/Isometry Editor/isometry-editor.log</code>.</li>
+</ul>
+    </main>
+
+    <footer class="site-footer">
+        <div class="bar">
+            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
+            <span class="links">
+                <a href="/updates/">Updates</a>
+                <a href="/about/">About</a>
+                <span class="lic">Dark Mode Games &mdash; CC BY-NC 4.0</span>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>

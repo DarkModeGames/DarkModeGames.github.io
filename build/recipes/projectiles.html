@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arrows and bolts that fly &middot; Isometry</title>
+    <title>An arrow that always reaches its target &middot; Isometry</title>
     <meta name="description" content="Isometry: a data-driven isometric RPG framework. Build a multiplayer game by writing JSON or YAML, not code.">
     <meta name="author" content="Dark Mode Games">
     <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
@@ -42,7 +42,12 @@
     </header>
 
     <main class="content">
-        <h1>Arrows and bolts that fly</h1>
+        <h1>An arrow that always reaches its target</h1>
+<blockquote>
+<p>For a missile that flies straight and hits whatever is in its way, use
+<a href="/recipes/skill-shots.html"><code>shoot_projectile</code></a>: it needs far less data. This recipe is for a shot that is already
+decided, where the arrow is only there to be seen: it follows a moving target and never hits anyone else.</p>
+</blockquote>
 <p><strong>Problem.</strong> An archer's shot or a fire bolt should be seen crossing the gap, not just a number appearing on the
 target.</p>
 <p><strong>Pattern.</strong> The missile is a small <a href="/reference/entities.html#actor">Actor</a> of its own: very fast, <code>targetable: false</code>,
@@ -203,7 +208,7 @@ about as long as the flight), so defence rolls, threat and kill credit all stay 
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

@@ -43,62 +43,69 @@
 
     <main class="content">
         <h1>Your First Campaign</h1>
-<p>This page walks you through building the smallest campaign that loads: one <a href="/manual/getting-started/glossary.html#terms">Main</a> entity, one <a href="/manual/getting-started/glossary.html#terms">Actor</a>, and one <a href="/manual/getting-started/glossary.html#terms">Map</a>. You package it, validate it, and boot it headless, using an example campaign as the worked reference.</p>
+<p>This page builds the smallest campaign worth looking at: one character standing on a patch of grass, which you can walk around. It takes three YAML files, one text file and two images. Copy every block as it is and it will load.</p>
+<p>You can also <a href="/assets/examples/mycampaign.zip">download the finished campaign</a> and compare.</p>
 <h2>Introduction</h2>
 <p>A <a href="/manual/getting-started/glossary.html#terms">campaign</a> is a complete game definition written as data. You describe characters, maps, and rules in YAML files, package them as a <code>.zip</code>, and the Isometry binary loads them. No code changes are needed to make a game.</p>
-<p>By the end of this page you will understand the shape every entity file shares, know which entities a campaign cannot do without, and have run the full build-validate-boot loop. An example campaign is referenced throughout so you can compare your work against a known-good campaign.</p>
+<p>By the end of this page you will know the shape every entity file shares, the one entity a campaign cannot do without, and the loop you repeat from now on: edit, zip, validate, play.</p>
+<blockquote>
+<p>Tip: on a Mac you can do all of this in a visual editor instead. See <a href="/manual/getting-started/isometry-editor.html">The Isometry Editor</a>. It is still worth doing this page once by hand: the editor edits these same files.</p>
+</blockquote>
 <h2>Prerequisites</h2>
-<p>Before you start, make sure you have:</p>
 <ul>
-<li>Read <a href="/manual/getting-started/introduction.html">What is Isometry</a> for the big picture.</li>
-<li>Followed <a href="/manual/getting-started/install-and-run.html">Install and run</a> so the engine binary is downloaded and runnable.</li>
+<li>Follow <a href="/manual/getting-started/install-and-run.html">Install and run</a> so the engine is downloaded and runs.</li>
 </ul>
-<h2>The entity file shape</h2>
-<p>Every campaign is a folder of YAML files, and every file follows the same nesting: a <strong>type</strong> name, then one or more <strong><a href="/manual/getting-started/glossary.html#terms">entity keys</a></strong>, then the <strong>fields</strong> for each entity. An <a href="/manual/getting-started/glossary.html#terms">entity</a> is a pure-data record; there are exactly 33 entity types, and they hold data only, no game logic.</p>
-<p>A minimal <code>Main.yaml</code> shows the shape at its smallest:</p>
-<div class="codehilite"><pre><span></span><code><span class="nt">Main</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">demoMain</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">actor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">heroActor</span>
-<span class="w">    </span><span class="nt">map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">demoMap</span>
+<h2>Make the folder</h2>
+<p>Make a folder named <code>mycampaign</code>. Inside it make two more folders, <code>assets</code> and <code>maps</code>. Download these two images into <code>assets</code>:</p>
+<ul>
+<li><a href="/assets/tutorial/ground.png">ground.png</a>: two ground tiles side by side. This page uses the first, grass.</li>
+<li><a href="/assets/tutorial/hero.png">hero.png</a>: the hero, two frames. This page uses the first.</li>
+</ul>
+<p>When you finish, the folder looks like this:</p>
+<div class="codehilite"><pre><span></span><code>mycampaign/
+  main.yaml
+  hero.yaml
+  map.yaml
+  assets/ground.png
+  assets/hero.png
+  maps/floor
 </code></pre></div>
 
-<p>Read this as: a <a href="/reference/entities.html#main"><code>Main</code></a> entity, keyed <code>demoMain</code>, with two fields. The values <code>"heroActor"</code> and <code>"demoMap"</code> are not actors and maps themselves; they are <strong><a href="/manual/getting-started/glossary.html#terms">KeyRefs</a></strong>, that is, the keys of other entities the engine resolves at load time. Entity keys must be unique across the whole campaign, so a key used for an <a href="/reference/entities.html#actor">Actor</a> cannot be reused for a Map.</p>
-<blockquote>
-<p>Note: You may put several entities, even of different types, in one file. The loader merges every YAML file in the campaign into a single set of entities. An example campaign typically splits entities across files for clarity (<code>Main.yaml</code>, <code>heroActor.yaml</code>, <code>map.yaml</code>, and so on) but co-locates helpers, for example a <code>map.yaml</code> that also defines the <a href="/reference/entities.html#vector"><code>Vector</code></a> that the map's spawn point points to.</p>
-</blockquote>
-<h2>Main: the one required entity</h2>
-<p>Every campaign must contain <strong>exactly one</strong> Main entity. It defines the campaign's starting state, but only one of its fields is required:</p>
+<h2>The entity file shape</h2>
+<p>Every file has the same nesting: a <strong>type</strong> name, then one or more <strong><a href="/manual/getting-started/glossary.html#terms">entity keys</a></strong>, then the <strong>fields</strong> of each entity. An <a href="/manual/getting-started/glossary.html#terms">entity</a> is a pure-data record. There are 44 entity types, and they hold data only.</p>
+<p><code>main.yaml</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">Main</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">myMain</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">actor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">heroActor</span>
+<span class="w">    </span><span class="nt">map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">meadowMap</span>
+</code></pre></div>
+
+<p>Read this as: a <a href="/reference/entities.html#main"><code>Main</code></a> entity, keyed <code>myMain</code>, with two fields. <code>heroActor</code> and <code>meadowMap</code> are <strong><a href="/manual/getting-started/glossary.html#terms">KeyRefs</a></strong>: the keys of other entities, which you write next. A key must be unique in the whole campaign, even between types.</p>
+<p>Every campaign must contain <strong>exactly one</strong> Main. It says where the game starts:</p>
 <table>
 <thead>
 <tr>
 <th>Field</th>
-<th>Type</th>
 <th>Points to</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>map</code></td>
-<td>KeyRef</td>
-<td>the starting Map (required)</td>
+<td>the starting <a href="/reference/entities.html#map">Map</a> (required)</td>
 </tr>
 <tr>
 <td><code>actor</code></td>
-<td>KeyRef</td>
-<td>the player-controlled Actor (optional — omit it and the player starts as an invisible, immovable <a href="/manual/core-concepts/campaign-structure.html#the-main-entity">null actor</a>)</td>
+<td>the <a href="/reference/entities.html#actor">Actor</a> the player controls (optional: without one the player is an invisible <a href="/manual/core-concepts/campaign-structure.html#the-main-entity">null actor</a>)</td>
 </tr>
 </tbody>
 </table>
-<p>If Main is missing or duplicated, validation stops with an error such as <code>Campaign requires exactly one Main entity (found 0)</code>.</p>
-<p>Main also accepts two more optional fields:</p>
-<ul>
-<li><code>notes</code> — a free-text campaign description, empty by default.</li>
-<li><code>plugins</code> — an ordered list of nested campaign zips to merge in; earlier entries win, and the host campaign always takes priority.</li>
-</ul>
-<p>This walkthrough builds a campaign with a controllable Actor, so <code>Main.map</code> and <code>Main.actor</code> are both the values you need — your next two files just need to exist under the keys Main names.</p>
+<blockquote>
+<p>Note: one file may hold several entities of different types, and you may name and split files as you like. The engine reads every <code>.yaml</code> file in the campaign and merges them.</p>
+</blockquote>
 <h2>Actor: a character in the world</h2>
-<p>An <a href="/manual/getting-started/glossary.html#terms">Actor</a> is a character, player-controlled or AI-driven. Every Actor field is optional, so a bare <code>{}</code> passes schema validation. In practice you give the player actor a name, a sprite, and a few stats.</p>
-<p>Here are the core fields for a hero actor, trimmed to the essentials:</p>
+<p>An <a href="/manual/getting-started/glossary.html#terms">Actor</a> is a character, played by a person or by the computer. To be seen it needs a <a href="/reference/entities.html#sprite"><code>Sprite</code></a>: an image, the size of one frame, and the <a href="/reference/entities.html#animation"><code>Animation</code></a> to show in each state.</p>
+<p><code>hero.yaml</code>:</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Actor</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">heroActor</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Hero</span>
@@ -106,84 +113,141 @@
 <span class="w">    </span><span class="nt">base</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 <span class="w">    </span><span class="nt">speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
 <span class="w">    </span><span class="nt">perception</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">250</span>
-<span class="w">    </span><span class="nt">salience</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">    </span><span class="nt">salience</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">40</span>
+<span class="nt">Sprite</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">heroSprite</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">texture</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/assets/hero.png</span>
+<span class="w">    </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">heroFrameSize</span>
+<span class="w">    </span><span class="nt">margin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">heroMargin</span>
+<span class="w">    </span><span class="nt">animation_set</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">heroAnimSet</span>
+<span class="nt">Vector</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">heroFrameSize</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
+<span class="w">    </span><span class="nt">y</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
+<span class="nt">Inset</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">heroMargin</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">top</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">    </span><span class="nt">right</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">    </span><span class="nt">bottom</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">    </span><span class="nt">left</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="nt">AnimationSet</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">heroAnimSet</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Hero</span>
+<span class="w">    </span><span class="nt">animations</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">standAnim</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">idle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">standAnim</span>
+<span class="nt">Animation</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">standAnim</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">N</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">NE</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">E</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">SE</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">S</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">SW</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">W</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">NW</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 
-<p>Each field is doing one job:</p>
 <ul>
-<li><code>name</code> is the display name. Always write the clean key <code>name</code>; the underscore form <code>name_</code> is internal and never used in campaign files.</li>
-<li><code>sprite</code> is a KeyRef to a <a href="/reference/entities.html#sprite">Sprite</a> entity.</li>
-<li><code>base</code> is the actor's footprint size in pixels (minimum 0).</li>
-<li><code>speed</code> is movement speed (minimum 0.0).</li>
-<li><code>perception</code> is the vision range in pixels (minimum 0).</li>
-<li><code>salience</code> is how far away, in pixels, others can notice this actor (minimum 0).</li>
+<li><code>base</code> is the actor's footprint, in pixels.</li>
+<li><code>speed</code> is a multiplier: <code>1.0</code> is normal pace.</li>
+<li><code>perception</code> is how far the actor sees, in pixels.</li>
+<li><code>salience</code> is how far away others notice it, in pixels. At <code>0</code> the actor is never drawn.</li>
+<li><code>margin</code> is the empty space around the art inside its frame, in pixels. It puts the feet on the ground and makes the character clickable, so always set it.</li>
+<li>An Animation lists frame numbers for all eight compass directions. <code>[0]</code> is the first frame, held still.</li>
 </ul>
 <blockquote>
-<p>Warning: <code>speed</code> is a Float field, so it must carry a decimal point. Write <code>1.0</code>, not <code>1</code>. Integer fields like <code>base</code> and <code>perception</code> accept whole-number floats such as <code>8.0</code>, but a Float field rejects a bare integer.</p>
+<p>Warning: <code>speed</code> is a Float field, so it needs a decimal point. Write <code>1.0</code>, not <code>1</code>.</p>
 </blockquote>
-<p>A full hero also references skills, resources, measures, a menu, triggers, and timers through <a href="/manual/getting-started/glossary.html#terms">KeyRefArrays</a>. You can add those later; see <a href="/manual/guides/create-an-actor.html">Create an actor</a> for the complete field set.</p>
 <h2>Map: where play happens</h2>
-<p>A <a href="/manual/getting-started/glossary.html#terms">Map</a> is a place actors occupy. Like Actor, all its fields are optional. A typical <code>map.yaml</code> references a tilemap, a spawn point, and more:</p>
+<p>A <a href="/manual/getting-started/glossary.html#terms">Map</a> is drawn from tiles. This one has a single tile, grass, and one layer.</p>
+<p><code>map.yaml</code>:</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Map</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">demoMap</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Demo Map</span>
-<span class="w">    </span><span class="nt">tilemap</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">demoTileMap</span>
-<span class="w">    </span><span class="nt">spawn</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">demoSpawn</span>
+<span class="w">  </span><span class="nt">meadowMap</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Meadow</span>
+<span class="w">    </span><span class="nt">tilemap</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">meadowTileMap</span>
+<span class="w">    </span><span class="nt">spawn</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">meadowSpawn</span>
 <span class="nt">Vector</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">demoSpawn</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">128</span>
-<span class="w">    </span><span class="nt">y</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
+<span class="w">  </span><span class="nt">meadowSpawn</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">112</span>
+<span class="w">    </span><span class="nt">y</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="nt">TileMap</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">meadowTileMap</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tileset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">meadowTileSet</span>
+<span class="w">    </span><span class="nt">layers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">floorLayer</span><span class="p p-Indicator">]</span>
+<span class="nt">Layer</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">floorLayer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/maps/floor</span>
+<span class="w">    </span><span class="nt">ysort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">TileSet</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">meadowTileSet</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">columns</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">    </span><span class="nt">texture</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/assets/ground.png</span>
+<span class="w">    </span><span class="nt">tiles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">grassTile</span><span class="p p-Indicator">]</span>
+<span class="nt">Tile</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">grassTile</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">symbol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">G</span>
+<span class="w">    </span><span class="nt">index</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">    </span><span class="nt">navigation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">topFace</span>
+<span class="nt">Face</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">topFace</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">northeast</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">northwest</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 
-<p>Note that <code>spawn</code> is a KeyRef to a <code>Vector</code> entity, not a raw coordinate. The Vector, <code>demoSpawn</code>, is defined in the same file. This is the co-location pattern from earlier: the helper entity lives beside the entity that uses it.</p>
-<p>For the smallest possible campaign, even <code>tilemap</code> and <code>spawn</code> may be omitted; a bare Map satisfies schema validation, and cross-reference validation only checks that any keys you <em>do</em> reference exist. To build a real, walkable map, see <a href="/manual/guides/build-a-map.html">Build a map</a>.</p>
+<ul>
+<li><code>spawn</code> is where the player appears. It points to a <a href="/reference/entities.html#vector"><code>Vector</code></a>, a position in world pixels.</li>
+<li>The layer's <code>source</code> is a plain text file. Each character in it is one tile's <code>symbol</code>.</li>
+<li><code>navigation</code> is the part of the tile you can walk on: its top.</li>
+</ul>
+<p>Make the layer file in the <code>maps</code> folder. Its name is <code>floor</code>, <strong>with no extension</strong> (not <code>floor.txt</code>).</p>
+<p><code>maps/floor</code>, seven lines of grass:</p>
+<div class="codehilite"><pre><span></span><code>GGGGGGG
+GGGGGGG
+GGGGGGG
+GGGGGGG
+GGGGGGG
+GGGGGGG
+GGGGGGG
+</code></pre></div>
+
 <h2>Package the campaign</h2>
-<p>Isometry loads a campaign from a <code>.zip</code> whose single root folder matches the campaign name. All asset paths inside the YAML are relative to that root.</p>
-<p>Package your campaign folder with a standard zip command, run from the directory that contains it:</p>
-<div class="codehilite"><pre><span></span><code>zip<span class="w"> </span>-r<span class="w"> </span>mycampaign.zip<span class="w"> </span>mycampaign/<span class="w"> </span>-x<span class="w"> </span><span class="s2">&quot;*.DS_Store&quot;</span>
+<p>Isometry loads a campaign from a <code>.zip</code> whose single root folder is named after the campaign. From the folder that <strong>contains</strong> <code>mycampaign</code>:</p>
+<div class="codehilite"><pre><span></span><code>zip<span class="w"> </span>-r<span class="w"> </span>mycampaign.zip<span class="w"> </span>mycampaign<span class="w"> </span>-x<span class="w"> </span><span class="s2">&quot;*.DS_Store&quot;</span>
 </code></pre></div>
 
-<p>This writes <code>mycampaign.zip</code> with the root folder inside the archive named <code>mycampaign</code>, and excludes <code>.DS_Store</code> files. Keep that root folder name consistent with the campaign name you load.</p>
-<h2>Validate and boot it</h2>
-<p>When a campaign loads, the validator runs in four phases:</p>
-<ol>
-<li><strong>Schema</strong> — each entity has valid fields and types.</li>
-<li><strong>Cross-reference</strong> — every KeyRef points to a real key, exactly one Main exists, and no keys are duplicated.</li>
-<li><strong>Asset paths</strong> — referenced files exist (only when a ZIP archive is supplied).</li>
-<li><strong>Dice expressions</strong> — any <a href="/manual/core-concepts/dice-expressions.html">dice notation</a> parses.</li>
-</ol>
-<p>On success the engine logs <code>Campaign validation passed</code>.</p>
-<p>The fastest check is a quick validate, which runs the validator and exits <code>0</code> on success or <code>1</code> on failure:</p>
+<p>On Windows, right-click the <code>mycampaign</code> folder and choose <strong>Compress to ZIP file</strong>. Keep the name <code>mycampaign.zip</code>.</p>
+<h2>Validate it</h2>
 <div class="codehilite"><pre><span></span><code>isometry<span class="w"> </span>--validate<span class="o">=</span>mycampaign.zip
 </code></pre></div>
 
-<p>To run the full load pipeline headless, put the zip in the <code>campaigns</code> folder next to the engine (see <a href="/manual/getting-started/install-and-run.html#where-files-go">Where files go</a>) and boot with <code>--network=host</code>:</p>
-<div class="codehilite"><pre><span></span><code>isometry<span class="w"> </span>--campaign<span class="o">=</span>mycampaign<span class="w"> </span>--network<span class="o">=</span>host<span class="w"> </span>--port<span class="o">=</span><span class="m">5000</span><span class="w"> </span>--username<span class="o">=</span>p<span class="w"> </span>--secret<span class="o">=</span>p<span class="w"> </span>--log-level<span class="o">=</span>INFO
+<p>It prints <code>Campaign validation passed</code>. If it finds a mistake it names the entity and the field, for example:</p>
+<div class="codehilite"><pre><span></span><code>[KEYREF_UNRESOLVED] Actor.heroActor: sprite - KeyRef &#39;heroSprite&#39; does not exist in campaign
 </code></pre></div>
 
-<p>Logs write to <code>log.txt</code> in the engine's data folder. A successful boot shows <code>Campaign validation passed</code> followed by <code>Successfully created Entity</code> lines.</p>
+<p>That one means <code>heroActor</code> points to <code>heroSprite</code>, but no entity has that key: a missing file, or a typo. See <a href="/manual/core-concepts/validation.html">Validation</a> for the rest.</p>
+<h2>Play it</h2>
+<p>Put <code>mycampaign.zip</code> in the <code>campaigns</code> folder next to the engine (see <a href="/manual/getting-started/install-and-run.html#where-files-go">Where files go</a>), then host a game:</p>
+<div class="codehilite"><pre><span></span><code>isometry<span class="w"> </span>--campaign<span class="o">=</span>mycampaign<span class="w"> </span>--network<span class="o">=</span>host<span class="w"> </span>--port<span class="o">=</span><span class="m">5000</span><span class="w"> </span>--username<span class="o">=</span>me<span class="w"> </span>--secret<span class="o">=</span>me
+</code></pre></div>
+
+<p>You are standing on the grass. Walk with <strong>W A S D</strong> or by right-clicking the ground.</p>
 <blockquote>
-<p>Note: <code>--network=none</code> currently loads no campaign; it is a no-op. Use <code>--network=host</code> to exercise the load pipeline. See <a href="/reference/cli.html">CLI reference</a> for every flag.</p>
+<p>Tip: the engine only ever reads the zip. After <strong>every</strong> edit, zip again. Make a small script that zips, validates and starts the game; you will run it hundreds of times.</p>
 </blockquote>
-<p>If validation fails, the log names the entity and field at fault. Fix the YAML, <strong>zip the campaign again</strong>, and rerun. The engine only ever reads the zip, so an edit to a loose file does nothing until you repackage.</p>
-<blockquote>
-<p>Tip: Make a one-line script that zips, validates, and boots. You will run it hundreds of times.</p>
-</blockquote>
-<h2>See also</h2>
+<h2>Try a change</h2>
+<p>Open <code>hero.yaml</code>, set <code>speed</code> to <code>2.0</code>, zip, and play again. Then give <code>maps/floor</code> more lines. You are making a campaign.</p>
+<h2>Where next</h2>
 <ul>
-<li><a href="/manual/getting-started/glossary.html">Glossary</a> — definitions of every term used here.</li>
-<li><a href="/manual/core-concepts/entities-and-keyrefs.html">Entities and KeyRefs</a> — how typed references resolve.</li>
-<li><a href="/manual/core-concepts/campaign-structure.html">Campaign structure</a> — file layout and the merge model.</li>
-<li><a href="/manual/core-concepts/validation.html">Validation</a> — the four phases and their error messages.</li>
-<li><a href="/manual/guides/create-an-actor.html">Create an actor</a> — the full Actor field set.</li>
-<li><a href="/manual/guides/build-a-map.html">Build a map</a> — tilemaps, spawns, and deployments.</li>
-<li><a href="/reference/cli.html">CLI reference</a> — all command-line flags.</li>
+<li><a href="/manual/tutorial/build-the-demo.html">Build the demo</a>: walls, skills, and a guard who fights you.</li>
+<li><a href="/manual/tutorial/build-a-small-rpg.html">Build a small RPG</a>: death, levels, loot, a shop and a quest.</li>
+<li><a href="/manual/core-concepts/entities-and-keyrefs.html">Entities and KeyRefs</a>: how references resolve.</li>
+<li><a href="/manual/guides/create-an-actor.html">Create an actor</a> and <a href="/manual/guides/build-a-map.html">Build a map</a>: every field.</li>
 </ul>
     </main>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

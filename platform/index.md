@@ -15,6 +15,11 @@ Isometry is available from itch.io:
 
 The download includes builds for **Linux**, **Windows**, and **macOS**.
 
+## The Isometry Editor
+
+Building a campaign? The [Isometry Editor](https://dark-mode-games.itch.io/isometry-editor) lets you paint maps and edit
+everything without writing YAML (macOS, Apple Silicon). See [The Isometry Editor](/manual/getting-started/isometry-editor.html).
+
 ## Running it
 
 Put the Isometry executable in a folder, make a `campaigns` folder next to it for your campaign `.zip` files, and

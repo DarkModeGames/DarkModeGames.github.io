@@ -45,7 +45,7 @@
         <h1>Define Actions</h1>
 <p>An <a href="/manual/getting-started/glossary.html#terms">Action</a> entity is how a campaign changes the game: it deals damage, moves an actor, opens a dialog, or chains into more actions. This page shows how to write an action, pass values to it with <a href="/manual/getting-started/glossary.html#terms">parameters</a>, and branch on a <a href="/manual/getting-started/glossary.html#terms">condition</a>.</p>
 <h2>Introduction</h2>
-<p>Every action names one built-in <em>action function</em> and hands it the values it needs. The function does the work; your YAML decides which function runs, with what inputs, under what condition, and what happens next. There are exactly 79 action functions, listed in the <a href="/reference/actions.html">action function reference</a>.</p>
+<p>Every action names one built-in <em>action function</em> and hands it the values it needs. The function does the work; your YAML decides which function runs, with what inputs, under what condition, and what happens next. There are exactly 101 action functions, listed in the <a href="/reference/actions.html">action function reference</a>.</p>
 <p>This page covers the <code>do</code> field that picks the function, the <code>parameters</code> array that feeds it, the <code>if</code>/<code>then</code>/<code>else</code> fields that chain actions conditionally, and the <code>time</code> and <code>animation</code> fields that make an action take real seconds on screen.</p>
 <h2>Prerequisites</h2>
 <p>Read these pages first:</p>
@@ -68,7 +68,7 @@
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">attackDamageParam</span>
 </code></pre></div>
 
-<p>This action is named "Attack", takes <code>1.1</code> seconds, plays the <code>tool</code> animation, and runs <code>minus_resource_target</code> with two parameters. The <code>do</code> value must be one of the 79 valid function names; an unknown name fails campaign validation with an <code>INVALID_ACTION_NAME</code> error.</p>
+<p>This action is named "Attack", takes <code>1.1</code> seconds, plays the <code>tool</code> animation, and runs <code>minus_resource_target</code> with two parameters. The <code>do</code> value must be one of the 101 valid function names; an unknown name fails campaign validation with an <code>INVALID_ACTION_NAME</code> error.</p>
 <blockquote>
 <p>Note: Write clean YAML keys only — <code>name</code>, <code>if</code>, <code>then</code>, <code>else</code>, <code>do</code>, <code>time</code>, <code>animation</code>. The engine uses internal aliases such as <code>name_</code> and <code>if_</code> in GDScript, but your entity files never use them.</p>
 </blockquote>
@@ -148,7 +148,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

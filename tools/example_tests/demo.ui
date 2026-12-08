@@ -1,0 +1,12 @@
+# The heart's tile opens the status dialog, the guard comes over and hits, and he can be clicked.
+ready 90
+wait 2
+press resource_1
+wait 1
+expect_text "Gold: 5"
+key escape
+wait 4
+expect $health < 20
+click_actor guardActor left
+wait 1
+expect_target guardActor

@@ -46,7 +46,7 @@
 <p>This page explains Isometry's central data model: every part of your game is a typed data record, addressed by a campaign-unique key, and entities reference one another by key through KeyRefs. Understanding this shape is what lets you build an entire game in YAML without writing code.</p>
 <h2>Introduction</h2>
 <p>In Isometry, you do not write game logic. You write <em>data</em>. A hero, a map, a healing spell, a patrol route, and a damage number are all the same kind of thing under the hood: an <a href="/manual/getting-started/glossary.html#terms">entity</a>, a pure-data record loaded from YAML.</p>
-<p>There are exactly 33 entity types. Each entity carries fields that describe one piece of your game, and many of those fields point at <em>other</em> entities. A pointer from one entity to another is a <a href="/manual/getting-started/glossary.html#terms">KeyRef</a>: the key of the target entity, stored as a plain string. The engine resolves those references when the campaign loads.</p>
+<p>There are exactly 44 entity types. Each entity carries fields that describe one piece of your game, and many of those fields point at <em>other</em> entities. A pointer from one entity to another is a <a href="/manual/getting-started/glossary.html#terms">KeyRef</a>: the key of the target entity, stored as a plain string. The engine resolves those references when the campaign loads.</p>
 <p>Once this clicks, every other page in the manual reads the same way: define entities, wire them together with KeyRefs.</p>
 <h2>Prerequisites</h2>
 <ul>
@@ -60,7 +60,7 @@
 <span class="w">    </span><span class="nt">&lt;field&gt;</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;value&gt;</span>
 </code></pre></div>
 
-<p>The outer key is the entity <strong>type</strong>, one of the 33 valid type names. The next key is the <strong>entity key</strong>, a name you choose that must be unique across the whole campaign. The inner dictionary holds the entity's fields.</p>
+<p>The outer key is the entity <strong>type</strong>, one of the 44 valid type names. The next key is the <strong>entity key</strong>, a name you choose that must be unique across the whole campaign. The inner dictionary holds the entity's fields.</p>
 <p>Here is an example <a href="/manual/getting-started/glossary.html#terms">Main</a> entity, the single record that defines a campaign's starting state:</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Main</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">demoMain</span><span class="p">:</span>
@@ -164,7 +164,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

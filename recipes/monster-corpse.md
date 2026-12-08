@@ -112,8 +112,9 @@ Actor:
 
 - The corpse needs no health [Trigger](/reference/entities.html#trigger). Its health is 0, and a Trigger fires on the first frame, so a copied death
   Trigger would fire again.
-- Drop loot and grant credit in the death action **before** the swap (`spawn_actor_at_self`, area effects), or from
-  the corpse's first Timer tick.
+- Grant credit in the death action **before** the swap (an area effect), or from the corpse's first Timer tick.
+- Don't have the corpse spawn a loot bag: what it spawns is its minion, and vanishes when the corpse does. Give the
+  corpse the `on_touch` instead ([Drop loot](/recipes/loot-drop-and-pickup.html)).
 - Monsters that targeted something by name keep that name; untargetable corpses aren't picked again, but check
   "is my target an enemy?" in your player skills too.
-- A despawned deployment never returns until the host restarts. Respawning camps need a spawner actor.
+- To bring the monster back, set [`respawn`](/recipes/respawning-monsters.html) on its Deployment. The clock starts when the corpse despawns.

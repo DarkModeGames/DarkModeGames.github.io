@@ -1,4 +1,8 @@
-# Arrows and bolts that fly
+# An arrow that always reaches its target
+
+> For a missile that flies straight and hits whatever is in its way, use
+> [`shoot_projectile`](/recipes/skill-shots.html): it needs far less data. This recipe is for a shot that is already
+> decided, where the arrow is only there to be seen: it follows a moving target and never hits anyone else.
 
 **Problem.** An archer's shot or a fire bolt should be seen crossing the gap, not just a number appearing on the
 target.

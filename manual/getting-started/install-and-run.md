@@ -43,28 +43,13 @@ Throughout this manual, command examples call the engine as `isometry`; use the 
 
 ## Load an example campaign
 
-A campaign's [Main](/manual/getting-started/glossary.html#terms) entity is the single required entry point that names the starting map, and optionally the player actor. A minimal `Main.yaml` defines one Main entity:
+Download [smallrpg.zip](/assets/examples/smallrpg.zip), a small finished game with a shop, a quest and some wolves. Don't unzip it. Put it in the `campaigns` folder (see [Where files go](#where-files-go)), then open the engine, pick **smallrpg**, choose **Host** and enter any username and password. Or from the command line:
 
-```yaml
-Main:
-  demoMain:
-    actor: heroActor
-    map: demoMap
+```bash
+isometry --campaign=smallrpg --network=host --port=5000 --username=me --secret=me
 ```
 
-Here `actor` is a [KeyRef](/manual/getting-started/glossary.html#terms) to the `heroActor` entity and `map` is a KeyRef to `demoMap`. The hero actor it points to uses real values you will reuse later:
-
-```yaml
-Actor:
-  heroActor:
-    name: Hero
-    speed: 1.0
-    base: 8
-```
-
-`speed` is the actor's movement rate and `base` is the footprint size in pixels.
-
-To play a campaign, package its folder into a `.zip` (see [Your first campaign](/manual/getting-started/your-first-campaign.html) for packaging), put the zip in the `campaigns` folder (see [Where files go](#where-files-go)), and launch.
+To see how it is made, unzip a copy: every file in it is explained in [Build a small RPG](/manual/tutorial/build-a-small-rpg.html).
 
 ## Verify a campaign loads (headless)
 
@@ -89,10 +74,10 @@ To exercise the full load-and-validate pipeline, boot in host mode. The `--netwo
 Put the campaign zip in the `campaigns` folder, then run the boot:
 
 ```bash
-isometry --campaign=demo --network=host --port=5000 --username=p --secret=p --log-level=INFO
+isometry --campaign=mycampaign --network=host --port=5000 --username=p --secret=p --log-level=INFO
 ```
 
-The `--campaign` flag names the zip without its extension, so `--campaign=demo` loads `campaigns/demo.zip`.
+The `--campaign` flag names the zip without its extension, so `--campaign=mycampaign` loads `campaigns/mycampaign.zip`.
 
 > Note: The log level defaults to `NONE`, which produces an essentially empty log. You must pass `--log-level=INFO` (or higher) to see the verification lines. Valid levels, from quietest to loudest, are `NONE`, `FATAL`, `ERROR`, `WARN`, `INFO`, `DEBUG`, and `TRACE`.
 

@@ -57,7 +57,7 @@
 <p><a id="terms"></a></p>
 <h2>Terms</h2>
 <p><strong>Action</strong>
-: An entity that changes the game when it runs, such as dealing damage or moving an actor. Each action names one of the 79 built-in action functions in its <code>do</code> field and passes <a href="#terms">parameters</a> to it.</p>
+: An entity that changes the game when it runs, such as dealing damage or moving an actor. Each action names one of the 101 built-in action functions in its <code>do</code> field and passes <a href="#terms">parameters</a> to it.</p>
 <p><strong><a href="/reference/entities.html#actor">Actor</a></strong>
 : A character in the game world, either player-controlled or AI-driven. An actor entity defines fields such as <code>name</code>, <code>speed</code>, <code>base</code>, <code>perception</code>, and <code>salience</code>, and references its sprite, skills, resources, and strategy.</p>
 <p><strong>base</strong>
@@ -71,7 +71,7 @@
 <p><strong>dice expression</strong>
 : A string in tabletop dice notation, such as <code>1d20</code> or <code>(1d6)-1</code>, that the engine rolls to produce a number. Measures and damage parameters use dice expressions.</p>
 <p><strong>entity</strong>
-: A pure-data record loaded from YAML. There are exactly 33 entity types (Main, Actor, Action, <a href="/reference/entities.html#skill">Skill</a>, <a href="/reference/entities.html#strategy">Strategy</a>, and so on); entities hold data only and contain no game logic.</p>
+: A pure-data record loaded from YAML. There are exactly 44 entity types (Main, Actor, Action, <a href="/reference/entities.html#skill">Skill</a>, <a href="/reference/entities.html#strategy">Strategy</a>, and so on); entities hold data only and contain no game logic.</p>
 <p><strong>entity key</strong>
 : The unique name you give an entity in its YAML file, for example <code>heroActor</code> or <code>attackAction</code>. Other entities point to it by this key. Always write the clean key like <code>name</code>; the underscore forms such as <code>name_</code> are internal and never used in campaign files.</p>
 <p><strong>fog of war</strong>
@@ -116,7 +116,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

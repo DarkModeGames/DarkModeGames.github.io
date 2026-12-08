@@ -1,6 +1,6 @@
 # Tutorial: Build the Demo Campaign
 
-This tutorial builds a small [campaign](/manual/getting-started/glossary.html) called `demo` from scratch, one file at a time. At the end you package it, validate it and boot it. If you copy every block on this page, you get a campaign that passes validation and loads.
+This tutorial builds a small [campaign](/manual/getting-started/glossary.html) called `demo` from scratch, one file at a time. At the end you package it, validate it and boot it. If you copy every block on this page, you get a campaign that passes validation and loads. You can also [download the finished demo](/assets/examples/demo.zip).
 
 ## Introduction
 
@@ -23,11 +23,12 @@ You should have worked through these pages first:
 
 ## Step 0: Set up the folder
 
-Make a folder named `demo` with an `assets` folder inside it. Download these three images into `demo/assets/`:
+Make a folder named `demo` with an `assets` folder inside it. Download these images into `demo/assets/`:
 
 - [ground.png](/assets/tutorial/ground.png): two ground tiles, grass and a stone wall.
 - [hero.png](/assets/tutorial/hero.png): the hero, two frames.
 - [guard.png](/assets/tutorial/guard.png): the guard, two frames.
+- [icon_punch.png](/assets/tutorial/icon_punch.png), [icon_rest.png](/assets/tutorial/icon_rest.png), [icon_health.png](/assets/tutorial/icon_health.png) and [icon_gold.png](/assets/tutorial/icon_gold.png): pictures for the buttons on the screen.
 
 Every `.yaml` file below goes directly in `demo/`. The engine reads every `.yaml` file in the folder, whatever its name.
 
@@ -170,14 +171,22 @@ Sprite:
     texture: /assets/hero.png
     animation_set: personAnimSet
     size: frameSize
+    margin: personMargin
   guardSprite:
     texture: /assets/guard.png
     animation_set: personAnimSet
     size: frameSize
+    margin: personMargin
 Vector:
   frameSize:
     x: 32
     y: 32
+Inset:
+  personMargin:
+    top: 3
+    right: 10
+    bottom: 0
+    left: 10
 AnimationSet:
   personAnimSet:
     name: Person
@@ -205,11 +214,15 @@ Animation:
     NW: [0, 1]
 ```
 
+The `margin` is an [`Inset`](/reference/entities.html#inset): the empty pixels around the art inside its frame. It seats the feet on the ground and gives the actor the shape you click on. **An actor whose sprite has no margin can't be clicked**, so always set one.
+
 Note the field is `animation_set`, with an underscore.
 
 ### Resources and groups
 
 A [`Resource`](/manual/getting-started/glossary.html) is a number an actor holds, such as health or gold. Give each one a `default`, a `min` and a `max`, and write `min` and `max` as quoted strings. **Every actor automatically has every Resource** at its default, so you never list resources on an actor.
+
+`icon` is the picture on the resource's tile above the hotbar, and `dialog` is what a click on that tile shows. You write `statusDialog` in Step 4.
 
 A [`Group`](/reference/entities.html#group) is a team. The guard looks for actors in the players' group.
 
@@ -219,11 +232,14 @@ A [`Group`](/reference/entities.html#group) is a team. The guard looks for actor
 Resource:
   health:
     name: Health
+    icon: /assets/icon_health.png
+    dialog: statusDialog
     default: 20
     min: '0'
     max: '20'
   gold:
     name: Gold
+    icon: /assets/icon_gold.png
     default: 5
     min: '0'
     max: '999'
@@ -252,7 +268,7 @@ Actor:
     salience: 40
     public: [health]
     private: [health, gold]
-    skills: [punchSkill, statusSkill]
+    skills: [punchSkill, restSkill]
 ```
 
 - `base` is the size of the actor's footprint, in pixels.
@@ -267,7 +283,7 @@ For every actor field, see [Create an actor](/manual/guides/create-an-actor.html
 
 An [`Action`](/manual/getting-started/glossary.html) changes the game when it runs. Its `do` field names one of the {{ action_count }} built-in action functions. Data goes in through [`Parameter`](/manual/getting-started/glossary.html) entities: `parameters` is a flat list of [Parameter](/reference/entities.html#parameter) keys, and each Parameter is a `key` and a `value`.
 
-The punch takes health from whoever the hero has targeted. The status action opens a dialog.
+The punch takes health from whoever the hero has targeted. Resting gives the hero some back. This file also holds the `statusDialog` that the health resource points to.
 
 `actions.yaml`:
 
@@ -279,10 +295,11 @@ Action:
     time: 1.0
     do: minus_resource_target
     parameters: [healthParam, punchDamageParam]
-  statusAction:
-    name: Status
-    do: open_dialog
-    parameters: [statusDialogParam]
+  restAction:
+    name: Rest
+    time: 3.0
+    do: plus_resource_self
+    parameters: [healthParam, restParam]
 Parameter:
   healthParam:
     key: resource
@@ -290,18 +307,18 @@ Parameter:
   punchDamageParam:
     key: expression
     value: 1d6
-  statusDialogParam:
-    key: dialog
-    value: statusDialog
+  restParam:
+    key: expression
+    value: 1d4
 Skill:
   punchSkill:
     name: Punch
+    icon: /assets/icon_punch.png
     start: punchAction
-    end: punchAction
-  statusSkill:
-    name: Status
-    start: statusAction
-    end: statusAction
+  restSkill:
+    name: Rest
+    icon: /assets/icon_rest.png
+    start: restAction
 Dialog:
   statusDialog:
     title: Status
@@ -311,11 +328,11 @@ Dialog:
 
 - `time` is how long the action takes, in seconds.
 - `1d6` is a [dice expression](/manual/getting-started/glossary.html): one six-sided die.
-- A [`Skill`](/reference/entities.html#skill) is a hotbar button. It runs its `start` action.
+- A [`Skill`](/reference/entities.html#skill) is a hotbar button. Pressing it runs its `start` action. (It can also have an `end` action, for when the button is let go. Don't put the same action in both, or it runs twice.)
 - A [`Dialog`](/reference/entities.html#dialog) needs a `title` and a `text`. In the text, {% raw %}`{{$health}}`{% endraw %} shows a value of the actor who opened it.
 - The engine's YAML reader has no multi-line strings. Keep each text on one line, in double quotes, and write `\n` for a line break.
 
-Press `1` to punch your target and `2` to see your status. For more, see [Define actions](/manual/guides/define-actions.html).
+Press `1` to punch your target and `2` to rest. Click the heart above the hotbar to read your status. For more, see [Define actions](/manual/guides/define-actions.html).
 
 <a id="step-5-add-an-npc-with-ai"></a>
 ## Step 5: Add an NPC with AI
@@ -454,6 +471,8 @@ You appear on the grass inside the walls, and the guard walks over to fight you.
 The engine writes `log.txt` in its data folder (on macOS, `~/Library/Application Support/isometry/`). `isometry --print-paths` shows where the data and campaigns folders are. A clean boot logs `Campaign validation passed` and then `Successfully created Entity` lines. Add `--headless` to boot without a window, for example on a server. See [Hosting](/manual/multiplayer/hosting.html).
 
 You have built a campaign with a tiled map, a hero with skills, a guard with AI, a waypoint and a dialog, all in data.
+
+Nothing happens yet when someone's health reaches 0. That is a rule, and the rules are yours to write: the next tutorial, [Build a small RPG](/manual/tutorial/build-a-small-rpg.html), adds death, levels, loot, a shop and a quest to this demo.
 
 ## See also
 

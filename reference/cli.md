@@ -202,6 +202,7 @@ At `INFO`, a successful campaign load reports validation passing and entities be
 
 A running server or host answers admin commands on `127.0.0.1` (the game port + 1, or `--admin-port`). See [Server administration](/manual/multiplayer/server-administration.html) for the replies and the protocol.
 
+<a id="ui-script"></a>
 ### `--ui-script=FILE`
 
 Plays a script of player input against the running game and checks what it shows (tickets 284-285). The input

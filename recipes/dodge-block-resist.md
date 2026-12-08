@@ -16,7 +16,7 @@ back to `0`. A blow that arrives while the window is open rolls a much higher ch
 - **broken:** the blow lands, the defender is knocked back and stunned for a moment, and sees "Staggered!".
 
 The window is short on purpose: the skill is a reaction to a visible wind-up (see
-[Combat tells](/recipes/combat-tells.html)), not a buff to keep up.
+[Combat tells](/recipes/combat-tells-and-interrupts.html)), not a buff to keep up.
 
 ```yaml
 Resource:

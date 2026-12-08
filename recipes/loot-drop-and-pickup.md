@@ -2,9 +2,10 @@
 
 **Problem.** A defeated monster should leave a bag behind, and the first player to walk onto it gets the gold.
 
-**Pattern.** A health [`Trigger`](/reference/entities.html#trigger) on the monster, guarded by "health is 0", spawns a bag actor at its feet and then
-removes the monster. The bag's `on_touch` action runs when a player walks into it. The bag is the caller and the
-player is the target, so the action pays the target and removes the bag.
+**Pattern.** A health [`Trigger`](/reference/entities.html#trigger) on the monster, guarded by "health is 0", **turns the monster into**
+a bag actor with `change_actor_self`. The bag's `on_touch` action runs when a player walks into it. The bag is the
+caller and the player is the target, so the action pays the target and removes the bag. A bag nobody takes removes
+itself after a minute.
 
 ```yaml
 Resource:
@@ -49,11 +50,8 @@ Parameter:
 Action:
   wolfDeathAction:
     if: deadCondition
-    do: spawn_actor_at_self
+    do: change_actor_self
     parameters: [bagActorParameter]
-    then: wolfRemoveAction
-  wolfRemoveAction:
-    do: despawn_self
   claimLootAction:
     if: targetIsPlayerCondition
     do: plus_resource_target
@@ -67,6 +65,12 @@ Trigger:
     resource: healthResource
     action: wolfDeathAction
 
+Timer:
+  bagRotTimer:
+    interval: '60'
+    total: '0'
+    action: bagRemoveAction
+
 Actor:
   wolfActor:
     name: Grey Wolf
@@ -78,7 +82,10 @@ Actor:
     sprite: bagSprite
     base: 6
     salience: 240
+    speed: 0.0
+    targetable: false
     on_touch: claimLootAction
+    timers: [bagRotTimer]
 ```
 
 **Entities used.** [`Action`](/reference/entities.html#action), [`Actor`](/reference/entities.html#actor), [`Condition`](/reference/entities.html#condition), [`Parameter`](/reference/entities.html#parameter), [`Resource`](/reference/entities.html#resource), [`Trigger`](/reference/entities.html#trigger)
@@ -87,8 +94,11 @@ Actor:
 
 - `on_touch` fires only when the toucher is a player's own character, so monsters never pick up bags.
 - The health Trigger fires on every hit. The `if` makes only the killing blow count.
-- A despawned deployment never comes back until the host restarts. For respawning monsters, spawn them from
-  something that stays (a camp actor with a [Timer](/reference/entities.html#timer)).
-- To show a death animation first, swap the monster for a "corpse" actor with
-  [`change_actor_self`](/reference/actions.html#change_actor_self) and despawn that after a Timer.
-- Use `spawn_actor_at_self_radial` to scatter several drops around the body.
+- **Don't spawn the bag and then despawn the monster.** Whatever an actor spawns is its
+  [minion](/manual/guides/minions-and-formations.html), and minions vanish with their master: the bag would go in the
+  same instant. The same goes for anything a body spawns before it rots.
+- Pay XP and quest credit **before** the change, while the monster is still a monster.
+- Set [`respawn`](/recipes/respawning-monsters.html) on the monster's Deployment to bring it back. The clock starts when
+  the bag is gone, which is another reason for the bag's Timer.
+- To show a death animation, make the bag's sprite a body ([Leave a corpse](/recipes/monster-corpse.html)) and let the
+  player take the gold from that.

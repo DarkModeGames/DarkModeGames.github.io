@@ -23,6 +23,18 @@ Pages are Markdown under `manual/`, `guide/`, `reference/`, `recipes/`, `platfor
 entity and action reference pages are generated, so they should be regenerated upstream
 rather than edited by hand.
 
+### Checks
+
+Run these before publishing. Each needs the engine installed.
+
+```bash
+python3 tools/sync_facts.py          # version, entity and action counts, from the engine itself
+python3 tools/check_recipes.py       # every recipe validates
+python3 tools/build_examples.py      # the tutorials' downloads, built from the pages, validated and played
+```
+
+The example campaigns in `assets/examples/` are built from the tutorial pages. Edit the page, never the zip.
+
 ## Download Isometry
 
 The engine (Linux, Windows, macOS) is available on itch.io:

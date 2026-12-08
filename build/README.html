@@ -59,6 +59,14 @@ swb<span class="w"> </span>deploy<span class="w"> </span>.<span class="w">   </s
 <code>updates/</code>, and <code>about/</code>; the layout and theme live in <code>templates/</code> and <code>assets/</code>. The
 entity and action reference pages are generated, so they should be regenerated upstream
 rather than edited by hand.</p>
+<h3>Checks</h3>
+<p>Run these before publishing. Each needs the engine installed.</p>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>tools/sync_facts.py<span class="w">          </span><span class="c1"># version, entity and action counts, from the engine itself</span>
+python3<span class="w"> </span>tools/check_recipes.py<span class="w">       </span><span class="c1"># every recipe validates</span>
+python3<span class="w"> </span>tools/build_examples.py<span class="w">      </span><span class="c1"># the tutorials&#39; downloads, built from the pages, validated and played</span>
+</code></pre></div>
+
+<p>The example campaigns in <code>assets/examples/</code> are built from the tutorial pages. Edit the page, never the zip.</p>
 <h2>Download Isometry</h2>
 <p>The engine (Linux, Windows, macOS) is available on itch.io:
 https://dark-mode-games.itch.io/isometry</p>
@@ -68,7 +76,7 @@ https://dark-mode-games.itch.io/isometry</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

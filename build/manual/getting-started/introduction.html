@@ -70,7 +70,7 @@
 <p>A <a href="/manual/getting-started/glossary.html">campaign</a> is a directory of data files plus assets, packaged into a <code>.zip</code> that sits next to the executable. When the binary starts, it loads that zip, validates it, and runs it. An example campaign is the canonical reference; you will see its values throughout this manual.</p>
 <p>Because a campaign is just data, you build, change, and share a game by editing files and re-zipping them — not by recompiling anything. <a href="/manual/getting-started/your-first-campaign.html">Your first campaign</a> walks you through this end to end.</p>
 <h3>Entities describe everything</h3>
-<p>An <a href="/manual/getting-started/glossary.html">entity</a> is a pure-data record loaded from YAML. There are exactly 33 entity types — Main, Map, <a href="/reference/entities.html#actor">Actor</a>, Action, <a href="/reference/entities.html#skill">Skill</a>, <a href="/reference/entities.html#strategy">Strategy</a>, <a href="/reference/entities.html#sprite">Sprite</a>, and so on. Entities hold data only; they contain no game logic.</p>
+<p>An <a href="/manual/getting-started/glossary.html">entity</a> is a pure-data record loaded from YAML. There are exactly 44 entity types — Main, Map, <a href="/reference/entities.html#actor">Actor</a>, Action, <a href="/reference/entities.html#skill">Skill</a>, <a href="/reference/entities.html#strategy">Strategy</a>, <a href="/reference/entities.html#sprite">Sprite</a>, and so on. Entities hold data only; they contain no game logic.</p>
 <p>Every entity file follows the same shape: an entity type, then a unique <a href="/manual/getting-started/glossary.html">entity key</a>, then the fields. Here is an example <a href="/manual/getting-started/glossary.html">Main</a> entity, the required entry point that names the starting actor and map:</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Main</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">demoMain</span><span class="p">:</span>
@@ -98,7 +98,7 @@
 <blockquote>
 <p>Tip: Always write the clean key like <code>name</code>; the underscore forms such as <code>name_</code> are internal and never used in campaign files.</p>
 </blockquote>
-<p>This is the entire model. To add a behavior, you write an entity that runs an <a href="/manual/getting-started/glossary.html">Action</a>; to give an actor a goal-driven AI, you reference a <a href="/manual/getting-started/glossary.html">Strategy</a>. Actions call one of the 79 built-in action functions. <a href="/manual/core-concepts/entities-and-keyrefs.html">Entities and KeyRefs</a> covers the data model in depth.</p>
+<p>This is the entire model. To add a behavior, you write an entity that runs an <a href="/manual/getting-started/glossary.html">Action</a>; to give an actor a goal-driven AI, you reference a <a href="/manual/getting-started/glossary.html">Strategy</a>. Actions call one of the 101 built-in action functions. <a href="/manual/core-concepts/entities-and-keyrefs.html">Entities and KeyRefs</a> covers the data model in depth.</p>
 <h3>Multiplayer is CLI-driven</h3>
 <p>Isometry treats multiplayer as the default shape of the game, not an add-on. You choose a network mode on the command line when you launch the binary. There are four modes: <code>none</code>, <code>host</code>, <code>server</code>, and <code>client</code>. Sessions between a server and its clients are authenticated with RSA keys.</p>
 <p>Conceptually, single-player is just a server with one connected client. That is why the same engine serves both: there is no separate code path for "offline."</p>
@@ -137,7 +137,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

@@ -83,7 +83,7 @@
 
 <p>To fix it, you either correct the key in <code>actor</code> or add the missing <code>heroActor</code> entity.</p>
 <h2>Phase 1: schema checks</h2>
-<p>The schema phase checks each entity against the rules for its type: which fields exist, which are required, what type each field holds, and any value constraints. Every one of the 33 entity types has a schema.</p>
+<p>The schema phase checks each entity against the rules for its type: which fields exist, which are required, what type each field holds, and any value constraints. Every one of the 44 entity types has a schema.</p>
 <p>Schema checks produce these categories:</p>
 <ul>
 <li><strong>UNKNOWN_TYPE</strong> — you used an entity type that has no schema, for example a typo like <code>Acter</code> instead of <a href="/reference/entities.html#actor"><code>Actor</code></a>. The message reads <code>Unknown entity type X - no schema defined</code>.</li>
@@ -134,7 +134,7 @@
 
 <p>Empty-string KeyRefs are skipped, so an optional reference you leave blank does not error.</p>
 <h3>Action functions exist</h3>
-<p>Each <a href="/manual/getting-started/glossary.html#terms">Action</a> names a built-in action function in its <code>do</code> field. There are exactly 79 valid action functions. If <code>do</code> names one that does not exist, you get:</p>
+<p>Each <a href="/manual/getting-started/glossary.html#terms">Action</a> names a built-in action function in its <code>do</code> field. There are exactly 101 valid action functions. If <code>do</code> names one that does not exist, you get:</p>
 <div class="codehilite"><pre><span></span><code><span class="o">[</span><span class="n">INVALID_ACTION_NAME</span><span class="o">]</span><span class="w"> </span><span class="k">Action</span><span class="p">.</span><span class="n">attackAction</span><span class="p">.</span><span class="nl">do</span><span class="p">:</span><span class="w"> </span><span class="k">Action</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="n">attck_resource_target</span><span class="w"> </span><span class="n">does</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">exist</span>
 </code></pre></div>
 
@@ -207,7 +207,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

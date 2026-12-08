@@ -347,6 +347,7 @@ the range <code>0.5</code>–<code>3.0</code>. The isometric world is not affect
 <p>At <code>INFO</code>, a successful campaign load reports validation passing and entities being created — the signal you watch for when verifying a campaign boots.</p>
 <h2>Server administration</h2>
 <p>A running server or host answers admin commands on <code>127.0.0.1</code> (the game port + 1, or <code>--admin-port</code>). See <a href="/manual/multiplayer/server-administration.html">Server administration</a> for the replies and the protocol.</p>
+<p><a id="ui-script"></a></p>
 <h3><code>--ui-script=FILE</code></h3>
 <p>Plays a script of player input against the running game and checks what it shows (tickets 284-285). The input
 goes through the same path as a player's keys and mouse (<code>Input.parse_input_event</code>), so a script tests the real
@@ -502,7 +503,7 @@ client on someone else's server. Every check prints <code>UI-SCRIPT PASS|FAIL &l
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

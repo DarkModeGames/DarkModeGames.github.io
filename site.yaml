@@ -3,7 +3,7 @@ metadata:
   author: "Dark Mode Games"
   description: "Isometry: a data-driven isometric RPG framework. Build a multiplayer game by writing JSON or YAML, not code."
   language: "en-US"
-  version: "0.477"
+  version: "0.478"
   nav:
     - {title: "Home", url: "/"}
     - {title: "Download", url: "/platform/"}
@@ -36,6 +36,7 @@ discovery:
     - ".gif"
     - ".svg"
     - ".ico"
+    - ".zip"   # copied as they are: the example campaigns in assets/examples/
   css_extensions:
     - ".css"
 

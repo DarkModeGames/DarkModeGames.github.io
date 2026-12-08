@@ -2,8 +2,9 @@
 # These are the single place to bump product facts; prefer referencing them in prose
 # (e.g. {{ version }}) over hardcoding numbers.
 product_name: "Isometry"
-version: "0.387"
-entity_count: 33
-action_count: 79
+# version, entity_count and action_count are written by tools/sync_facts.py (the release runs it).
+version: "0.478"
+entity_count: 44
+action_count: 101
 license: "CC BY-NC 4.0"
 publisher: "Dark Mode Games"

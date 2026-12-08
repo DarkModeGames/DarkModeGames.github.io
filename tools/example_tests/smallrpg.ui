@@ -1,0 +1,104 @@
+# Plays the finished tutorial: status, shop, quest, wolves, loot, a level, the fire bolt, a fall, the reward.
+ready 90
+wait 2
+expect $isHero == 1
+expect $level == 1
+expect $gold == 5
+press resource_1
+wait 1
+expect_text "Level: 1"
+key escape
+wait 1
+click_actor merchantActor right
+wait 4
+expect_text "Bread for the road"
+click "Buy bread"
+wait 1
+expect $bread == 1
+expect $gold == 1
+click "Buy the sword"
+wait 1
+expect $sword == 0
+key escape
+wait 1
+click_actor captainActor right
+wait 6
+expect_text "The wolves come closer"
+expect_no_text "The wolves are dead."
+click "I will hunt them."
+wait 1
+expect $huntStage == 1
+expect_text "Three of them"
+key escape
+wait 1
+press toggle_quests_view
+wait 1
+expect_text "0 of 3"
+press toggle_quests_view
+wait 1
+# keep fighting; a fall on the way is part of the game
+# one wolf: experience, and its bag
+walk_to wolfActor 60
+click_actor wolfActor right
+wait 14
+expect $xp >= 20
+expect $wolvesKilled == 1
+click_actor bagActor right
+wait 3
+expect $gold > 1
+press action_2
+wait 3.5
+press action_2
+wait 3.5
+press action_2
+wait 3.5
+press action_2
+wait 3.5
+press action_2
+wait 3.5
+walk_to wolfActor 60
+click_actor wolfActor right
+wait 14
+press action_2
+wait 3.5
+press action_2
+wait 3.5
+press action_2
+wait 3.5
+press action_2
+wait 3.5
+press action_2
+wait 3.5
+walk_to wolfActor 60
+click_actor wolfActor right
+wait 14
+expect $wolvesKilled == 3
+expect $huntStage == 2
+expect $level >= 2
+walk_to captainActor 60
+click_actor captainActor right
+wait 4
+expect_no_text "I will hunt them."
+click "The wolves are dead."
+wait 1
+expect $huntStage == 3
+expect $gold >= 25
+expect_text "Good work"
+key escape
+wait 1
+walk_to merchantActor 20
+click_actor merchantActor right
+wait 4
+click "Buy the sword"
+wait 1
+expect $sword == 1
+key escape
+# the wolves come back, and the bolt flies
+wait 40
+walk_to wolfActor 60
+press select_nearest
+wait 1
+expect_target wolfActor
+press action_3
+wait 0.6
+wait 2

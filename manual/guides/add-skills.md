@@ -33,7 +33,7 @@ The remaining fields describe the skill to the player and the engine:
 | `end` | KeyRef → Action | No | — | Action run when the button is released. |
 | `icon` | String | No | — | Path to the icon shown on the hotbar. |
 | `description` | String | No | `""` | Tooltip text. BBCode formatting (`[b]`, `[color=#...]`, `[br]`) shows as formatting. |
-| `charge` | Int | No | `0` | Maximum charge for held abilities; `0` means no charging. |
+| `charge` | Int | No | `0` | The longest useful hold, in seconds; `0` means no charging. |
 
 No field is required. In practice you give a skill at least a `name`, an `icon`, and a `start` action so the player can see it and use it.
 
@@ -95,27 +95,21 @@ The default hotbar keys are `1` through `9`, mapped to the inputs `action_1` thr
 
 ## Build a charged skill
 
-A **charged skill** builds up power while the player holds its button, then releases it. Set the `charge` field to a number greater than zero to turn charging on.
-
-While the button is held, the charge builds up, capped at the `charge` maximum. Switching to a different skill mid-hold resets the charge to zero. When `charge` is `0` — the default — the skill fires immediately with no build-up.
-
-The following skill reuses the `attackAction` but charges up to a maximum of `10` before releasing.
+A **charged skill** builds up power while the player holds its button, then releases it. Give it a `charge`, the longest useful hold in seconds, and two different actions: `start` begins the draw, `end` lets go.
 
 ```yaml
 Skill:
-  chargedPunch:
-    name: Charged Punch
-    start: attackAction
-    end: attackAction
-    icon: /assets/icons/sword.png
-    charge: 10
+  longShotSkill:
+    name: Long Shot
+    start: drawAction
+    end: looseAction
+    icon: /assets/icons/bow.png
+    charge: 2
 ```
 
-Here `start` runs `attackAction` on press to begin the ability, `charge` accumulates while the button is held, and `end` runs `attackAction` again on release. A skill's cast visual comes from its `start`/`end` action's own `animation` field — see [Visuals: Sprites and Animations](/manual/guides/visuals-sprites-animations.html).
+While the button is held, the built-in value `$charge` counts up in hundredths of a second, so it is `100` after one second, and stops at the maximum (`200` here). Use it in the release action's dice, for example `1d6+$charge/10`. It keeps its value until the next charge begins. Holding also freezes the `start` action's animation on its last frame until the release.
 
-> Note: Neither example skill uses `charge`, so the values above are illustrative. The `start` and `end` actions (`attackAction`) are real keys.
-
-> Tip: A charged skill reads best when `start` and `end` run different actions — `start` begins the cast and `end` releases the stored charge. Wire `end` to an action that consumes the built-up charge for a payoff that scales with hold time.
+The whole pattern, with the animations and the checks it needs, is in [Hold to charge](/recipes/charged-skills.html).
 
 ## How long a skill takes
 

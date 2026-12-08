@@ -10,6 +10,9 @@ fields of each entity, see [All entity types](/reference/index.html#all-entity-t
 > to wire up. Check it with `python3 tools/check_recipes.py recipes/<slug>.md`: every recipe's YAML must validate
 > with the real engine (sprites, maps and sounds may stay placeholders).
 
+> New here? [Build a small RPG](/manual/tutorial/build-a-small-rpg.html) puts death, levels, loot, a shop and a quest
+> together in one working game you can [download](/assets/examples/smallrpg.zip). Then come back for the details.
+
 ## Actors & stats
 
 - [Give every resource bounds, and hide internal state](/recipes/resource-bounds-and-reveal.html) — `min`, `max` and `reveal`.
@@ -33,6 +36,7 @@ fields of each entity, see [All entity types](/reference/index.html#all-entity-t
 - [Give a skill a cooldown](/recipes/skill-cooldowns.html) — a countdown resource, a Timer, and a private "Not ready".
 - [Skill tooltips with real numbers, and greyed-out skills](/recipes/skill-tooltips-and-readiness.html) — `{% raw %}{{range:}}{% endraw %}`, `{% raw %}{{dice:}}{% endraw %}`, `ready` and `in_range`.
 - [Pace a skill: lock time and animation speed](/recipes/skill-pacing.html) — match `Action.time` and `Animation.rate`.
+- [Hold to charge: wind up, hold, let go](/recipes/charged-skills.html) — `charge`, `$charge`, and a clip for each part.
 - [Regenerate mana, decay rage](/recipes/regen-and-decay.html) — repeating Timers for class resources.
 - [Energy and combo points](/recipes/energy-and-combo-points.html) — builders and finishers.
 - [Health regeneration only out of combat](/recipes/out-of-combat-regen.html) — heal after a few quiet seconds.
@@ -47,7 +51,8 @@ fields of each entity, see [All entity types](/reference/index.html#all-entity-t
 - [Shields and damage reduction with a hurt Trigger](/recipes/shields-and-mitigation.html) — wards and guard stances.
 - [Dodge, block and resist, with a timed Block skill](/recipes/dodge-block-resist.html) — chances from stats; a short window that beats a big hit.
 - [Combat tells and interruptible casts](/recipes/combat-tells-and-interrupts.html) — a wind-up to step away from, a spell to kick.
-- [Arrows and bolts that fly](/recipes/projectiles.html) — a fast, untargetable missile actor that homes on the target.
+- [Skill shots: a bolt, a blast and a blink](/recipes/skill-shots.html) — `shoot_projectile`, `area_of_effect_at_aim` and `teleport_to_aim`.
+- [An arrow that always reaches its target](/recipes/projectiles.html) — a homing missile that is only for show.
 
 ## Monsters & bosses
 

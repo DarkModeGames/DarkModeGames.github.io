@@ -150,17 +150,18 @@ position and every resource, so loot and credit can still read them.</p>
 <ul>
 <li>The corpse needs no health <a href="/reference/entities.html#trigger">Trigger</a>. Its health is 0, and a Trigger fires on the first frame, so a copied death
   Trigger would fire again.</li>
-<li>Drop loot and grant credit in the death action <strong>before</strong> the swap (<code>spawn_actor_at_self</code>, area effects), or from
-  the corpse's first Timer tick.</li>
+<li>Grant credit in the death action <strong>before</strong> the swap (an area effect), or from the corpse's first Timer tick.</li>
+<li>Don't have the corpse spawn a loot bag: what it spawns is its minion, and vanishes when the corpse does. Give the
+  corpse the <code>on_touch</code> instead (<a href="/recipes/loot-drop-and-pickup.html">Drop loot</a>).</li>
 <li>Monsters that targeted something by name keep that name; untargetable corpses aren't picked again, but check
   "is my target an enemy?" in your player skills too.</li>
-<li>A despawned deployment never returns until the host restarts. Respawning camps need a spawner actor.</li>
+<li>To bring the monster back, set <a href="/recipes/respawning-monsters.html"><code>respawn</code></a> on its Deployment. The clock starts when the corpse despawns.</li>
 </ul>
     </main>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

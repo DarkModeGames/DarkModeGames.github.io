@@ -4,7 +4,8 @@
 is standing right there.
 
 **Pattern.** Set `respawn` on each `Deployment`: seconds after its actor leaves the world for good (it dies and
-despawns) before a fresh one spawns at the same spot. The timer waits while a player is near the spot. A monster
+despawns) before a fresh one spawns at the same spot. The timer waits while any player is within 400 isometric
+pixels of the spot, so on a small map put camps well away from where players linger. A monster
 that wanders can be walked home with `move_home_self`, for example from a Strategy behaviour when the built-in
 `distance_to_home` measure grows too large.
 

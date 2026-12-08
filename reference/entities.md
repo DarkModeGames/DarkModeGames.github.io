@@ -215,7 +215,7 @@ Deployment:
     actor: null  # Actor
     # Vector entity defining spawn position (x, y).
     location: null  # Vector
-    # Seconds after its actor leaves the world for good (despawns; a change of form doesn't count) before the deployment spawns again, fresh, at its location. It waits while a player stands near the spot. 0 (the default) means never.
+    # Seconds after its actor leaves the world for good (despawns; a change of form doesn't count) before the deployment spawns again, fresh, at its location. It waits while a player stands within 400 isometric pixels of the spot. 0 (the default) means never.
     respawn: 0  # Integer
 ```
 

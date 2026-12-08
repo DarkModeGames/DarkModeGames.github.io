@@ -43,7 +43,7 @@
 
     <main class="content">
         <h1>Tutorial: Build the Demo Campaign</h1>
-<p>This tutorial builds a small <a href="/manual/getting-started/glossary.html">campaign</a> called <code>demo</code> from scratch, one file at a time. At the end you package it, validate it and boot it. If you copy every block on this page, you get a campaign that passes validation and loads.</p>
+<p>This tutorial builds a small <a href="/manual/getting-started/glossary.html">campaign</a> called <code>demo</code> from scratch, one file at a time. At the end you package it, validate it and boot it. If you copy every block on this page, you get a campaign that passes validation and loads. You can also <a href="/assets/examples/demo.zip">download the finished demo</a>.</p>
 <h2>Introduction</h2>
 <p>Isometry games are pure data. You write YAML <a href="/manual/getting-started/glossary.html">entity</a> files and package them into a <code>.zip</code>; you write no code. This page builds:</p>
 <ul>
@@ -63,11 +63,12 @@
 <p>Note: Always write clean field names such as <code>name</code>, <code>min</code> and <code>max</code>. The engine has internal aliases like <code>name_</code>, but writing one in a file is an error.</p>
 </blockquote>
 <h2>Step 0: Set up the folder</h2>
-<p>Make a folder named <code>demo</code> with an <code>assets</code> folder inside it. Download these three images into <code>demo/assets/</code>:</p>
+<p>Make a folder named <code>demo</code> with an <code>assets</code> folder inside it. Download these images into <code>demo/assets/</code>:</p>
 <ul>
 <li><a href="/assets/tutorial/ground.png">ground.png</a>: two ground tiles, grass and a stone wall.</li>
 <li><a href="/assets/tutorial/hero.png">hero.png</a>: the hero, two frames.</li>
 <li><a href="/assets/tutorial/guard.png">guard.png</a>: the guard, two frames.</li>
+<li><a href="/assets/tutorial/icon_punch.png">icon_punch.png</a>, <a href="/assets/tutorial/icon_rest.png">icon_rest.png</a>, <a href="/assets/tutorial/icon_health.png">icon_health.png</a> and <a href="/assets/tutorial/icon_gold.png">icon_gold.png</a>: pictures for the buttons on the screen.</li>
 </ul>
 <p>Every <code>.yaml</code> file below goes directly in <code>demo/</code>. The engine reads every <code>.yaml</code> file in the folder, whatever its name.</p>
 <h2>Step 1: Define the entry point</h2>
@@ -176,14 +177,22 @@ XXXXXXXXXX
 <span class="w">    </span><span class="nt">texture</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/assets/hero.png</span>
 <span class="w">    </span><span class="nt">animation_set</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">personAnimSet</span>
 <span class="w">    </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frameSize</span>
+<span class="w">    </span><span class="nt">margin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">personMargin</span>
 <span class="w">  </span><span class="nt">guardSprite</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">texture</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/assets/guard.png</span>
 <span class="w">    </span><span class="nt">animation_set</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">personAnimSet</span>
 <span class="w">    </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frameSize</span>
+<span class="w">    </span><span class="nt">margin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">personMargin</span>
 <span class="nt">Vector</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">frameSize</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
 <span class="w">    </span><span class="nt">y</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
+<span class="nt">Inset</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">personMargin</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">top</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">    </span><span class="nt">right</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">    </span><span class="nt">bottom</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">    </span><span class="nt">left</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
 <span class="nt">AnimationSet</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">personAnimSet</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Person</span>
@@ -211,19 +220,24 @@ XXXXXXXXXX
 <span class="w">    </span><span class="nt">NW</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 
+<p>The <code>margin</code> is an <a href="/reference/entities.html#inset"><code>Inset</code></a>: the empty pixels around the art inside its frame. It seats the feet on the ground and gives the actor the shape you click on. <strong>An actor whose sprite has no margin can't be clicked</strong>, so always set one.</p>
 <p>Note the field is <code>animation_set</code>, with an underscore.</p>
 <h3>Resources and groups</h3>
 <p>A <a href="/manual/getting-started/glossary.html"><code>Resource</code></a> is a number an actor holds, such as health or gold. Give each one a <code>default</code>, a <code>min</code> and a <code>max</code>, and write <code>min</code> and <code>max</code> as quoted strings. <strong>Every actor automatically has every Resource</strong> at its default, so you never list resources on an actor.</p>
+<p><code>icon</code> is the picture on the resource's tile above the hotbar, and <code>dialog</code> is what a click on that tile shows. You write <code>statusDialog</code> in Step 4.</p>
 <p>A <a href="/reference/entities.html#group"><code>Group</code></a> is a team. The guard looks for actors in the players' group.</p>
 <p><code>resources.yaml</code>:</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Resource</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">health</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Health</span>
+<span class="w">    </span><span class="nt">icon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/assets/icon_health.png</span>
+<span class="w">    </span><span class="nt">dialog</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">statusDialog</span>
 <span class="w">    </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
 <span class="w">    </span><span class="nt">min</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;0&#39;</span>
 <span class="w">    </span><span class="nt">max</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;20&#39;</span>
 <span class="w">  </span><span class="nt">gold</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Gold</span>
+<span class="w">    </span><span class="nt">icon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/assets/icon_gold.png</span>
 <span class="w">    </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
 <span class="w">    </span><span class="nt">min</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;0&#39;</span>
 <span class="w">    </span><span class="nt">max</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;999&#39;</span>
@@ -249,7 +263,7 @@ XXXXXXXXXX
 <span class="w">    </span><span class="nt">salience</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">40</span>
 <span class="w">    </span><span class="nt">public</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">health</span><span class="p p-Indicator">]</span>
 <span class="w">    </span><span class="nt">private</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">health</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">gold</span><span class="p p-Indicator">]</span>
-<span class="w">    </span><span class="nt">skills</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">punchSkill</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">statusSkill</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">skills</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">punchSkill</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">restSkill</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 
 <ul>
@@ -261,8 +275,8 @@ XXXXXXXXXX
 </ul>
 <p>For every actor field, see <a href="/manual/guides/create-an-actor.html">Create an actor</a>.</p>
 <h2>Step 4: Define actions and skills</h2>
-<p>An <a href="/manual/getting-started/glossary.html"><code>Action</code></a> changes the game when it runs. Its <code>do</code> field names one of the 79 built-in action functions. Data goes in through <a href="/manual/getting-started/glossary.html"><code>Parameter</code></a> entities: <code>parameters</code> is a flat list of <a href="/reference/entities.html#parameter">Parameter</a> keys, and each Parameter is a <code>key</code> and a <code>value</code>.</p>
-<p>The punch takes health from whoever the hero has targeted. The status action opens a dialog.</p>
+<p>An <a href="/manual/getting-started/glossary.html"><code>Action</code></a> changes the game when it runs. Its <code>do</code> field names one of the 101 built-in action functions. Data goes in through <a href="/manual/getting-started/glossary.html"><code>Parameter</code></a> entities: <code>parameters</code> is a flat list of <a href="/reference/entities.html#parameter">Parameter</a> keys, and each Parameter is a <code>key</code> and a <code>value</code>.</p>
+<p>The punch takes health from whoever the hero has targeted. Resting gives the hero some back. This file also holds the <code>statusDialog</code> that the health resource points to.</p>
 <p><code>actions.yaml</code>:</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">punchAction</span><span class="p">:</span>
@@ -270,10 +284,11 @@ XXXXXXXXXX
 <span class="w">    </span><span class="nt">time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">minus_resource_target</span>
 <span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">healthParam</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">punchDamageParam</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">statusAction</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Status</span>
-<span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">open_dialog</span>
-<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">statusDialogParam</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">restAction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Rest</span>
+<span class="w">    </span><span class="nt">time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
+<span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">plus_resource_self</span>
+<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">healthParam</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">restParam</span><span class="p p-Indicator">]</span>
 <span class="nt">Parameter</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">healthParam</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">resource</span>
@@ -281,18 +296,18 @@ XXXXXXXXXX
 <span class="w">  </span><span class="nt">punchDamageParam</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">expression</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1d6</span>
-<span class="w">  </span><span class="nt">statusDialogParam</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dialog</span>
-<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">statusDialog</span>
+<span class="w">  </span><span class="nt">restParam</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">expression</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1d4</span>
 <span class="nt">Skill</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">punchSkill</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Punch</span>
+<span class="w">    </span><span class="nt">icon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/assets/icon_punch.png</span>
 <span class="w">    </span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">punchAction</span>
-<span class="w">    </span><span class="nt">end</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">punchAction</span>
-<span class="w">  </span><span class="nt">statusSkill</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Status</span>
-<span class="w">    </span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">statusAction</span>
-<span class="w">    </span><span class="nt">end</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">statusAction</span>
+<span class="w">  </span><span class="nt">restSkill</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Rest</span>
+<span class="w">    </span><span class="nt">icon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/assets/icon_rest.png</span>
+<span class="w">    </span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">restAction</span>
 <span class="nt">Dialog</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">statusDialog</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Status</span>
@@ -302,11 +317,11 @@ XXXXXXXXXX
 <ul>
 <li><code>time</code> is how long the action takes, in seconds.</li>
 <li><code>1d6</code> is a <a href="/manual/getting-started/glossary.html">dice expression</a>: one six-sided die.</li>
-<li>A <a href="/reference/entities.html#skill"><code>Skill</code></a> is a hotbar button. It runs its <code>start</code> action.</li>
+<li>A <a href="/reference/entities.html#skill"><code>Skill</code></a> is a hotbar button. Pressing it runs its <code>start</code> action. (It can also have an <code>end</code> action, for when the button is let go. Don't put the same action in both, or it runs twice.)</li>
 <li>A <a href="/reference/entities.html#dialog"><code>Dialog</code></a> needs a <code>title</code> and a <code>text</code>. In the text, <code>{{$health}}</code> shows a value of the actor who opened it.</li>
 <li>The engine's YAML reader has no multi-line strings. Keep each text on one line, in double quotes, and write <code>\n</code> for a line break.</li>
 </ul>
-<p>Press <code>1</code> to punch your target and <code>2</code> to see your status. For more, see <a href="/manual/guides/define-actions.html">Define actions</a>.</p>
+<p>Press <code>1</code> to punch your target and <code>2</code> to rest. Click the heart above the hotbar to read your status. For more, see <a href="/manual/guides/define-actions.html">Define actions</a>.</p>
 <p><a id="step-5-add-an-npc-with-ai"></a></p>
 <h2>Step 5: Add an NPC with AI</h2>
 <p>An NPC is an <code>Actor</code> with a <a href="/manual/getting-started/glossary.html"><code>Strategy</code></a>. A strategy is an ordered list of <a href="/manual/getting-started/glossary.html"><code>Behavior</code></a> entities. Each behavior has <code>goals</code> (Conditions) and an <code>action</code>, and <strong>the action runs until all its goals are true</strong>. The engine runs the first behavior whose goals are not yet met.</p>
@@ -420,6 +435,7 @@ XXXXXXXXXX
 <p>You appear on the grass inside the walls, and the guard walks over to fight you. Target it and press <code>1</code> to punch.</p>
 <p>The engine writes <code>log.txt</code> in its data folder (on macOS, <code>~/Library/Application Support/isometry/</code>). <code>isometry --print-paths</code> shows where the data and campaigns folders are. A clean boot logs <code>Campaign validation passed</code> and then <code>Successfully created Entity</code> lines. Add <code>--headless</code> to boot without a window, for example on a server. See <a href="/manual/multiplayer/hosting.html">Hosting</a>.</p>
 <p>You have built a campaign with a tiled map, a hero with skills, a guard with AI, a waypoint and a dialog, all in data.</p>
+<p>Nothing happens yet when someone's health reaches 0. That is a rule, and the rules are yours to write: the next tutorial, <a href="/manual/tutorial/build-a-small-rpg.html">Build a small RPG</a>, adds death, levels, loot, a shop and a quest to this demo.</p>
 <h2>See also</h2>
 <ul>
 <li><a href="/manual/guides/create-an-actor.html">Create an actor</a></li>
@@ -437,7 +453,7 @@ XXXXXXXXXX
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.476 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

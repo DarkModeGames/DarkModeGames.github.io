@@ -1,0 +1,6 @@
+ready 90
+wait 2
+expect_state GAMEPLAY
+expect_map meadowMap
+hold move_right 1
+expect $speed >= 1

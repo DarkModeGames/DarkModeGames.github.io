@@ -51,7 +51,7 @@ Isometry --campaign=MyCampaign --network=host ... --ui-script=tests/smoke.ui \
   `expect_target`, `expect_map`, `expect_distance`, and `expect <dice> <op> <dice>` over the player's own resources
   (`expect $goldResource >= 10`).
 
-The full list is in the [CLI reference](/reference/cli.html#--ui-scriptfile).
+The full list is in the [CLI reference](/reference/cli.html#ui-script).
 
 ## Tips
 

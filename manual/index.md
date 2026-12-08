@@ -8,7 +8,17 @@ Read getting-started in order, then branch into guides and reference as needed.
 1. [Introduction](/manual/getting-started/introduction.html)
 2. [Install and run](/manual/getting-started/install-and-run.html)
 3. [Your first campaign](/manual/getting-started/your-first-campaign.html)
-4. [Glossary](/manual/getting-started/glossary.html)
+4. [The Isometry Editor](/manual/getting-started/isometry-editor.html)
+5. [Glossary](/manual/getting-started/glossary.html)
+
+## Tutorials
+
+Each one ends with a campaign that runs, and each can be downloaded finished.
+
+1. [Build the demo](/manual/tutorial/build-the-demo.html): a walled map, a hero with skills, a guard. ([demo.zip](/assets/examples/demo.zip))
+2. [Build a small RPG](/manual/tutorial/build-a-small-rpg.html): death, levels, loot, a shop, a quest, a fire bolt. ([smallrpg.zip](/assets/examples/smallrpg.zip))
+
+Then take what you need from the [recipes](/recipes/).
 
 ## Core concepts
 
@@ -42,10 +52,6 @@ Read getting-started in order, then branch into guides and reference as needed.
 - [Networking and security](/manual/multiplayer/networking-and-security.html)
 - [Server administration](/manual/multiplayer/server-administration.html)
 - [LAN setups: host, server, and clients](/manual/multiplayer/lan-setup.html)
-
-## Tutorial
-
-- [Build the demo](/manual/tutorial/build-the-demo.html)
 
 ## Reference
 

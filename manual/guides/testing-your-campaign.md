@@ -55,7 +55,7 @@ correctly, and the HUD shows what you expect.
 
 ## 4. Script the behaviour with a test campaign
 
-Nothing can press keys in a headless run, but your campaign can act on its own. Make a copy of the campaign for the
+A [UI script](/manual/guides/test-with-ui-scripts.html) can press the player's keys (section 5). For rules with no buttons, your campaign can also act on its own. Make a copy of the campaign for the
 test and add a small file that drives it:
 
 - a **Timer** on the player that fires the action you want to test (a skill's start action, a menu option's action,
