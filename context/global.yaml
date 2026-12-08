@@ -3,7 +3,7 @@
 # (e.g. {{ version }}) over hardcoding numbers.
 product_name: "Isometry"
 # version, entity_count and action_count are written by tools/sync_facts.py (the release runs it).
-version: "0.478"
+version: "1.479"
 entity_count: 44
 action_count: 101
 license: "CC BY-NC 4.0"
