@@ -214,7 +214,7 @@ Animation:
     NW: [0, 1]
 ```
 
-The `margin` is an [`Inset`](/reference/entities.html#inset): the empty pixels around the art inside its frame. It seats the feet on the ground and gives the actor the shape you click on. **An actor whose sprite has no margin can't be clicked**, so always set one.
+The `margin` is an [`Inset`](/reference/entities.html#inset): the empty pixels around the art inside its frame. It seats the feet on the ground and fits the shape you click on to the art, instead of the whole frame.
 
 Note the field is `animation_set`, with an underscore.
 

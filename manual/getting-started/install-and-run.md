@@ -20,7 +20,7 @@ Isometry ships as a ready-to-run binary from itch.io:
 
 Download the build for your platform and unzip it. The download contains the engine executable and nothing else to install: no separate installer, no runtime, and no extra dependencies. The binary is the whole product.
 
-> Note: Isometry is in open beta, version {{ version }}. itch.io is the only official download source.
+> Note: This manual describes Isometry {{ version }}. itch.io is the only official download source.
 
 ## Run the engine
 

@@ -111,7 +111,7 @@ Animation:
 - `speed` is a multiplier: `1.0` is normal pace.
 - `perception` is how far the actor sees, in pixels.
 - `salience` is how far away others notice it, in pixels. At `0` the actor is never drawn.
-- `margin` is the empty space around the art inside its frame, in pixels. It puts the feet on the ground and makes the character clickable, so always set it.
+- `margin` is the empty space around the art inside its frame, in pixels. It puts the feet on the ground and fits the shape you click on to the art.
 - An Animation lists frame numbers for all eight compass directions. `[0]` is the first frame, held still.
 
 > Warning: `speed` is a Float field, so it needs a decimal point. Write `1.0`, not `1`.

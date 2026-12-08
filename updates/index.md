@@ -5,6 +5,28 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v1.479 — Isometry is version 1
+
+Isometry leaves its beta. Campaigns, saves and servers from 0.477 work as before.
+
+### For players
+- **The mouse cursor disappears** in full screen while you play with a gamepad. Move the mouse or click to bring it back.
+- **D-pad up / down pick the previous / next target,** and left / right change the target group. Your controls change
+  over by themselves, unless you had rebound any of the four.
+- **Interface Scale** goes from 60% to 300% in steps of 20%.
+
+### For campaign makers
+- **[Build a small RPG](/manual/tutorial/build-a-small-rpg.html):** a new tutorial that ends in a small, complete game
+  with fighting, levels, loot, a shop, a quest and a fire bolt.
+- **Example campaigns to download:** [the small RPG](/assets/examples/smallrpg.zip), [the demo](/assets/examples/demo.zip)
+  and [the smallest campaign](/assets/examples/mycampaign.zip).
+- **[Your first campaign](/manual/getting-started/your-first-campaign.html)** is rewritten, and there is a page about
+  [the Isometry Editor](/manual/getting-started/isometry-editor.html).
+- New recipes: [skill shots](/recipes/skill-shots.html) and [hold to charge](/recipes/charged-skills.html). The
+  [loot recipe](/recipes/loot-drop-and-pickup.html) is corrected: its bag vanished with the monster.
+- **Fixed:** an actor whose sprite has no `margin` couldn't be clicked.
+- **Fixed:** a dialog or menu opened by a skill closed at once unless the player stood beside their target.
+
 ## v0.477 — Settings and plate fixes (still beta)
 
 ### For players

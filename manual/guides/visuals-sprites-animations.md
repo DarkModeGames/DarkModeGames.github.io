@@ -54,7 +54,7 @@ The fields:
 
 - `texture` is the path to the sheet image inside the campaign archive.
 - `size` is a [KeyRef](/manual/getting-started/glossary.html) to a [Vector](/reference/entities.html#vector) giving one frame's width and height in pixels. Here each frame is `64` by `64`. This is the number the engine uses to slice the grid.
-- `margin` is a KeyRef to an [Inset](/reference/entities.html#inset) giving the empty padding around the visible art on each edge (`top`/`right`/`bottom`/`left`). The bottom edge seats the art's feet on the tile, the left/right center it, and all four edges size the actor's footprint so it hugs the body instead of the empty frame. **Always set it:** an actor whose sprite has no `margin` is drawn, but it can't be clicked or right-clicked.
+- `margin` is a KeyRef to an [Inset](/reference/entities.html#inset) giving the empty padding around the visible art on each edge (`top`/`right`/`bottom`/`left`). The bottom edge seats the art's feet on the tile, the left/right center it, and all four edges size the actor's footprint so it hugs the body instead of the empty frame. Without one, the art is taken to fill the whole frame. (Before version 1.479, an actor whose sprite had no `margin` couldn't be clicked.)
 - `animation_set` is a KeyRef to the AnimationSet whose animations are built into this sprite. Without it, the sprite has no directional animations.
 
 All four fields are optional in the schema, but a sprite with no `texture`, `size`, or `animation_set` produces nothing visible. Always set them.

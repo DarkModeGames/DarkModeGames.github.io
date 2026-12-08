@@ -49,6 +49,6 @@ Entities reference each other by key, and the engine validates every reference b
 - **[Developer Manual](/manual/)** — build a campaign from scratch, end to end.
 - **[Reference](/reference/)** — every entity, action function, and CLI flag.
 - **[Recipes](/recipes/)** — reusable patterns for plugins and campaigns.
-- **[Updates](/updates/)** — what's new (currently in open beta, v{{ version }}).
+- **[Updates](/updates/)** — what's new (the current version is {{ version }}).
 
 <p style="color:var(--fg-dim)">Isometry is made by {{ publisher }} and licensed {{ license }}.</p>

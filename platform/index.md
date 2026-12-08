@@ -1,7 +1,7 @@
 # Download Isometry
 
-Isometry is a single executable — the engine *is* the product. {{ product_name }} is
-currently in **open beta (v{{ version }})**.
+Isometry is a single executable — the engine *is* the product. The current version is
+**{{ version }}**.
 
 ## Get it on itch.io
 
