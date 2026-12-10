@@ -5,6 +5,14 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v1.480 — Big area effects reach everyone
+
+### For campaign makers
+- **Fixed:** an area effect with a big radius (1000 px or more, such as one that reaches every player on the map)
+  could silently skip actors on a busy map: past about 2048 physics shapes (props, walls, sight and click areas)
+  the rest were never looked at. A big area now finds every actor with a `base` in it, however full the map is.
+  Smaller areas work as before.
+
 ## v1.479 — Isometry is version 1
 
 Isometry leaves its beta. Campaigns, saves and servers from 0.477 work as before.

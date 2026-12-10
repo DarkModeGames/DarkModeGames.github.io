@@ -220,7 +220,7 @@ XXXXXXXXXX
 <span class="w">    </span><span class="nt">NW</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 
-<p>The <code>margin</code> is an <a href="/reference/entities.html#inset"><code>Inset</code></a>: the empty pixels around the art inside its frame. It seats the feet on the ground and gives the actor the shape you click on. <strong>An actor whose sprite has no margin can't be clicked</strong>, so always set one.</p>
+<p>The <code>margin</code> is an <a href="/reference/entities.html#inset"><code>Inset</code></a>: the empty pixels around the art inside its frame. It seats the feet on the ground and fits the shape you click on to the art, instead of the whole frame.</p>
 <p>Note the field is <code>animation_set</code>, with an underscore.</p>
 <h3>Resources and groups</h3>
 <p>A <a href="/manual/getting-started/glossary.html"><code>Resource</code></a> is a number an actor holds, such as health or gold. Give each one a <code>default</code>, a <code>min</code> and a <code>max</code>, and write <code>min</code> and <code>max</code> as quoted strings. <strong>Every actor automatically has every Resource</strong> at its default, so you never list resources on an actor.</p>
@@ -453,7 +453,7 @@ XXXXXXXXXX
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v0.478 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.479 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>
