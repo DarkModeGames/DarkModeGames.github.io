@@ -67,7 +67,7 @@ On the Map tab, the **Objects** panel lists what stands on the map. Add a **Depl
 
 - **Tools › Validate** runs the real engine's validator and lists what it finds.
 - To play, save, then start the zip as usual: see [Install and run](/manual/getting-started/install-and-run.html).
-- **Tools › Build Launcher…** packs your campaign, the engine and a simple launcher into one download for your players. See also [Shipping your campaign](/manual/guides/shipping-and-launchers.html).
+- To share it, put the campaign's `.zip` in a `campaigns` folder beside the engine: the engine's own launch form lists it. See [Shipping your campaign](/manual/guides/shipping-and-launchers.html).
 
 ## If something goes wrong
 

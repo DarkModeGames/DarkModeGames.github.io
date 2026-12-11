@@ -567,6 +567,8 @@ Resource:
     bar: null  # Boolean
     # The bar's colour, a hex code or colour name (optional; default a neutral grey-blue).
     bar_color: null  # String
+    # The item's colour, a hex code or colour name (optional), e.g. to show its quality. Its tile gets a border in this colour, and its name is shown in it: tooltips, the resources menu, the menu it opens and the character page.
+    color: null  # String
     # If true, changes to this resource float up as numbers over the actor (combat text) for its own player, the player who caused the change, and players targeting or focusing the actor. Default false.
     combat_text: null  # Boolean
     # Default starting value: 0 or more (resource values are never negative).

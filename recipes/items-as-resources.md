@@ -166,3 +166,6 @@ Menu:
   value by itself. End each equip, unequip and drop chain with `minus_resource_self` on health with expression
   `'0'`: any change re-applies the bounds, so health drops to the new maximum.
 - Stats follow the flags through [Measures](/recipes/derived-stats-with-measures.html).
+- To show an item's quality, give its Resource a `color` (a hex code or colour name, e.g. `color: '#3a7bd5'` for
+  rare). The item's tile gets a border in that colour, and its name is shown in it in tooltips, the resources
+  menu, the menu the item opens and the character page.

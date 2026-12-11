@@ -39,7 +39,19 @@ MyCampaign/
 ```
 
 The engine looks for a `campaigns` folder next to itself, so the form lists your campaign straight away. Run
-`isometry --print-paths` to see every folder it checks.
+`isometry --print-paths` to see every folder it checks. It uses the first of these that exists:
+
+1. The folder given with `--dir`.
+2. `campaigns/` next to the engine (next to the `.app` on macOS, not inside it).
+3. `maps/target/` next to the engine.
+4. `campaigns/` in the engine's data folder.
+
+Every `.zip` in that folder is listed, except plugin archives ending in `.merged.zip`.
+
+**macOS: clear the download quarantine.** A downloaded `.app` that still has the quarantine mark runs from a
+temporary copy (Gatekeeper's "translocation"), so the `campaigns` folder beside it is not found and the log warns
+about it. Tell players to run `xattr -dr com.apple.quarantine Isometry.app` once, or move the app with Finder first.
+A launcher can avoid the problem by passing an absolute `--dir`.
 
 ## Building your own launcher
 
@@ -58,6 +70,10 @@ server list, or a download step. The engine doesn't care what the launcher is wr
    `--resolution`, `--interface_scale` and `--fullscreen` set up the window. The [CLI reference](/reference/cli.html)
    lists every flag.
 4. **Keep the secret out of logs and saved settings.** Pass it on the command line; don't store it.
+
+**Values with `=` in them.** `--key=value` keeps only the text up to the next `=`, so `--secret=a=b` reads as `a`.
+Pass such a value as its own argument instead (`--secret` then `a=b`), or don't allow `=` (the built-in form
+refuses a password with `=`). A value that starts with `--` can't be passed either way.
 
 ### Running a server from a launcher
 
