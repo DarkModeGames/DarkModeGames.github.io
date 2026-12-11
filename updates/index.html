@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Updates &middot; Isometry</title>
+    <meta name="description" content="Isometry: a data-driven isometric RPG framework. Build a multiplayer game by writing JSON or YAML, not code.">
+    <meta name="author" content="Dark Mode Games">
+    <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+    
+    <link rel="stylesheet" href="/css/custom.css">
+    
+    <link rel="stylesheet" href="/css/default.css">
+    
+</head>
+<body>
+    <header class="site-header">
+        <div class="bar">
+            <a class="brand" href="/"><img class="brand-logo" src="/assets/img/logo.svg" alt="" width="30" height="30">Isometry</a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">&#9776;</label>
+            <nav class="site-nav">
+                
+                <a href="/">Home</a>
+                
+                <a href="/platform/">Download</a>
+                
+                <a href="/guide/">Player Guide</a>
+                
+                <a href="/manual/">Manual</a>
+                
+                <a href="/reference/">Reference</a>
+                
+                <a href="/recipes/">Recipes</a>
+                
+                <a href="/updates/">Updates</a>
+                
+                <a href="/about/">About</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="content">
+        <h1>Updates</h1>
+<p>Release notes for Isometry, newest first.</p>
+<blockquote>
+<p>Adding a release: copy the most recent <code>## vX.Y — date</code> block to the top and fill in
+grouped bullets in plain language.</p>
+</blockquote>
+<h2>v1.524 — Item quality, JPEG images, new guides</h2>
+<p>Campaigns, saves and servers from 1.522 work as before.</p>
+<h3>For players</h3>
+<ul>
+<li><strong>Item quality colours.</strong> A campaign can colour an item: its tile gets a border in that colour, and its name shows
+  in it in tooltips, the bag, the item's menu and the Character page.</li>
+<li><strong>The launch form accepts any password,</strong> including one with <code>=</code> in it.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong>New: Resource <code>color</code></strong> (a hex code or colour name) for item quality. Items without one look as before. See
+  <a href="/recipes/items-as-resources.html">items as resources</a>.</li>
+<li><strong>Fixed: JPEG images load.</strong> <code>.jpg</code> and <code>.jpeg</code> always passed validation but showed as "?" (or not at all). Every
+  image field now reads PNG and JPEG.</li>
+<li><strong>Fixed:</strong> a flag value with <code>=</code> in it is kept whole: <code>--secret=a=b</code> reads as <code>a=b</code>, not <code>a</code>.</li>
+<li><strong>New guides:</strong> <a href="/manual/core-concepts/asset-specifications.html">Asset specifications</a> (image sizes, how a tile is
+  drawn, sprite sheets, icons, sounds), <a href="/manual/core-concepts/campaign-architecture.html">Campaign architecture</a>
+  (organising a large campaign), and an <a href="/reference/llm-cheat-sheet.html">LLM cheat sheet</a> with an
+  <a href="/assets/llms.txt"><code>llms.txt</code></a> index for AI assistants.</li>
+<li>The <a href="/reference/">reference index</a> lists all 44 entity types, and the asset-field lists name every icon field.</li>
+</ul>
+<h3>Isometry Editor</h3>
+<ul>
+<li><strong>Build Launcher is gone.</strong> The engine's built-in launch form replaces it: see
+  <a href="/manual/guides/shipping-and-launchers.html">shipping and launchers</a>.</li>
+</ul>
+<h2>v1.522 — Bug bash</h2>
+<p>A full sweep of the engine for bugs: over forty fixes. Campaigns, saves and servers from 1.480 work as before.</p>
+<h3>For players</h3>
+<ul>
+<li><strong>Settings stick.</strong> Changing something on the Options page no longer undoes keybinds, volume or zoom you set
+  elsewhere. A display mode you turn down at "Keep these display settings?" is no longer saved anyway. Rebinds made
+  in your first session are no longer undone the next time you start.</li>
+<li><strong>Rebinding keys:</strong> letting go of Ctrl (or Shift, Alt) before the other key no longer leaves the capture stuck, and
+  Esc always cancels. On a gamepad, combos with LT or RT can be bound again.</li>
+<li><strong>A dialog or menu from the game waits</strong> while you are in a menu or answering a question, instead of pulling you out.</li>
+<li><strong>Speed:</strong> a slow or haste no longer gets stuck when two overlap, carries through a gate, or survives logging out.</li>
+<li><strong>Instant skills don't lock you</strong> for a second any more.</li>
+<li><strong>Tab</strong> no longer goes back to a target it just visited.</li>
+<li><strong>Walking into a gate</strong> right after brushing past a prop takes you through.</li>
+<li>The launch form's Interface Scale matches the Options page (60% to 300%, steps of 20%).</li>
+</ul>
+<h3>For server hosts</h3>
+<ul>
+<li><strong>Autosave:</strong> a host or server saves every player every 5 minutes. Stop a server with <code>--control=shutdown</code> to save
+  everyone at once (see <a href="/guide/hosting.html">hosting</a>).</li>
+<li>A server whose port is taken now says so and exits, instead of hanging.</li>
+<li>Players who connect while the server is still loading are asked to log in.</li>
+<li><strong>Logins are safer:</strong> a client can no longer change its own body's form, map or login on the host. Each connection
+  gets one login try (and an address at most 20 a minute); a bad one is disconnected. A player who quits mid-login no
+  longer locks their name.</li>
+<li>A username's capitals no longer decide which save it loads.</li>
+<li>A bad username or secret says so on the client instead of waiting forever.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong>Fixed:</strong> each map shows its own overlays (rain, fog), not the last map's everywhere.</li>
+<li><strong>Fixed:</strong> a Timer's newly rolled interval takes effect at once, not one tick late. An interval of 0 waits 0.05 s,
+  and <code>interval</code> is required. <code>total</code> counts ticks (the docs said seconds).</li>
+<li><strong>Fixed:</strong> <code>on_start</code> runs only on a player's first login, not again when they respawn. <code>on_map_exited</code> now fires.</li>
+<li><strong>Fixed:</strong> <code>time: 0</code> on a skill no longer locks the caster for one second.</li>
+<li><strong>Fixed:</strong> <code>change_strategy</code> keeps the actor's target. <code>use_track</code> no longer skips a point after a detour.</li>
+<li><strong><code>.ogg</code> sounds load and play.</strong></li>
+<li><strong>The validator catches more:</strong> a Behavior whose <code>action</code> isn't an Action, an unknown Condition operator (it used to
+  pass), and a negative Resource <code>default</code>. Whole numbers like <code>time: 2</code> are accepted where a decimal is expected.</li>
+<li><strong>Fixed:</strong> <code>value: '1e3'</code> set 13; tooltip dice ranges like <code>d6+2d6</code> showed wrong numbers.</li>
+<li><strong>Faster:</strong> assets already loaded are no longer read from the campaign zip again on every use.</li>
+<li>Interrupting an actor still ends its AI for good; the docs now say so.</li>
+</ul>
+<h2>v1.480 — Big area effects reach everyone</h2>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong>Fixed:</strong> an area effect with a big radius (1000 px or more, such as one that reaches every player on the map)
+  could silently skip actors on a busy map: past about 2048 physics shapes (props, walls, sight and click areas)
+  the rest were never looked at. A big area now finds every actor with a <code>base</code> in it, however full the map is.
+  Smaller areas work as before.</li>
+</ul>
+<h2>v1.479 — Isometry is version 1</h2>
+<p>Isometry leaves its beta. Campaigns, saves and servers from 0.477 work as before.</p>
+<h3>For players</h3>
+<ul>
+<li><strong>The mouse cursor disappears</strong> in full screen while you play with a gamepad. Move the mouse or click to bring it back.</li>
+<li><strong>D-pad up / down pick the previous / next target,</strong> and left / right change the target group. Your controls change
+  over by themselves, unless you had rebound any of the four.</li>
+<li><strong>Interface Scale</strong> goes from 60% to 300% in steps of 20%.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong><a href="/manual/tutorial/build-a-small-rpg.html">Build a small RPG</a>:</strong> a new tutorial that ends in a small, complete game
+  with fighting, levels, loot, a shop, a quest and a fire bolt.</li>
+<li><strong>Example campaigns to download:</strong> <a href="/assets/examples/smallrpg.zip">the small RPG</a>, <a href="/assets/examples/demo.zip">the demo</a>
+  and <a href="/assets/examples/mycampaign.zip">the smallest campaign</a>.</li>
+<li><strong><a href="/manual/getting-started/your-first-campaign.html">Your first campaign</a></strong> is rewritten, and there is a page about
+  <a href="/manual/getting-started/isometry-editor.html">the Isometry Editor</a>.</li>
+<li>New recipes: <a href="/recipes/skill-shots.html">skill shots</a> and <a href="/recipes/charged-skills.html">hold to charge</a>. The
+  <a href="/recipes/loot-drop-and-pickup.html">loot recipe</a> is corrected: its bag vanished with the monster.</li>
+<li><strong>Fixed:</strong> an actor whose sprite has no <code>margin</code> couldn't be clicked.</li>
+<li><strong>Fixed:</strong> a dialog or menu opened by a skill closed at once unless the player stood beside their target.</li>
+</ul>
+<h2>v0.477 — Settings and plate fixes (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>Key icons no longer overlap their labels</strong> in the settings hint bar and other menus, and they follow a change of
+  Interface Scale or input icons.</li>
+<li><strong>The settings screen shows a full page of rows the first time it opens</strong> (it showed one until the scale changed).</li>
+<li><strong>Target and focus plates have a little room above the name.</strong></li>
+</ul>
+<h2>v0.476 — A new settings screen, card plates, ready stances, and skill shots that aim at your target (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>One settings screen.</strong> Display, Gameplay, Sound, Keyboard and Gamepad are tabs (LB / RB, Q / E). Each page is
+  one named section (LT / RT, Page Up / Down), nothing scrolls, and a line under the rows says what the selected one
+  does. Bindings show as keycaps and pad buttons; one used twice is red. A bar at the bottom lists what the buttons do
+  there (A rebinds, X clears, Y resets the page, Start saves, B goes back).</li>
+<li><strong>Target and focus plates are cards.</strong> The group's colour runs along the top; icons say whether it is targeting
+  you, can see you, is behind cover or out of sight, and crosshairs name whom it targets. Resources a campaign marks
+  as bars show as slim bars with their icon and value; the rest stay tiles. A focus corner shows its key, and the one
+  holding your target is outlined; while you have a target, an empty corner shows the key that pins it there.</li>
+<li><strong>Your character faces its target</strong> while standing still. <strong>Skill shots aim at your target</strong>: a blast lands on it,
+  a blink lands beside it, a projectile flies at it (as far as the skill reaches). With no target, the full range in
+  the direction you face.</li>
+<li><strong>A ready stance:</strong> characters stand ready between blows in a fight, where the campaign gives them a <code>ready</code> clip.</li>
+<li><strong>A lightly pushed stick walks;</strong> pushed further, it runs.</li>
+<li><strong>The bar's resource tiles and the minion orders show their keys.</strong></li>
+<li><strong>The on-screen keyboard follows the Interface Scale,</strong> and the bottom HUD steps aside while it is docked there.</li>
+<li><strong>Fixes:</strong> a hidden resource no longer flashes on a new plate; Esc / B on the bindings tabs asks before dropping
+  unsaved changes.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li>Resource <code>bar</code> and <code>bar_color</code>; AnimationSet <code>ready</code>.</li>
+<li><code>area_of_effect_at_aim</code>, <code>teleport_to_aim</code> and <code>shoot_projectile</code> aim at the caller's target when there is one.</li>
+</ul>
+<h3>Aurelia</h3>
+<ul>
+<li>Health and the class resources show as bars on plates; 36 characters have a ready stance.</li>
+<li>The Druid's hides: <strong>Unshift</strong> on the hide's own key; no shifting straight from one hide to another.</li>
+<li><strong>Charge skills wind up, hold and let go:</strong> The Long Draw pulls back and holds, then looses with its sound on
+  release (Hearthfire too).</li>
+<li>The Unsworn's lesson keys are gone. Every skill has a tag.</li>
+</ul>
+<h2>v0.461 — A bumper alone no longer sets two focus corners (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>Gamepad focus corners fixed.</strong> Pressing and letting go of LB or RB on its own set your target into both of that
+  side's focus corners. Now only LB / RB + D-pad Up or Down sets a corner, and only the one you pressed.</li>
+</ul>
+<h2>v0.459 — Exit saves your hero, and Yes / No boxes answer your buttons (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>Exit saves your hero.</strong> Leaving through the System menu's Exit now saves every hero first, as closing the
+  window always did. Before, a hero hosted on your own machine (every single-player game) lost what it had done
+  since the last save.</li>
+<li><strong>Yes / No boxes answer your buttons.</strong> A or Enter is Yes and B or Esc is No, even over the Keybinds and Gamepad
+  pages (the reset box there only closed with a click).</li>
+<li><strong>Cleaner buttons.</strong> Back, Reset, Save, Yes and No show the button that presses them and no longer wear a selection
+  outline; the D-pad moves only through the rows.</li>
+</ul>
+<h3>Aurelia</h3>
+<ul>
+<li>Every skill now carries at least one tag, so the Skills page's filter finds all of them.</li>
+</ul>
+<h2>v0.458 — A skills page for every body, a gamepad that reaches everything, and rules for campaigns (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>The Skills page shows everything your body knows.</strong> Each skill is in a grid, with a search box and a tag
+  filter (Q / E). A skill you can't use yet is greyed out and says why ("Level 4", "Talent: …"). Pick one up and
+  put it on a key; pick up a key's skill and press it again to take it off. Each form (a Druid's wolf, a
+  specialty) keeps its own bar. While you are in a fight the bar can't change: the page says "Not while engaged".</li>
+<li><strong>Gamepads reach every page.</strong> The skills are now a trigger and a face button: hold <strong>LT</strong> for skills 1–4 or
+  <strong>RT</strong> for 5–8 and press <strong>X / Y / A / B</strong>; both triggers for skill 9. The resource tiles moved to a trigger and
+  the <strong>D-pad</strong>. The D-pad on its own only targets, so picking a target never fires a skill. Saved pad bindings that
+  were still on the old defaults move over by themselves.</li>
+<li><strong>Buttons show their button.</strong> Yes / No boxes take <strong>A</strong> for Yes and <strong>B</strong> for No. The Keybinds and Gamepad pages
+  save with <strong>Start</strong> and reset with <strong>Y</strong>. On a keyboard: Enter, Esc, Ctrl+S and Backspace.</li>
+<li><strong>Hold to scroll.</strong> Hold a direction in any menu and the selection keeps moving.</li>
+<li><strong>The Character page works with a gamepad</strong>: pick a slot, then an item, and read its tooltip.</li>
+<li><strong>Rewards you can read before you choose.</strong> A quest reward's icon and name sit in the dialog; hover one, or step
+  through them with <strong>Q / E</strong> (the shoulders), to see its tooltip.</li>
+<li><strong>Picking a target is not attacking it.</strong> You fight back on your own only at an enemy you have already hit.</li>
+<li><strong>Talent trees are tabs of icons</strong>, and a tree can be reset from the Talents page (<strong>Y</strong>). Menus with nothing to
+  show are hidden.</li>
+<li><strong>The confirmation box</strong> is centred, with even space around it.</li>
+</ul>
+<h3>Aurelia</h3>
+<ul>
+<li><strong>The story up front.</strong> The welcome note opens with what happened to the king and his heir, lists the Callings by
+  what they do, and names each teacher's place as the map does. New map labels for the town's teachers, and every
+  place has a short description. Each quest tells you who to see next.</li>
+<li><strong>Clearer names.</strong> One name for each thing: Brother-Knight Eskil, the Old Gate, the Moot Stone, the Town Scroll,
+  the church. Description in dialogs is set in italic, apart from what people say.</li>
+<li><strong>Hardcore.</strong> Swear it from your resources: if you fall, nobody reads your name back. A fallen hardcore hero can
+  begin again as a fresh Unsworn.</li>
+<li><strong>Bosses</strong> warn before their worst blows, call adds with a job, and have one cast you can interrupt.</li>
+<li><strong>Balance.</strong> Healers' damage cooldowns, a cheaper Frost-Count, sturdier Warriors and Rogues, and a reworked
+  Druid: Nightmare, and the Wolfskin, Bearskin and Crowskin specialties.</li>
+<li><strong>The launcher</strong> has a Fullscreen box.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong>Main rules.</strong> New optional Main fields set the campaign's global rules; every default plays as before:
+  <code>show_talents</code>, <code>show_map</code>, <code>show_resources</code>, <code>show_character</code>, <code>show_skills</code>, <code>show_quests</code>, <code>allow_chat</code>,
+  <code>allow_bar_changes</code>, <code>lock_bar_while_engaged</code>, <code>engaged_seconds</code>, <code>allow_talent_changes</code>, <code>travel_from_anywhere</code>,
+  <code>allow_minion_renaming</code>, <code>combat_text</code>, <code>default_react_automatically</code>, <code>default_mouse_over_casting</code>,
+  <code>default_walk</code>, <code>respawn_scale</code> and <code>max_players</code>. See the <a href="/reference/entities.html#main">Main reference</a>.</li>
+<li><strong>Known skills.</strong> <code>Actor.skills</code> lists every skill the body knows. A Skill's <code>if</code> locks it until the condition
+  holds, with <code>locked</code> as the reason; the engine fills empty keys as skills unlock. Skills take <code>tags</code> for the
+  Skills page's filter.</li>
+<li><strong>Previews in dialogs.</strong> <code>{{preview:key}}</code> shows a Resource's, Measure's or Skill's icon and name, with its tooltip.</li>
+<li><strong><code>@acted_on</code></strong> is 1 when the caller's last act landed on the target, for reactions that should only answer a
+  fight the player started.</li>
+<li><strong>Fixes.</strong> NPC Timer start delays and Strategy ticks are spread by spawn order, so NPCs no longer bunch onto the
+  same frames.</li>
+</ul>
+<h2>v0.441 — Footsteps in time, pets that wait for you, and quieter steps (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>Footsteps in time.</strong> Every person, Calling and humanoid monster puts its feet down as often as its steps sound,
+  walking or running. Footsteps are also much quieter.</li>
+<li><strong>Pets and minions wait for you.</strong> Clicking an enemy to look at it no longer starts a fight. Your pet goes in once
+  you attack, or once the enemy does. The Attack order (Ctrl+1) sends it in first.</li>
+<li><strong>Beast's Eyes</strong> (Hunter, from Kettil): steer your pet by hand for 15 seconds. Use it again to come back.</li>
+<li><strong>Tame and Pet on the bar.</strong> A Hunter with no pet sees Tame on the resource bar; once tamed, Pet takes its place.</li>
+<li><strong>Arrive in front of the gate.</strong> Walking from Lantern's Rest to the moor puts you on the road outside the Mud Gate,
+  and the Cathedral's portcullis lands you straight in front of it.</li>
+<li><strong>The Portal Scroll</strong> shows a casting animation through its 10 seconds.</li>
+<li><strong>Health has a menu:</strong> drink a Healing Draught from it (Shift+1).</li>
+<li>
+<p><strong>Small changes.</strong> Lie Still is now called Hide. Releasing a pet closes the menu. A fallen hero's skill bar is empty.
+  Skill cooldowns show the skill's own icon. The focus-corner pin buttons are gone (the focus keys still pin).
+  Utilities have their own chip in the resources view.</p>
+</li>
+<li>
+<p><strong>Scrolls for places.</strong> The Scroll of Lantern's Rest (sold by Widow Pell) takes you to Tallow Square; the Scroll of the
+  Vigil Lamps (sold by Brother-Knight Osk) takes you to his lamps before the Vigil Gate. Each is sold only where it
+  leads. Your old Portal Scrolls are now Scrolls of Lantern's Rest.</p>
+</li>
+<li><strong>The moor's wanderers react to the dead.</strong> The Road Warden fights monsters that come close; the Wick Lamp-Tender
+  runs from them.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong>NPC Timers stay staggered in long sessions.</strong> A timer's start delay used the actor's instance id as a float,
+  which lost its fraction once ids grew large, so every NPC ticked together again.</li>
+</ul>
+<h2>v0.438 — Skill shots, ground you can feel, and keys for every tile (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>Aim where you mean.</strong> Your aim is called your heading. The mouse aims, or the arrow keys, or the right stick:
+  whichever you used last. Casting at a target no longer steals the aim you set.</li>
+<li><strong>Skill shots.</strong> Skills that fly along your aim and hit what they meet, blasts that land where the mouse points, and
+  blinks to where you aim. A projectile shows at once, so you can watch it fly.</li>
+<li><strong>Keys for the tiles above your skill bar.</strong> Shift+1–9 use the first nine (on a gamepad, hold RT: the D-pad for 1–4,
+  X/Y/B/A for 5–8, R3 for 9). A tile's tooltip names its key. On the gamepad, skill 9 moves to LT+R3.</li>
+<li><strong>Minion orders on Ctrl+1–4</strong> (were F1–F4). If you never changed those keys, your settings move over by themselves.</li>
+<li><strong>Shift+1 is not 1.</strong> A key held with Shift or Ctrl no longer also does what the plain key does.</li>
+<li><strong>Ground you can feel.</strong> Footsteps change with the ground, and some ground slows you or does something as you step on
+  it. Fliers are above it all.</li>
+<li><strong>No more getting stuck.</strong> Keyboard and stick movement stay on ground you can walk on.</li>
+<li><strong>Smoother dialogs.</strong> Moving to a new page in a dialog shows the finished page, with no flash of the old one.</li>
+<li><strong>Faster map changes.</strong> Entering a crowded map no longer freezes for seconds.</li>
+<li><strong>Small fixes.</strong> Sending a character again to a spot it fell short of now walks there. HUD tooltips say what a
+  button is. The Minions button on the left is gone (the minion strip still shows and hides with I). The launch form
+  calls the secret a Password.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong><code>heading</code></strong> replaces <code>bearing</code> everywhere: the Actor field, the radial actions, particle drift. Built-in measures
+  <code>heading</code> and <code>aim_reach</code> (how far the mouse points, while it aims).</li>
+<li><strong>Skill-shot actions:</strong> <code>shoot_projectile</code> (a look actor flies along the heading; the first actor it meets, or every
+  one with <code>pierce</code>, gets the action with the shooter as caller), <code>area_of_effect_at_aim</code> and <code>teleport_to_aim</code>.</li>
+<li><strong>Ground surfaces:</strong> a <code>Surface</code> entity and <code>Tile.surface</code> give footsteps, pace and enter/exit actions by tile;
+  measure <code>surface_speed</code>.</li>
+<li><strong>New actions from earlier this cycle:</strong> <code>rename_target</code> (players name their pets), <code>control_target</code> /
+  <code>release_control_self</code> (mind control, possession), vision sources for minions, and <code>open_waypoints</code> with <code>anywhere</code>.</li>
+</ul>
+<h2>v0.423 — New target keys and screen effects that reach every player (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>New target keys.</strong> Q and E change the target group; Z picks the nearest target, C the previous one. Tab still
+  cycles to the next. If you never changed these keys, your settings move over by themselves; if you rebound any of
+  them, all four are left as you set them.</li>
+<li><strong>Smaller target-group icons</strong> on the HUD, and the crossed swords that show you are auto-attacking are now white,
+  like the plate's other icons.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong>Screen effects reach the right player.</strong> <code>show_overlay</code>, <code>hide_overlay</code>, <code>clear_overlays</code> and
+  <code>set_overlay_opacity</code> now change the screen of the player they are about: the caller's player, or the target's
+  when the caller isn't a player. With no player involved (weather from a prop or a timer), every player sees it.
+  Before, only the host's screen changed. Effects stack, the one shown last on top.</li>
+</ul>
+<h2>v0.418 — Waypoints, gamepads and a clearer map (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>Volume controls.</strong> Options sets the master volume, music and ambience, and effects.</li>
+<li><strong>Gamepad defaults like FFXIV.</strong> Hold a trigger to open a cross hotbar of skills. B talks to and opens things;
+  each button does everything bound to it.</li>
+<li><strong>Waypoints you stand at.</strong> Walk up to a lit waypoint to remember it, then use it to travel to any other you've
+  found.</li>
+<li><strong>Your explored map is saved when you play as a client.</strong> Before, only the host's was kept.</li>
+<li><strong>Party plates.</strong> A player you pin in a focus corner stays there, even on another map.</li>
+<li><strong>Place names on the map.</strong> Areas are named on the map page. Names never cover icons or each other; a short line
+  points to a name that had to move. Waypoint icons grow and shrink with the zoom.</li>
+<li><strong>Small HUD touches.</strong> The target-group row's "All" is now a circle icon with a tooltip. Plates show crossed swords
+  while you're auto-interacting with that actor. Minion bar icons are smaller.</li>
+<li><strong>Fixes.</strong> Enemy attack animations now play for clients. Walking up to a target stops at its edge. The loading
+  screen waits for your own character.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong><code>open_waypoints</code></strong> opens the waypoint list from any action, for example a lamp you talk to.</li>
+<li>A Waypoint with no <code>menu</code> is a <strong>place name</strong>: it labels the map and can't be travelled to.</li>
+<li>New page: <a href="/manual/guides/testing-your-campaign.html">Testing your campaign</a>, from <code>--validate</code> to scripted
+  two-player tests.</li>
+</ul>
+<h2>v0.410 — An easier map (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>Map controls you can click.</strong> A d-pad in the corner pans the map (its middle button brings you back), and</li>
+<li>/ − zoom. Each button's tooltip shows its key.</li>
+<li><strong>Group filters on the map.</strong> The icons at the top of the map are the same group icons as on the HUD. Click one
+  to hide or show that group's dots; it also tells you what each colour means.</li>
+<li><strong>Click a waypoint to use it.</strong> Before, only Enter worked. Rest the mouse on a waypoint to read its name and
+  description.</li>
+<li><strong>The map no longer disappears</strong> when a waypoint is selected.</li>
+</ul>
+<h2>v0.408 — Auto-interact, reactions and haste (still beta)</h2>
+<h3>For players</h3>
+<ul>
+<li><strong>Your character fights back.</strong> When an enemy hits you and you're standing still with no other target (or it
+  <em>is</em> your target), your character swings back on its own. It never switches a target you picked, never pulls a
+  healer off an ally, and never turns you around while you run. Turn it off in Options: <strong>React Automatically</strong>.</li>
+<li><strong>Clicking an enemy you're standing on works.</strong> Up close your own character could be "in front" of the enemy, so
+  a right-click hit you and stopped your attack. A click now picks the enemy.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong>Auto-attack is now auto-interact</strong> (it repeats any interaction: a swing, a heal, tending a crop). Renamed with
+  no aliases while we're in beta: <code>auto_attack</code> → <code>auto_interact</code>, <code>auto_attack_range</code> → <code>auto_interact_range</code>,
+  <code>auto_attack_interval</code> → <code>auto_interact_interval</code>, <code>start_auto_attack</code> → <code>start_auto_interact</code>,
+  <code>stop_auto_attack_self</code> → <code>stop_auto_interact_self</code>. Rename these in your campaign.</li>
+<li><strong><code>reaction</code></strong> on an Actor runs whenever another actor's action lands on it (the counterpart of <code>on_interact</code>),
+  filtered by its own <code>if</code>.</li>
+<li><strong><code>auto_interact_speed</code></strong>: a dice percentage, read before each repeat. Point it at a stat for haste and slows.</li>
+<li><code>start_auto_interact</code> takes an optional <code>chase: false</code>; new built-in values <code>auto_interacting</code>, <code>moving</code> and
+  <code>@is_target</code>.</li>
+<li>The <a href="/recipes/auto-attack.html">Auto-attack recipe</a> shows all of it: right-click to attack, fight back, haste.</li>
+</ul>
+<h2>v0.407 — Character page and HUD fixes (still beta)</h2>
+<p>A small update on top of the 0.405 release candidate.</p>
+<h3>For players</h3>
+<ul>
+<li><strong>One target plate, always.</strong> An old target's plate could stay at the top of the screen beside the new one
+  after you changed form or map, or talked to someone. Now there is only ever one.</li>
+<li><strong>Character page items are icons.</strong> Pick a slot and what fits it shows as a grid of icons. Rest the mouse on an
+  item (or on a slot) to see its name and what it does. The item you're wearing has a gold border.</li>
+<li><strong>New focus corner icon.</strong> The corners show a small figure in crosshairs instead of a pin.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong><code>paired</code> slots.</strong> A Slot with <code>paired: true</code> says that <code>worn[i]</code> goes with <code>choices[i]</code>, so the Character page
+  can mark the worn item. Both lists must be the same length. See the <a href="/reference/entities.html#slot">Slot reference</a>
+  and the <a href="/recipes/character-page.html">Character page recipe</a>. Campaigns that use it need 0.407 or newer.</li>
+</ul>
+<h2>v0.405 — Release candidate (still beta)</h2>
+<p><strong>Isometry 0.405 is a release candidate.</strong> It is still a beta, but everything below is finished, tested (1,990
+automated tests, all passing) and played in a full campaign, <strong>Aurelia</strong>. This is
+everything since 0.401.</p>
+<h3>For players</h3>
+<ul>
+<li><strong>Quests page (J).</strong> Every quest you've started, what to do now, and the steps you've done. Tick
+  <em>Show completed</em> to see finished ones.</li>
+<li><strong>Character page (U).</strong> What you wear in each slot and your key stats. Pick a slot to swap gear.</li>
+<li><strong>Talent trees (P).</strong> Spend points from the bottom row up; each talent shows what it does.</li>
+<li><strong>Auto-attack.</strong> Right-click an enemy and your character keeps swinging until it dies, you change target or you
+  walk away. Casting a skill in between doesn't reset your swing.</li>
+<li><strong>Tab cycles targets</strong>, <strong>E</strong> picks the nearest, and <strong>hold Alt</strong> (or the new eye button) to outline everything
+  you can target, as in Diablo.</li>
+<li><strong>Focus corners (R T F G)</strong> keep a character's plate in a corner of the screen. Each corner now shows a pin:
+  click it to pin your target, right-click to clear it, and press <strong>H</strong> to clear them all. A pinned character who
+  leaves the world now leaves its corner too.</li>
+<li><strong>Click the icon on any plate</strong> to interact with that character.</li>
+<li><strong>Skill tooltips show real numbers</strong>, worked out from your own stats ("12–17 damage"), and skills you can't use
+  right now (no resource, on cooldown, out of range) are darkened on the hotbar.</li>
+<li><strong>Conversations are a list of spoken replies</strong>, with stat checks such as <code>[CHA 12]</code> shown up front.</li>
+<li>Minions: a strip under your target shows them with their orders (F1–F4).</li>
+<li>Smaller things: a walk/run toggle (N), a follow key (V), dimmer HUD icons, five HUD buttons a side, an Interact
+  flag, an on-screen keyboard for gamepads, long names that fit their plates, and campaign credits in the System
+  menu.</li>
+</ul>
+<h3>For campaign creators</h3>
+<ul>
+<li><strong>New entities:</strong> <code>Quest</code> and <code>Step</code> (the Quests page), <code>Sheet</code>, <code>Slot</code> and <code>Stat</code> (the Character page),
+  <code>Tree</code> and <code>Talent</code> (talent trees) and <code>Nav</code> (extra pathfinding points).</li>
+<li><strong>New fields:</strong> <code>Actor.auto_attack</code> / <code>auto_attack_interval</code> / <code>auto_attack_range</code>, <code>Actor.on_interact</code>,
+  <code>Actor.icon</code> and <code>Group.icon</code> (shown on plates), <code>Deployment.respawn</code> (monsters come back), <code>Skill.ready</code> and
+  <code>Skill.in_range</code> (hotbar readiness), <code>Condition.all</code>, <code>Menu.hide_unavailable</code>, <code>Resource.combat_text</code> and
+  <code>tags</code>, <code>Sound.volume</code> and <code>range</code>, and <code>Main.credits</code>.</li>
+<li><strong>New actions:</strong> <code>start_auto_attack</code>, <code>stop_auto_attack_self</code>, <code>play_sound_self</code> / <code>play_sound_target</code>,
+  <code>move_home_self</code>, minion commands (<code>follow_master</code> with formations, <code>each_minion</code>, <code>target_master</code>), and
+  <code>echo_*</code> gained a public/private audience, a colour and a duration.</li>
+<li>Skill descriptions accept <code>{{range: &lt;dice&gt;}}</code> and <code>{{dice: &lt;dice&gt;}}</code>.</li>
+<li><strong>Test your campaign with scripts:</strong> <code>--ui-script</code> plays keys and clicks and checks the screen, with PASS/FAIL
+  lines. See <a href="/manual/guides/test-with-ui-scripts.html">Test your campaign with UI scripts</a>.</li>
+<li>The validator now rejects a map without a tilemap, a tilemap without a tileset, and an incomplete tileset.</li>
+<li><strong>Seven new recipes:</strong> <a href="/recipes/quest-log.html">quest log</a>, <a href="/recipes/talent-trees.html">talent trees</a>,
+  <a href="/recipes/character-page.html">character page</a>, <a href="/recipes/auto-attack.html">auto-attack</a>,
+  <a href="/recipes/respawning-monsters.html">monsters that come back</a>,
+  <a href="/recipes/skill-tooltips-and-readiness.html">skill tooltips and readiness</a> and
+  <a href="/recipes/campaign-credits.html">credits</a>. Every recipe's example is validated against this release.</li>
+</ul>
+<h3>Multiplayer</h3>
+<ul>
+<li>Tested end to end with real processes: host alone, host with two clients, a dedicated server with two clients,
+  a client quitting and rejoining, and a client crashing mid-fight (the others carry on and the lost player is
+  removed).</li>
+<li>Fixed: late joiners now see current values; appearance changes reach every player; a change of form no longer
+  leaves ghost bodies or hides the world; discovered waypoints survive a respawn; any-peer messages check who sent
+  them.</li>
+</ul>
+<h3>Performance</h3>
+<p>Measured on an Apple M5 with the full Aurelia campaign (about 1,000 actors over three maps), per frame at 60 fps
+(the budget is 16.7 ms): idle 0.4 ms, walking the moor 2.5 ms, a four-player fight 4.5 ms. On average a host stays
+under budget with 8 players in one fight (8.7 ms) and with 500 monsters awake at once (14 ms).</p>
+<h3>Isometry Editor</h3>
+<p>The editor now matches this release: every new entity and field appears in the inspector, options with a fixed
+set of words (such as a message's audience) are drop-downs, and <code>Nav</code> points can be placed on the map painter.</p>
+<h2>v0.401 — Open beta</h2>
+<p><strong>Isometry is now in open beta.</strong> This release covers roughly three months of work bringing
+the framework to a public, playable state — gameplay, multiplayer, authoring, and a brand-new
+documentation site.</p>
+<h3>Gameplay &amp; controls</h3>
+<ul>
+<li>Click to select an actor, click the ground to move, and click again to act — mouse-driven
+  play throughout.</li>
+<li>Movement keys and the facing keys now update an actor's bearing and heading, so you face
+  the way you move or aim.</li>
+<li>The cursor reacts to what's under it (move, target, interact).</li>
+<li>Actor-to-actor interactions now resolve edge-to-edge ("base to base") instead of from
+  centers, so reach feels right.</li>
+<li>You can move while a dialog or menu is open; talking to someone and then walking away (or
+  clicking empty ground) closes the conversation cleanly.</li>
+<li><strong>Flying actors</strong>: actors can be set to fly over walls and obstacles, stopped only by a
+  new impassable <strong>boundary</strong> terrain — with fly/land actions and a flying state you can
+  check in your own logic.</li>
+<li><strong>Null actor</strong>: leave a campaign's starting actor unset and players begin as an invisible,
+  immovable spectator — ideal for letting players pick their hero. See
+  <a href="/manual/core-concepts/campaign-structure.html#the-main-entity">Campaign structure</a>.</li>
+</ul>
+<h3>Camera &amp; map view</h3>
+<ul>
+<li>A pop-out <strong>map view</strong> that opens from the bottom of the screen with its own zoom, pan
+  (movement/look keys), and recenter-on-player.</li>
+<li>The world camera remembers your zoom level between sessions.</li>
+<li>Left-click on the map view centers the camera there.</li>
+</ul>
+<h3>Skills &amp; actions</h3>
+<ul>
+<li>Click to use skills from the hotbar.</li>
+<li>A skill's <strong>charge</strong> time can now affect action dice (e.g. scale damage by how long you held
+  it), and the cast animation holds on its final frame while charging.</li>
+<li>Action parameters accept <strong>dice expressions</strong>, and resource minimums/maximums can be dice
+  too — so values can roll at runtime.</li>
+<li>New <strong>particle-effect</strong> actions to attach and remove cosmetic effects on actors.</li>
+<li>Movement tracks accept ordered, numbered waypoints; teleport resumes travel to your
+  original destination after the jump.</li>
+</ul>
+<h3>Multiplayer</h3>
+<ul>
+<li>Teleports and facing now reach and replicate to the owning client correctly, so what you
+  do shows up the same for everyone.</li>
+<li>A first-login hook and per-player login statistics.</li>
+<li>Stability fixes to actors updating correctly on everyone's screen, and joining a game while
+  it's still loading.</li>
+</ul>
+<h3>Interface</h3>
+<ul>
+<li>Menus (resources, skills, system, and more) now have outlined, keyboard-navigable slots, a
+  dedicated description panel, and a theme-aware selection outline; keybind and gamepad
+  screens are fully keyboard-navigable.</li>
+<li>Focus plates show an actor's group name in the group's color.</li>
+<li>The system info screen scrolls with the arrow keys.</li>
+<li>Reworked the validation-error screen and added syntax highlighting to the error log.</li>
+<li>Resource icons fit their slots, a placeholder shows for missing icons, and various spacing
+  and theme-opacity polish.</li>
+<li>Timed-hold keybinds with a configurable hold time.</li>
+</ul>
+<h3>Campaign authoring</h3>
+<ul>
+<li>Stronger validation: full dice-notation checking and per-action parameter checking, so
+  mistakes surface before the game runs.</li>
+<li>Actions may omit their function to be animation-only or chain-only.</li>
+<li>Bad or missing campaign names now fail gracefully instead of crashing.</li>
+<li>Tiles can carry isolated navigation, and unused optional fields dissolve away on load.</li>
+</ul>
+<h3>Platform</h3>
+<ul>
+<li>Engine upgraded for performance and stability.</li>
+<li>Adopted a <code>major.commit-count</code> version scheme.</li>
+<li>All documentation moved to this website; the player log is written to <code>log.txt</code>.</li>
+</ul>
+    </main>
+
+    <footer class="site-footer">
+        <div class="bar">
+            <span>Isometry v1.524 &middot; &copy; Dark Mode Games</span>
+            <span class="links">
+                <a href="/updates/">Updates</a>
+                <a href="/about/">About</a>
+                <span class="lic">Dark Mode Games &mdash; CC BY-NC 4.0</span>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>

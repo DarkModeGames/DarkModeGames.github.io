@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testing Your Campaign &middot; Isometry</title>
+    <meta name="description" content="Isometry: a data-driven isometric RPG framework. Build a multiplayer game by writing JSON or YAML, not code.">
+    <meta name="author" content="Dark Mode Games">
+    <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+    
+    <link rel="stylesheet" href="/css/custom.css">
+    
+    <link rel="stylesheet" href="/css/default.css">
+    
+</head>
+<body>
+    <header class="site-header">
+        <div class="bar">
+            <a class="brand" href="/"><img class="brand-logo" src="/assets/img/logo.svg" alt="" width="30" height="30">Isometry</a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">&#9776;</label>
+            <nav class="site-nav">
+                
+                <a href="/">Home</a>
+                
+                <a href="/platform/">Download</a>
+                
+                <a href="/guide/">Player Guide</a>
+                
+                <a href="/manual/">Manual</a>
+                
+                <a href="/reference/">Reference</a>
+                
+                <a href="/recipes/">Recipes</a>
+                
+                <a href="/updates/">Updates</a>
+                
+                <a href="/about/">About</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="content">
+        <h1>Testing Your Campaign</h1>
+<p>A campaign is data, so most mistakes show up before anyone plays: a misspelled key, a missing image, a condition
+that never passes. This page collects the ways to catch them, from a one-line check to a scripted two-player test.
+Work down the list: each step is slower than the last, and catches things the earlier ones cannot.</p>
+<h2>1. Validate the archive</h2>
+<div class="codehilite"><pre><span></span><code>isometry<span class="w"> </span>--headless<span class="w"> </span>--validate<span class="o">=</span>/path/to/MyCampaign.zip
+</code></pre></div>
+
+<p>Validation reads every entity, checks each field's type, follows every KeyRef, and checks that every image and sound
+named in the data is really in the archive. It prints each problem and exits with <code>0</code> when the campaign passed.</p>
+<ul>
+<li><strong>Validate the zip, not just the folder.</strong> Asset checks need the packed archive.</li>
+<li>Run it after every change. It takes seconds, and the messages name the entity and field at fault:
+  <code>[INVALID_TYPE] Action.my_buy_action: time - Expected FLOAT, got int</code>.</li>
+<li>Put it in a script and stop on a non-zero exit, so a broken campaign never reaches a test run.</li>
+</ul>
+<h2>2. Load it headless, and read the log</h2>
+<div class="codehilite"><pre><span></span><code>isometry<span class="w"> </span>--headless<span class="w"> </span>--campaign<span class="o">=</span>MyCampaign<span class="w"> </span>--dir<span class="o">=</span>/path/to/campaigns<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--network<span class="o">=</span>host<span class="w"> </span>--username<span class="o">=</span>qa<span class="w"> </span>--secret<span class="o">=</span>qa<span class="w"> </span>--log-level<span class="o">=</span>INFO
+</code></pre></div>
+
+<p>This builds the world and spawns your player with no window. Logging is off by default: pass <code>--log-level</code>
+(<code>INFO</code> for a normal run, <code>DEBUG</code> or <code>TRACE</code> to see more).</p>
+<ul>
+<li><code>isometry --print-paths</code> shows where the log, saves and options live on your machine (on macOS,
+  <code>~/Library/Application Support/isometry/</code>).</li>
+<li>Every <code>echo</code> action writes its message to the log, and so do <code>echo_self</code> / <code>echo_target</code> (they also float the
+  text in game). A few echoes in a chain are the quickest way to see which branch ran.</li>
+<li>Look for <code>ERROR</code> and <code>WARN</code> lines first.</li>
+</ul>
+<blockquote>
+<p>Tip: give each test run its own home folder (<code>HOME=/tmp/test1 isometry ...</code> on macOS and Linux). Its log, saves and
+options then stay apart from your own play and from other runs going at the same time.</p>
+</blockquote>
+<h2>3. Look at it: capture frames with Movie Maker</h2>
+<p>Godot's Movie Maker writes every rendered frame to disk, with no screen recording and no permissions needed:</p>
+<div class="codehilite"><pre><span></span><code>isometry<span class="w"> </span>--campaign<span class="o">=</span>MyCampaign<span class="w"> </span>--dir<span class="o">=</span>/path/to/campaigns<span class="w"> </span>--network<span class="o">=</span>host<span class="w"> </span>--username<span class="o">=</span>qa<span class="w"> </span>--secret<span class="o">=</span>qa<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--write-movie<span class="w"> </span>/tmp/frames/f.png<span class="w"> </span>--fixed-fps<span class="w"> </span><span class="m">10</span><span class="w"> </span>--quit-after<span class="w"> </span><span class="m">300</span><span class="w"> </span>--resolution<span class="o">=</span>1280x720
+</code></pre></div>
+
+<p><code>--fixed-fps 10</code> with <code>--quit-after 300</code> gives 30 seconds of game time as 300 PNG files. The first few seconds are
+loading and the fade-in. Open a late frame to check that art sits on the ground, props sort in front and behind
+correctly, and the HUD shows what you expect.</p>
+<blockquote>
+<p>Tip: the camera follows the player only while the mouse is over the window, so in a capture it stays where the
+player started. Set the map's <code>spawn</code> to the spot you want to look at.</p>
+</blockquote>
+<h2>4. Script the behaviour with a test campaign</h2>
+<p>A <a href="/manual/guides/test-with-ui-scripts.html">UI script</a> can press the player's keys (section 5). For rules with no buttons, your campaign can also act on its own. Make a copy of the campaign for the
+test and add a small file that drives it:</p>
+<ul>
+<li>a <strong>Timer</strong> on the player that fires the action you want to test (a skill's start action, a menu option's action,
+  a quest step), once or every few seconds;</li>
+<li><code>set_resource_self</code> steps before it to set up the situation: a level, an attribute, some gold;</li>
+<li><code>echo</code> lines that report what happened.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="nt">Timer</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">test_buy_timer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;4&#39;</span>
+<span class="w">    </span><span class="nt">total</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;1&#39;</span>
+<span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test_setup_action</span>
+<span class="nt">Action</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">test_setup_action</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set_resource_self</span>
+<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">gold_parameter</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">test_gold_parameter</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">then</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shop_buy_sword_action</span><span class="w">     </span><span class="c1"># the real action under test</span>
+</code></pre></div>
+
+<p>Add the Timer to the player Actor's <code>timers</code> in the test copy only, run it headless, and read the log. Testing the
+real action, with only the setup faked, means the test breaks when the real chain breaks.</p>
+<ul>
+<li>Test each branch: run once where the purchase should work and once where each check should refuse it.</li>
+<li>Built-in values work in messages too: <code>{{$speed}}</code> or <code>{{$my_measure}}</code> in an <code>echo_self</code> message prints the
+  current value.</li>
+<li>Keep the scripts that build these test copies (unzip, patch, re-zip) beside your campaign so you can rerun them
+  after every change.</li>
+</ul>
+<h2>5. Drive the interface with a UI script</h2>
+<p>For menus, keys and the HUD, <code>--ui-script</code> plays a list of key presses, clicks and checks against a real window and
+prints a <code>PASS</code> or <code>FAIL</code> line for each check. See
+<a href="/manual/guides/test-with-ui-scripts.html">Test your campaign with UI scripts</a>.</p>
+<h2>6. Test with two players</h2>
+<p>Many bugs only appear when a second player is connected: things that work for the host but not for a client.
+Start a host and a client on one machine, each with its own home folder and username:</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">HOME</span><span class="o">=</span>/tmp/host<span class="w"> </span>isometry<span class="w"> </span>--headless<span class="w"> </span>--campaign<span class="o">=</span>MyCampaign<span class="w"> </span>--dir<span class="o">=</span>/path/to/campaigns<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--network<span class="o">=</span>host<span class="w"> </span>--port<span class="o">=</span><span class="m">5800</span><span class="w"> </span>--username<span class="o">=</span>qa1<span class="w"> </span>--secret<span class="o">=</span>qa<span class="w"> </span>--log-level<span class="o">=</span>INFO<span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">10</span>
+<span class="nv">HOME</span><span class="o">=</span>/tmp/client<span class="w"> </span>isometry<span class="w"> </span>--campaign<span class="o">=</span>MyCampaign<span class="w"> </span>--dir<span class="o">=</span>/path/to/campaigns<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--network<span class="o">=</span>client<span class="w"> </span>--uri<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="o">=</span><span class="m">5800</span><span class="w"> </span>--username<span class="o">=</span>qa2<span class="w"> </span>--secret<span class="o">=</span>qa<span class="w"> </span>--log-level<span class="o">=</span>INFO<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--write-movie<span class="w"> </span>/tmp/client/f.png<span class="w"> </span>--fixed-fps<span class="w"> </span><span class="m">10</span><span class="w"> </span>--quit-after<span class="w"> </span><span class="m">600</span>
+</code></pre></div>
+
+<p>Then compare the two logs, and look at the client's frames: does the client see the same mobs, hear the same sounds,
+and keep its progress when it reconnects?</p>
+<h2>A testing checklist</h2>
+<ul>
+<li>[ ] <code>--validate</code> passes on the zip.</li>
+<li>[ ] A headless host run shows no <code>ERROR</code> lines.</li>
+<li>[ ] Every new image and sound has been seen in a captured frame, or heard.</li>
+<li>[ ] Each new action has a scripted test for its success and for every refusal.</li>
+<li>[ ] New interface flows pass a UI script.</li>
+<li>[ ] Anything a client does has been tried with a client connected.</li>
+<li>[ ] Saves: log out and back in, and check the character kept what it should.</li>
+<li>[ ] Every place players should reach is walkable ground. The keys can't leave walkable ground, so a spot clicks can't reach is a spot the keys can't reach either.</li>
+</ul>
+<h2>Related</h2>
+<ul>
+<li><a href="/manual/guides/test-with-ui-scripts.html">Test your campaign with UI scripts</a></li>
+<li><a href="/manual/guides/triggers-and-timers.html">Triggers and timers</a></li>
+<li><a href="/manual/guides/define-actions.html">Define actions</a></li>
+</ul>
+    </main>
+
+    <footer class="site-footer">
+        <div class="bar">
+            <span>Isometry v1.524 &middot; &copy; Dark Mode Games</span>
+            <span class="links">
+                <a href="/updates/">Updates</a>
+                <a href="/about/">About</a>
+                <span class="lic">Dark Mode Games &mdash; CC BY-NC 4.0</span>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>

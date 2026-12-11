@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Cheat Sheet &middot; Isometry</title>
+    <meta name="description" content="Isometry: a data-driven isometric RPG framework. Build a multiplayer game by writing JSON or YAML, not code.">
+    <meta name="author" content="Dark Mode Games">
+    <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+    
+    <link rel="stylesheet" href="/css/custom.css">
+    
+    <link rel="stylesheet" href="/css/default.css">
+    
+</head>
+<body>
+    <header class="site-header">
+        <div class="bar">
+            <a class="brand" href="/"><img class="brand-logo" src="/assets/img/logo.svg" alt="" width="30" height="30">Isometry</a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">&#9776;</label>
+            <nav class="site-nav">
+                
+                <a href="/">Home</a>
+                
+                <a href="/platform/">Download</a>
+                
+                <a href="/guide/">Player Guide</a>
+                
+                <a href="/manual/">Manual</a>
+                
+                <a href="/reference/">Reference</a>
+                
+                <a href="/recipes/">Recipes</a>
+                
+                <a href="/updates/">Updates</a>
+                
+                <a href="/about/">About</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="content">
+        <h1>LLM Cheat Sheet</h1>
+<p>The rules for writing Isometry campaign data on one page. It is written for AI assistants, and for anyone who wants the whole model at a glance. Each rule links to the page that explains it.</p>
+<p><strong>For the complete spec, run <code>isometry --dump-schemas=schema.json</code>.</strong> It writes every entity type, every field with its type and whether it is required, every action with its parameters, the asset fields, the dice fields and the key aliases. That JSON comes from the engine you run, so it is always right for that version. This page tells you how the pieces fit; the schema tells you exactly what each one accepts.</p>
+<p><strong>Always validate.</strong> After every change, pack the zip and run <code>isometry --headless --validate=MyCampaign.zip</code>. Exit code 0 means valid; otherwise each error names the entity and field. Fix what it reports instead of guessing.</p>
+<h2>The data format</h2>
+<ul>
+<li>A campaign is a <code>.zip</code> holding <strong>one top folder named after the campaign</strong>. Data files can sit anywhere inside it.</li>
+<li>Every <code>.yaml</code>, <code>.yml</code> and <code>.json</code> file is shaped <code>{Type: {key: {field: value}}}</code>. A file may hold several types.</li>
+<li><strong>Keys are global:</strong> one namespace across all types, files and plugins. A duplicate key fails validation.</li>
+<li><strong>Exactly one <code>Main</code></strong>, which names the starting <code>map</code> and, optionally, the player's <code>actor</code>.</li>
+<li>Field names are clean: <code>name</code>, <code>if</code>, <code>else</code>, <code>min</code>, <code>max</code>. Never <code>name_</code>, <code>if_</code> or <code>else_</code>.</li>
+<li>A reference to another entity is its <strong>key</strong> as a string (a KeyRef); a list of references is a list of keys.</li>
+<li><strong>YAML:</strong> keep every value on one line (no <code>|</code> or <code>&gt;</code> blocks; use <code>\n</code> inside a double-quoted string). Keep flow lists <code>[a, b]</code> on one line. Quote strings that look like numbers or booleans: <code>'0'</code>, <code>'y'</code>, <code>'=='</code>, <code>'#ff0000'</code>.</li>
+<li>Asset paths are relative to the campaign's top folder. <code>Layer.source</code> must start with <code>/</code>.</li>
+</ul>
+<p>See <a href="/manual/core-concepts/campaign-structure.html">Campaign structure</a> and <a href="/manual/core-concepts/asset-specifications.html">Asset specifications</a>.</p>
+<h2>The model</h2>
+<ul>
+<li><strong>All state is Resources.</strong> Health, gold, XP, each item count, each flag, cooldown, tag and quest step is a <a href="/reference/entities.html#resource">Resource</a>: an integer with <code>default</code>, <code>min</code>, <code>max</code>.</li>
+<li><strong>Every actor holds every Resource</strong>, each at its <code>default</code>. Per-actor values are set at spawn (<a href="/recipes/spawn-hook.html">spawn hook</a>).</li>
+<li><strong>Always give <code>min</code> and <code>max</code>.</strong> An empty <code>max</code> holds the value at 0.</li>
+<li><strong>Hide internal Resources</strong> with <code>reveal: 999999</code>; a Resource appears in the bag once its value reaches <code>reveal</code>.</li>
+<li><strong>Derived numbers are Measures</strong>: a dice <code>expression</code> over Resources, worked out each time it is read.</li>
+<li><strong>Items</strong> are Resources with a <code>menu</code> of actions (Use, Equip, Drop); a second Resource (0/1) records whether it is worn (<a href="/recipes/items-as-resources.html">recipe</a>).</li>
+<li><strong>Tall art is an Actor</strong> with <code>targetable: false</code>, never a tile. Tiles are flat ground.</li>
+</ul>
+<h2>Actions</h2>
+<p>An <a href="/reference/entities.html#action">Action</a> is one step of logic:</p>
+<div class="codehilite"><pre><span></span><code><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="n">Condition</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">do</span><span class="w"> </span><span class="p">(</span><span class="kr">function</span><span class="p">,</span><span class="w"> </span><span class="n">parameters</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">then</span><span class="w"> </span><span class="p">(</span><span class="n">Action</span><span class="p">)</span>
+<span class="w">             </span><span class="err">\</span><span class="o">-&gt;</span><span class="w"> </span><span class="n">else</span><span class="w"> </span><span class="p">(</span><span class="n">Action</span><span class="p">),</span><span class="w"> </span><span class="kr">when</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">condition</span><span class="w"> </span><span class="n">fails</span>
+</code></pre></div>
+
+<ul>
+<li><code>do</code> names one of the engine's action functions; see the <a href="/reference/actions.html">action reference</a>.</li>
+<li><code>parameters</code> is a list of <a href="/reference/entities.html#parameter">Parameter</a> keys. Each Parameter is a <code>key</code> (the function's parameter name) and a <code>value</code> (a string: a KeyRef, a number or a dice expression).</li>
+<li>Functions ending <code>_self</code> act on the <strong>caller</strong>; <code>_target</code> on the caller's <strong>target</strong>.</li>
+<li><code>time</code> (seconds) locks the caller while a skill runs. <code>animation</code> names a clip of the caller's own sprite.</li>
+<li>In a <code>then</code> / <code>else</code> chain the target stays the same, even after a retarget action.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="nt">Parameter</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">healthParameter</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">resource</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">healthResource</span>
+<span class="w">  </span><span class="nt">strikeDamageParameter</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">expression</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;2d6+3&#39;</span>
+<span class="nt">Action</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">strikeAction</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Strike</span>
+<span class="w">    </span><span class="nt">time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span>
+<span class="w">    </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inRangeCondition</span>
+<span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">minus_resource_target</span>
+<span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">healthParameter</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">strikeDamageParameter</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+
+<h2>Conditions</h2>
+<p>A <a href="/reference/entities.html#condition">Condition</a> compares <code>left</code> and <code>right</code> (both dice) with <code>operator</code>: <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. Or it lists other Conditions in <code>all</code>, which must all hold.</p>
+<h2>Dice</h2>
+<ul>
+<li><code>NdM</code> rolls N M-sided dice. <code>4d6&gt;3</code> keeps the highest 3, and <code>4d6&lt;3</code> the lowest 3.</li>
+<li><code>$key</code> reads the <strong>caller's</strong> Resource or Measure, and <code>@key</code> the <strong>target's</strong>. A missing value reads 0.</li>
+<li>Allowed characters: <code>0-9 ( ) * / % + - d D &lt; &gt;</code>, plus <code>$key</code> and <code>@key</code>. <strong>Integers only:</strong> no <code>.</code>.</li>
+<li>Order: parentheses, filters, dice, <code>*</code>, <code>/</code>, <code>%</code>, <code>+</code>, then <code>-</code>. <strong><code>+</code> runs before <code>-</code></strong>, so <code>10-2+3</code> is <code>5</code>. Put subtractions last.</li>
+<li>Division rounds toward zero. Subtraction and the result never go below 0.</li>
+</ul>
+<p>See <a href="/manual/core-concepts/dice-expressions.html">Dice expressions</a>.</p>
+<h2>What runs actions</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Fires</th>
+<th>Caller / target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/reference/entities.html#skill">Skill</a> <code>start</code> / <code>end</code></td>
+<td>On key press / release (hotbar keys 1–9)</td>
+<td>the player / their target</td>
+</tr>
+<tr>
+<td><a href="/reference/entities.html#trigger">Trigger</a></td>
+<td>On <strong>every</strong> change to its Resource, so always guard it with an <code>if</code></td>
+<td>self / self</td>
+</tr>
+<tr>
+<td><a href="/reference/entities.html#timer">Timer</a></td>
+<td>Every <code>interval</code> seconds, <code>total</code> times (<code>'0'</code> = forever)</td>
+<td>self / current target, or self</td>
+</tr>
+<tr>
+<td><a href="/reference/entities.html#strategy">Strategy</a></td>
+<td>Each tick, on the host: the first Behavior whose <code>goals</code> are not all met runs its <code>action</code></td>
+<td>the NPC / its target</td>
+</tr>
+<tr>
+<td>Menu action</td>
+<td>When the player picks it</td>
+<td>the player / the NPC (an item menu: the player / the player)</td>
+</tr>
+<tr>
+<td><code>on_start</code></td>
+<td>The player's own character, <strong>first login only</strong></td>
+<td>the player / self</td>
+</tr>
+<tr>
+<td><code>on_touch</code></td>
+<td>When the local player touches the actor</td>
+<td>the touched actor / the player</td>
+</tr>
+</tbody>
+</table>
+<p>Triggers, Timers and the Strategy belong to an Actor: list them in its <code>triggers</code>, <code>timers</code> and <code>strategy</code>. Skills go in its <code>skills</code>.</p>
+<h2>Space and distance</h2>
+<ul>
+<li>Map cells are isometric diamonds, 32 px wide and 16 px tall. Positions (<a href="/reference/entities.html#vector">Vector</a>) are in pixels.</li>
+<li>Distances are isometric: <code>sqrt(dx² + (2·dy)²)</code>, so a vertical pixel counts double. Perception, salience, ranges and radii all use it (<a href="/reference/units.html">units</a>).</li>
+<li>Area effects (<code>area_of_effect_*</code>) hit <strong>every</strong> actor in the radius, the caller included. Filter with an <code>if</code> on tag Resources (<a href="/recipes/tags-and-area-filters.html">recipe</a>).</li>
+<li>An actor with <code>base: 0</code> (the default) has no body, so area effects never reach it. Give anything that area effects should hit a <code>base</code>.</li>
+</ul>
+<h2>Interface</h2>
+<ul>
+<li>An actor's <code>private</code> Resources show on its own health plate; <code>public</code> ones on the plate others see. A Measure needs <code>private: true</code> and a place in the actor's <code>measures</code>.</li>
+<li>Dialog <code>text</code> shows live values with <code>{{$key}}</code> (caller) and <code>{{@key}}</code> (target).</li>
+<li><code>echo</code> writes to the log only. <code>echo_self</code> / <code>echo_target</code> show floating text above an actor.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ol>
+<li>Inventing a field or action. Check the schema dump; unknown fields are ignored, so a misspelled field silently does nothing.</li>
+<li>A Resource without <code>max</code>: its value is stuck at 0.</li>
+<li>A Trigger whose action changes its own Resource, with no <code>if</code> to stop it: it fires again and loops.</li>
+<li>Expecting <code>on_start</code> to run for monsters: use a spawn hook.</li>
+<li><code>a-b+c</code> read as <code>(a-b)+c</code>: it is <code>a-(b+c)</code>.</li>
+<li>Walls drawn as tiles: they don't sort in front of actors. Make them Actors.</li>
+<li>A layer <code>source</code> without a leading <code>/</code>.</li>
+<li>Two tiles with the same <code>symbol</code> in different TileSets: symbols are matched campaign-wide.</li>
+<li>An <code>animation</code> naming a clip the actor's sprite doesn't have: the actor plays idle.</li>
+<li>Trusting a campaign that validates. Run it too: <a href="/manual/guides/test-with-ui-scripts.html">UI scripts</a> play it headless and check the result.</li>
+</ol>
+<h2>Machine-readable index</h2>
+<p><a href="/assets/llms.txt"><code>/assets/llms.txt</code></a> lists this site's pages for tools that read the <a href="https://llmstxt.org">llms.txt</a> format.</p>
+<h2>See also</h2>
+<ul>
+<li><a href="/manual/core-concepts/campaign-architecture.html">Campaign architecture</a></li>
+<li><a href="/reference/entities.html">Entity reference</a> and <a href="/reference/actions.html">action reference</a></li>
+<li><a href="/recipes/">Recipes</a>: tested patterns to copy</li>
+<li><a href="/reference/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+    </main>
+
+    <footer class="site-footer">
+        <div class="bar">
+            <span>Isometry v1.524 &middot; &copy; Dark Mode Games</span>
+            <span class="links">
+                <a href="/updates/">Updates</a>
+                <a href="/about/">About</a>
+                <span class="lic">Dark Mode Games &mdash; CC BY-NC 4.0</span>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>
