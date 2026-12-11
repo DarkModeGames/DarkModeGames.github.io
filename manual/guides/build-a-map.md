@@ -131,6 +131,7 @@ The `ysort` field controls what draws in front, so taller terrain like walls dra
 
 > Note: Layers draw in the order you list them. Put your floor first and features such as walls after, so the features sit on top.
 
+<a id="how-grid-characters-become-tile-positions"></a>
 ### How grid characters become tile positions
 
 The engine reads the grid like this:

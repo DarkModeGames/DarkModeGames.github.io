@@ -5,6 +5,31 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v1.524 — Item quality, JPEG images, new guides
+
+Campaigns, saves and servers from 1.522 work as before.
+
+### For players
+- **Item quality colours.** A campaign can colour an item: its tile gets a border in that colour, and its name shows
+  in it in tooltips, the bag, the item's menu and the Character page.
+- **The launch form accepts any password,** including one with `=` in it.
+
+### For campaign makers
+- **New: Resource `color`** (a hex code or colour name) for item quality. Items without one look as before. See
+  [items as resources](/recipes/items-as-resources.html).
+- **Fixed: JPEG images load.** `.jpg` and `.jpeg` always passed validation but showed as "?" (or not at all). Every
+  image field now reads PNG and JPEG.
+- **Fixed:** a flag value with `=` in it is kept whole: `--secret=a=b` reads as `a=b`, not `a`.
+- **New guides:** [Asset specifications](/manual/core-concepts/asset-specifications.html) (image sizes, how a tile is
+  drawn, sprite sheets, icons, sounds), [Campaign architecture](/manual/core-concepts/campaign-architecture.html)
+  (organising a large campaign), and an [LLM cheat sheet](/reference/llm-cheat-sheet.html) with an
+  [`llms.txt`](/assets/llms.txt) index for AI assistants.
+- The [reference index](/reference/) lists all 44 entity types, and the asset-field lists name every icon field.
+
+### Isometry Editor
+- **Build Launcher is gone.** The engine's built-in launch form replaces it: see
+  [shipping and launchers](/manual/guides/shipping-and-launchers.html).
+
 ## v1.522 — Bug bash
 
 A full sweep of the engine for bugs: over forty fixes. Campaigns, saves and servers from 1.480 work as before.

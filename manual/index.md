@@ -26,6 +26,8 @@ Then take what you need from the [recipes](/recipes/).
 - [Campaign structure](/manual/core-concepts/campaign-structure.html)
 - [Validation](/manual/core-concepts/validation.html)
 - [Dice expressions](/manual/core-concepts/dice-expressions.html)
+- [Asset specifications](/manual/core-concepts/asset-specifications.html): image sizes, tile drawing, sprite sheets, icons, sounds
+- [Campaign architecture](/manual/core-concepts/campaign-architecture.html): organising a large campaign
 
 ## Guides
 
@@ -55,4 +57,4 @@ Then take what you need from the [recipes](/recipes/).
 
 ## Reference
 
-The complete entity, action, and CLI reference lives under [Reference](/reference/).
+The complete entity, action, and CLI reference lives under [Reference](/reference/). Working with an AI assistant? Start it on the [LLM cheat sheet](/reference/llm-cheat-sheet.html).

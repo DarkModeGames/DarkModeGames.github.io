@@ -71,9 +71,8 @@ server list, or a download step. The engine doesn't care what the launcher is wr
    lists every flag.
 4. **Keep the secret out of logs and saved settings.** Pass it on the command line; don't store it.
 
-**Values with `=` in them.** `--key=value` keeps only the text up to the next `=`, so `--secret=a=b` reads as `a`.
-Pass such a value as its own argument instead (`--secret` then `a=b`), or don't allow `=` (the built-in form
-refuses a password with `=`). A value that starts with `--` can't be passed either way.
+**Values with `=` in them** are fine in the `--key=value` form: only the first `=` splits, so `--secret=a=b` reads
+as `a=b` (since 1.524). A value that starts with `--` must use that form; `--secret --x` reads as an empty secret.
 
 ### Running a server from a launcher
 

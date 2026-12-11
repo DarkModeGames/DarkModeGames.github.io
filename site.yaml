@@ -37,6 +37,7 @@ discovery:
     - ".svg"
     - ".ico"
     - ".zip"   # copied as they are: the example campaigns in assets/examples/
+    - ".txt"   # assets/llms.txt, written by tools/build_llms_txt.py
   css_extensions:
     - ".css"
 

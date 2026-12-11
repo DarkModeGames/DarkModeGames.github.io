@@ -123,11 +123,11 @@ The `parameters` array lists only the keys; each key resolves to a Parameter in 
 
 **`Asset 'path' has invalid extension '.x', expected one of: ...`** — The file exists but has the wrong type for that field.
 
-Path matching is suffix-based: an archive entry counts as a match when its path ends with the asset path (after stripping a leading slash). So a small difference in the leading directory is forgiven, but the filename and trailing folders must match. The accepted extensions are:
+Paths are matched exactly, under the campaign's top folder (a leading `/` is ignored), so every folder and the file name must match. The accepted extensions are:
 
-- Texture and icon fields (`Sprite.texture`, `Resource.icon`, `Measure.icon`, `Skill.icon`, `Waypoint.icon`, `Floor.texture`, `TileSet.texture`, `Parallax.texture`): `png`, `jpg`, `jpeg`.
+- Texture fields (`Sprite.texture`, `Floor.texture`, `TileSet.texture`, `Parallax.texture`) and every icon field (`Resource.icon`, `Measure.icon`, `Skill.icon`, `Waypoint.icon`, `Group.icon`, `Tree.icon`, `Talent.icon`, `Actor.icon`, `Quest.icon`, `Slot.icon`, `Stat.icon`): `png`, `jpg`, `jpeg`.
 - `Sound.source`: `mp3`, `wav`, `ogg`.
-- `Layer.source`: `tmj`.
+- `Layer.source`: no extension (the usual form, not checked), or `tmj`. The path must start with `/`.
 
 ### Dice errors (phase 4)
 
@@ -234,7 +234,7 @@ If the behavior still does not fire, check that its goal Conditions can actually
 
 Two smaller traps round out the list.
 
-**Wrong asset path.** When a campaign loads from a `.zip` but an icon or texture does not show, the path field probably does not match an archive entry. Because matching is suffix-based, the failure is usually a wrong filename or trailing folder rather than a wrong leading directory. Check the exact path against the files inside the `.zip`.
+**Wrong asset path.** When a campaign loads from a `.zip` but an icon or texture does not show, the path field probably does not match an archive entry. Paths are matched exactly under the campaign's top folder, so check every folder and the file name against the files inside the `.zip` (`unzip -l`).
 
 **Broken dialog text.** [Dialog](/manual/getting-started/glossary.html) text shows live actor values with template placeholders. Use `{% raw %}{{@resource}}{% endraw %}` for the target actor and `{% raw %}{{$resource}}{% endraw %}` for the caller. Use these tokens only inside a Dialog entity's `text` field.
 

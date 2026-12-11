@@ -132,10 +132,12 @@ Main also accepts two more optional fields, beyond `actor`:
 
 Asset files travel in the archive alongside your data files and are loaded on demand by the entities that reference them. The loader recognizes these extensions:
 
-- `.png`, `.jpg`, `.jpeg` — loaded as image textures.
-- `.mp3` — loaded as audio. **Use MP3 for all sound.**
+- `.png`, `.jpg`, `.jpeg` — loaded as image textures. Use PNG for anything with transparency.
+- `.mp3`, `.ogg` (Ogg Vorbis) — loaded as audio.
 - `.wav` passes validation but is not reliable at runtime; convert it to MP3 or Ogg Vorbis.
-- `.txt` — loaded as text, used for layer tile grids and similar data.
+- Layer tile grids are plain text, usually stored with no extension (`.txt` works too).
+
+Sizes, frame layouts and the tile drawing rules are on [Asset specifications](/manual/core-concepts/asset-specifications.html).
 
 Reference an asset by its path relative to the campaign prefix, for example `assets/hero.png`. The engine prepends the prefix when it reads the file.
 

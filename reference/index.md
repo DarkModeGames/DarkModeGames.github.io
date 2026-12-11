@@ -9,6 +9,8 @@ from the engine's own documentation comments, so they stay in sync with the buil
 - [CLI reference](/reference/cli.html) — every command-line flag and network mode.
 - [Troubleshooting](/reference/troubleshooting.html) — symptoms, causes, and fixes.
 - [Philosophy](/reference/philosophy.html) — why Isometry is built this way.
+- [LLM cheat sheet](/reference/llm-cheat-sheet.html) — the whole data model on one page, for AI assistants (and [`llms.txt`](/assets/llms.txt)).
+- [Asset specifications](/manual/core-concepts/asset-specifications.html) — image sizes, tile drawing, sprite sheets, icons and sounds.
 
 <a id="all-entity-types"></a>
 ## All entity types
@@ -41,17 +43,24 @@ page that shows it in use.
 | [`Parallax`](/reference/entities.html#parallax) | A scrolling background layer behind a map. | [guide](/manual/guides/audio-and-backgrounds.html) |
 | [`Parameter`](/reference/entities.html#parameter) | A key and value passed to an action's function. | [guide](/manual/guides/define-actions.html) |
 | [`Particle`](/reference/entities.html#particle) | A small animated sprite attached to one actor, such as a glow. | [guide](/manual/guides/effects-overlays-particles.html) |
+| [`Quest`](/reference/entities.html#quest) | A quest in the player's Quests page, its state read from one Resource. | [recipe](/recipes/quest-log.html) |
 | [`Resource`](/reference/entities.html#resource) | A stored number every actor holds: health, gold, an item count, a flag. | [guide](/manual/guides/add-resources-and-measures.html) |
+| [`Sheet`](/reference/entities.html#sheet) | An actor's Character page: equipment Slots and Stat lines. | [recipe](/recipes/character-page.html) |
 | [`Skill`](/reference/entities.html#skill) | A hotbar ability: the action run on press, an optional one on release, and an optional charge. | [guide](/manual/guides/add-skills.html) |
 | [`Skin`](/reference/entities.html#skin) | A list of Masks that recolours an actor's sprite. | [guide](/recipes/recolour-with-skins.html) |
+| [`Slot`](/reference/entities.html#slot) | One equipment cell on a Character page, showing the item worn there. | [recipe](/recipes/character-page.html) |
 | [`Sound`](/reference/entities.html#sound) | An audio file with looping and pitch, for a map's ambience or an animation. | [guide](/manual/guides/audio-and-backgrounds.html) |
 | [`Sprite`](/reference/entities.html#sprite) | A sprite sheet: texture, frame size, margin and its AnimationSet. | [guide](/manual/guides/visuals-sprites-animations.html) |
+| [`Stat`](/reference/entities.html#stat) | One summary line on a Character page: a name and a value. | [recipe](/recipes/character-page.html) |
+| [`Step`](/reference/entities.html#step) | One step of a Quest: the text shown while its Resource is at a value. | [recipe](/recipes/quest-steps.html) |
 | [`Strategy`](/reference/entities.html#strategy) | An NPC's AI: an ordered list of Behaviors. | [guide](/manual/guides/add-npc-ai.html) |
 | [`Surface`](/reference/entities.html#surface) | A kind of ground (snow, bog, road): its pace, footsteps and actions on stepping in and out. | [guide](/recipes/ground-surfaces.html) |
+| [`Talent`](/reference/entities.html#talent) | One node of a talent Tree; its rank is a Resource. | [recipe](/recipes/talent-trees.html) |
 | [`Tile`](/reference/entities.html#tile) | One cell type in a TileSet: its symbol, picture, faces and ground. | [guide](/manual/guides/build-a-map.html) |
 | [`TileMap`](/reference/entities.html#tilemap) | A map's ground: a TileSet and its Layers. | [guide](/manual/guides/build-a-map.html) |
 | [`TileSet`](/reference/entities.html#tileset) | A tile atlas texture and the Tiles cut from it. | [guide](/manual/guides/build-a-map.html) |
 | [`Timer`](/reference/entities.html#timer) | Runs an action on an actor every `interval` seconds. | [guide](/manual/guides/triggers-and-timers.html) |
+| [`Tree`](/reference/entities.html#tree) | A talent tree: Talents in a grid, learned from the bottom row up. | [recipe](/recipes/talent-trees.html) |
 | [`Trigger`](/reference/entities.html#trigger) | Runs an action whenever one of the actor's Resources changes. | [guide](/manual/guides/triggers-and-timers.html) |
 | [`Vector`](/reference/entities.html#vector) | A position (x, y) on a map, or a size. | [guide](/manual/guides/build-a-map.html) |
 | [`Waypoint`](/reference/entities.html#waypoint) | A discoverable, named place on a map, with an optional menu for fast travel. | [guide](/recipes/fast-travel-waypoints.html) |

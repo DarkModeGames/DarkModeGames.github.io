@@ -31,6 +31,7 @@ Run these before publishing. Each needs the engine installed.
 python3 tools/sync_facts.py          # version, entity and action counts, from the engine itself
 python3 tools/check_recipes.py       # every recipe validates
 python3 tools/build_examples.py      # the tutorials' downloads, built from the pages, validated and played
+python3 tools/build_llms_txt.py      # assets/llms.txt, the page index for AI assistants
 ```
 
 The example campaigns in `assets/examples/` are built from the tutorial pages. Edit the page, never the zip.

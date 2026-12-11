@@ -1,0 +1,138 @@
+# Isometry
+
+> Isometry is a data-driven isometric multiplayer RPG engine (Godot 4). A game is a campaign: a .zip of
+> YAML or JSON entity files plus images and sounds; no code. These docs explain the data model, every
+> entity and action, and tested patterns (recipes).
+
+Run `isometry --dump-schemas=schema.json` for the complete machine-readable spec of the engine you have
+(entities, fields, actions, parameters), and `isometry --headless --validate=Campaign.zip` after every change.
+
+## Start here
+
+- [LLM Cheat Sheet](https://darkmodegames.github.io/reference/llm-cheat-sheet.html): The rules for writing Isometry campaign data on one page.
+- [Campaign Architecture](https://darkmodegames.github.io/manual/core-concepts/campaign-architecture.html): How to organise a campaign that grows past a few files: folders, key names, shared systems, generated content and the checks that keep it working.
+- [Asset Specifications](https://darkmodegames.github.io/manual/core-concepts/asset-specifications.html): Every image, sound and grid file a campaign uses, with the sizes and formats the engine expects.
+
+## Reference
+
+- [Action Function Reference](https://darkmodegames.github.io/reference/actions.html): All 101 action functions.
+- [Command-Line Reference](https://darkmodegames.github.io/reference/cli.html): This page documents every command-line argument the Isometry binary parses, with accepted values, defaults, and runtime effect.
+- [Entity Reference](https://darkmodegames.github.io/reference/entities.html): Every one of the 44 entity types and its fields.
+- [Reference](https://darkmodegames.github.io/reference/index.html): The complete, code-derived reference for Isometry.
+- [LLM Cheat Sheet](https://darkmodegames.github.io/reference/llm-cheat-sheet.html): The rules for writing Isometry campaign data on one page.
+- [Design Philosophy](https://darkmodegames.github.io/reference/philosophy.html): This page explains why Isometry is built the way it is.
+- [Troubleshooting](https://darkmodegames.github.io/reference/troubleshooting.html): This page collects the most common problems you hit while building an Isometry campaign and gives each one a symptom, a cause, and a fix.
+- [Distances and sizes](https://darkmodegames.github.io/reference/units.html): Every distance on the ground is measured in isometric pixels.
+
+## Manual: getting started
+
+- [Glossary](https://darkmodegames.github.io/manual/getting-started/glossary.html): Concise definitions of the core terms you meet when building an Isometry campaign.
+- [Install and Run](https://darkmodegames.github.io/manual/getting-started/install-and-run.html): This page shows you how to download the Isometry engine, get it running, and load an example campaign.
+- [Introduction to Isometry](https://darkmodegames.github.io/manual/getting-started/introduction.html): Isometry is a data-driven isometric RPG framework.
+- [The Isometry Editor](https://darkmodegames.github.io/manual/getting-started/isometry-editor.html): The Isometry Editor is a desktop app for building campaigns without writing YAML by hand.
+- [Your First Campaign](https://darkmodegames.github.io/manual/getting-started/your-first-campaign.html): This page builds the smallest campaign worth looking at: one character standing on a patch of grass, which you can walk around.
+
+## Manual: core concepts
+
+- [Asset Specifications](https://darkmodegames.github.io/manual/core-concepts/asset-specifications.html): Every image, sound and grid file a campaign uses, with the sizes and formats the engine expects.
+- [Campaign Architecture](https://darkmodegames.github.io/manual/core-concepts/campaign-architecture.html): How to organise a campaign that grows past a few files: folders, key names, shared systems, generated content and the checks that keep it working.
+- [Campaign Structure and Packaging](https://darkmodegames.github.io/manual/core-concepts/campaign-structure.html): This page explains how a campaign is laid out on disk and packaged for the engine: the ZIP archive, the data files inside it, how those files merge into one entity set, and how nested plugins extend a campaign.
+- [Dice Expressions](https://darkmodegames.github.io/manual/core-concepts/dice-expressions.html): A few numeric fields in a campaign accept a dice expression instead of a fixed number: a short string in tabletop dice notation that the engine rolls to produce an integer.
+- [Entities and KeyRefs](https://darkmodegames.github.io/manual/core-concepts/entities-and-keyrefs.html): This page explains Isometry's central data model: every part of your game is a typed data record, addressed by a campaign-unique key, and entities reference one another by key through KeyRefs.
+- [Validation](https://darkmodegames.github.io/manual/core-concepts/validation.html): Before a campaign loads, the engine checks every entity you wrote and refuses to start the game if anything is wrong.
+
+## Manual: guides
+
+- [Add NPC AI](https://darkmodegames.github.io/manual/guides/add-npc-ai.html): This page shows you how to make a non-player actor act on its own: patrol a route, spot a player, chase them, and attack.
+- [Add Resources and Measures](https://darkmodegames.github.io/manual/guides/add-resources-and-measures.html): This page explains the two ways an actor carries a number: a Resource, a stored value the game tracks and changes over time, and a Measure, a value the engine computes fresh from a dice expression each time it is read.
+- [Add Skills](https://darkmodegames.github.io/manual/guides/add-skills.html): Skills are the abilities a player triggers from the hotbar — a punch, a heal, a charged shot.
+- [Audio and Backgrounds](https://darkmodegames.github.io/manual/guides/audio-and-backgrounds.html): This page shows you how to give a map atmosphere: a soundtrack with the Sound entity and a scrolling backdrop with the Parallax entity.
+- [Build a Map](https://darkmodegames.github.io/manual/guides/build-a-map.html): This page shows you how to assemble a playable level out of terrain entities: a Map that ties together a tile grid, a spawn point, and the actors placed on it when the level loads.
+- [Conditions and Logic](https://darkmodegames.github.io/manual/guides/conditions-and-logic.html): A Condition is a single yes-or-no comparison that the engine uses to decide whether an action runs and which branch it takes, and to decide what an AI actor does next.
+- [Create an Actor](https://darkmodegames.github.io/manual/guides/create-an-actor.html): This page shows you how to author an Actor entity in campaign YAML, building from a minimal definition up to a full player and NPC actor.
+- [Define Actions](https://darkmodegames.github.io/manual/guides/define-actions.html): An Action entity is how a campaign changes the game: it deals damage, moves an actor, opens a dialog, or chains into more actions.
+- [Screen Effects and Particles](https://darkmodegames.github.io/manual/guides/effects-overlays-particles.html): This page covers two purely visual entities: the Overlay, a full-screen.
+- [Menus, Dialogs, and Waypoints](https://darkmodegames.github.io/manual/guides/menus-dialogs-waypoints.html): This page covers the data entities that drive interface panels and world markers: Menu, Dialog, Waypoint, Group, and Deployment.
+- [Minions and formations](https://darkmodegames.github.io/manual/guides/minions-and-formations.html): This page shows you how to build a summoner: an actor that raises other actors, knows which ones are its own, and leads them about in formation.
+- [Shipping Your Campaign and Launchers](https://darkmodegames.github.io/manual/guides/shipping-and-launchers.html): Players need two things to play your campaign: the Isometry engine and your campaign's .zip.
+- [Test your campaign with UI scripts](https://darkmodegames.github.io/manual/guides/test-with-ui-scripts.html): Clicking through your campaign after every change gets old fast, and it misses things.
+- [Testing Your Campaign](https://darkmodegames.github.io/manual/guides/testing-your-campaign.html): A campaign is data, so most mistakes show up before anyone plays: a misspelled key, a missing image, a condition.
+- [Triggers and Timers](https://darkmodegames.github.io/manual/guides/triggers-and-timers.html): This page shows you how to make an actor react automatically.
+- [Sprites and Animations](https://darkmodegames.github.io/manual/guides/visuals-sprites-animations.html)
+
+## Manual: tutorials
+
+- [Tutorial: Build a Small RPG](https://darkmodegames.github.io/manual/tutorial/build-a-small-rpg.html): The demo has a hero, a skill and a guard, but no rules: nobody can win or lose.
+- [Tutorial: Build the Demo Campaign](https://darkmodegames.github.io/manual/tutorial/build-the-demo.html): This tutorial builds a small campaign called demo from scratch, one file at a time.
+
+## Manual: multiplayer
+
+- [Hosting Multiplayer Games](https://darkmodegames.github.io/manual/multiplayer/hosting.html): Isometry has no separate backend and no Docker.
+- [LAN Setups](https://darkmodegames.github.io/manual/multiplayer/lan-setup.html): This page walks through the usual ways to play together on one local network (home or office Wi-Fi or Ethernet): one player hosts, a spare machine runs a dedicated server, or everything runs on one computer for testing.
+- [Networking and Security](https://darkmodegames.github.io/manual/multiplayer/networking-and-security.html): This page explains how Isometry multiplayer protects player logins, and what you, the operator, must provide on top of what the game offers.
+- [Server Administration](https://darkmodegames.github.io/manual/multiplayer/server-administration.html): A running server (--network=server or --network=host) answers three admin commands: info, restart and shutdown.
+
+## Recipes
+
+- [Auto-attack: right-click an enemy, and fight back when hit](https://darkmodegames.github.io/recipes/auto-attack.html): Problem.
+- [Parallax backgrounds and floor decals](https://darkmodegames.github.io/recipes/backgrounds-and-floors.html): Problem.
+- [Ambient barks and failure feedback](https://darkmodegames.github.io/recipes/barks-and-feedback.html): Problem.
+- [Boss phases: a half-health line, adds and an enrage clock](https://darkmodegames.github.io/recipes/boss-phases.html): Problem.
+- [Credit the people whose work you used](https://darkmodegames.github.io/recipes/campaign-credits.html): Problem.
+- [A character page with equipment slots](https://darkmodegames.github.io/recipes/character-page.html): Problem.
+- [Hold to charge: wind up, hold, let go](https://darkmodegames.github.io/recipes/charged-skills.html): Problem.
+- [Choices that change dialog and shops](https://darkmodegames.github.io/recipes/choices-and-favour.html): Problem.
+- [Combat tells and interruptible casts](https://darkmodegames.github.io/recipes/combat-tells-and-interrupts.html): Problem.
+- [Floating combat numbers](https://darkmodegames.github.io/recipes/combat-text.html): Problem.
+- [Help pathfinding round corners with Nav points](https://darkmodegames.github.io/recipes/corner-pathing-with-nav.html): Problem.
+- [Stuns and interrupts with a swing lockout](https://darkmodegames.github.io/recipes/crowd-control.html): Problem.
+- [Derive stats from level and gear with Measures](https://darkmodegames.github.io/recipes/derived-stats-with-measures.html): Problem.
+- [Ranges, sight and area sizes](https://darkmodegames.github.io/recipes/distances-and-areas.html): Problem.
+- [Dodge, block and resist, with a timed Block skill](https://darkmodegames.github.io/recipes/dodge-block-resist.html): Problem.
+- [Energy and combo points](https://darkmodegames.github.io/recipes/energy-and-combo-points.html): Problem.
+- [Fast travel with waypoints](https://darkmodegames.github.io/recipes/fast-travel-waypoints.html): Problem.
+- [Gathering nodes and a crafter](https://darkmodegames.github.io/recipes/gathering-and-crafting.html): Problem.
+- [Ground that changes pace and footsteps](https://darkmodegames.github.io/recipes/ground-surfaces.html): Problem.
+- [Items as resources: equip, use, drop](https://darkmodegames.github.io/recipes/items-as-resources.html): Problem.
+- [Drop loot on death and let a player claim it](https://darkmodegames.github.io/recipes/loot-drop-and-pickup.html): Problem.
+- [Travel between maps through a gate](https://darkmodegames.github.io/recipes/map-gates.html): Problem.
+- [Monster AI: acquire, chase, attack, leash](https://darkmodegames.github.io/recipes/mob-ai-strategy.html): Problem.
+- [Leave a corpse for a few seconds](https://darkmodegames.github.io/recipes/monster-corpse.html): Problem.
+- [Health regeneration only out of combat](https://darkmodegames.github.io/recipes/out-of-combat-regen.html): Problem.
+- [Pack call for help](https://darkmodegames.github.io/recipes/pack-call-for-help.html): Problem.
+- [Scale a boss to the party](https://darkmodegames.github.io/recipes/party-scaled-boss.html): Problem.
+- [Patrols that walk a round and stop to talk](https://darkmodegames.github.io/recipes/patrols-that-stop-to-talk.html): Problem.
+- [Let players pick their hero](https://darkmodegames.github.io/recipes/pick-your-hero.html): Problem.
+- [An arrow that always reaches its target](https://darkmodegames.github.io/recipes/projectiles.html)
+- [Show a quest in the Quests page](https://darkmodegames.github.io/recipes/quest-log.html): Problem.
+- [Quest steps and an NPC that follows them](https://darkmodegames.github.io/recipes/quest-steps.html): Problem.
+- [Recolour one sprite for many actors](https://darkmodegames.github.io/recipes/recolour-with-skins.html): Problem.
+- [Regenerate mana, decay rage](https://darkmodegames.github.io/recipes/regen-and-decay.html): Problem.
+- [Give every resource bounds, and hide internal state](https://darkmodegames.github.io/recipes/resource-bounds-and-reveal.html): Problem.
+- [Respawn a player on death](https://darkmodegames.github.io/recipes/respawn-on-death.html): Problem.
+- [Monsters that come back](https://darkmodegames.github.io/recipes/respawning-monsters.html): Problem.
+- [A safe zone monsters won't enter](https://darkmodegames.github.io/recipes/safe-zones.html): Problem.
+- [Screen cues for low health and low mana](https://darkmodegames.github.io/recipes/screen-cues.html): Problem.
+- [Shields and damage reduction with a hurt Trigger](https://darkmodegames.github.io/recipes/shields-and-mitigation.html): Problem.
+- [Give a skill a cooldown](https://darkmodegames.github.io/recipes/skill-cooldowns.html): Problem.
+- [Pace a skill: lock time and animation speed](https://darkmodegames.github.io/recipes/skill-pacing.html): Problem.
+- [Skill shots: a bolt, a blast and a blink](https://darkmodegames.github.io/recipes/skill-shots.html): Problem.
+- [Skill tooltips with real numbers, and greyed-out skills](https://darkmodegames.github.io/recipes/skill-tooltips-and-readiness.html): Problem.
+- [A trainer who sells new skills](https://darkmodegames.github.io/recipes/skill-trainer.html): Problem.
+- [Slows that don't stack](https://darkmodegames.github.io/recipes/slows-that-dont-stack.html): Problem.
+- [Sounds on animations and map ambience](https://darkmodegames.github.io/recipes/sounds-and-ambience.html): Problem.
+- [Set up each actor when it spawns](https://darkmodegames.github.io/recipes/spawn-hook.html): Problem.
+- [A starter body that picks a class](https://darkmodegames.github.io/recipes/starter-form.html): Problem.
+- [A summoner with a following legion](https://darkmodegames.github.io/recipes/summoner-legion.html): Problem.
+- [Tag actors and filter area effects](https://darkmodegames.github.io/recipes/tags-and-area-filters.html): Problem.
+- [Talent trees](https://darkmodegames.github.io/recipes/talent-trees.html): Problem.
+- [Talents unlocked at a level](https://darkmodegames.github.io/recipes/talents-at-levels.html): Problem.
+- [Trees, walls and other tall art](https://darkmodegames.github.io/recipes/tall-art-props.html): Problem.
+- [Threat-based targeting and taunt](https://darkmodegames.github.io/recipes/threat-and-taunt.html): Problem.
+- [A vendor with a gold check](https://darkmodegames.github.io/recipes/vendor-with-gold-check.html): Problem.
+- [XP and level-up](https://darkmodegames.github.io/recipes/xp-and-levels.html): Problem.
+
+## Optional
+
+- [Player Guide](https://darkmodegames.github.io/guide/index.html): Everything you need to install Isometry, join or host a campaign, and play.
+- [Updates](https://darkmodegames.github.io/updates/index.html): Release notes for Isometry, newest first.

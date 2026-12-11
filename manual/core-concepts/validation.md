@@ -170,17 +170,18 @@ The `parameters` array holds KeyRefs only; the [`Parameter`](/reference/entities
 
 For the full list of functions and their parameters, see [Define actions](/manual/guides/define-actions.html).
 
+<a id="phase-3-asset-checks"></a>
 ## Phase 3: asset checks
 
 The asset phase runs only when the campaign is loaded from a `.zip` archive. It confirms that every file an entity points to actually exists inside the archive and has an allowed extension.
 
 These fields are checked, and the allowed extensions:
 
-- Image (`png`, `jpg`, `jpeg`): `Sprite.texture`, `Resource.icon`, `Measure.icon`, `Skill.icon`, `Waypoint.icon`, `Floor.texture`, `TileSet.texture`, `Parallax.texture`.
+- Image (`png`, `jpg`, `jpeg`): `Sprite.texture`, `Floor.texture`, `TileSet.texture`, `Parallax.texture`, and every icon field: `Resource.icon`, `Measure.icon`, `Skill.icon`, `Waypoint.icon`, `Group.icon`, `Tree.icon`, `Talent.icon`, `Actor.icon`, `Quest.icon`, `Slot.icon`, `Stat.icon`.
 - Sound (`mp3`, `wav`, `ogg`): `Sound.source`. Use `mp3` or `ogg` (Ogg Vorbis); `wav` passes validation but is unreliable at runtime.
 - Layer grids: `Layer.source`. A grid file has **no extension** (for example `/maps/town/ground`), and extensionless files are not extension-checked.
 
-Path matching is forgiving: a leading `/` is stripped, then a match succeeds if any file in the archive ends with the path you gave. So `/assets/icons/sun.png` matches a file stored at that path inside the archive.
+Paths are matched exactly, at the place the engine will load the file from: the campaign's top folder, then the path you gave, with a leading `/` ignored. So `/assets/icons/sun.png` and `assets/icons/sun.png` both name `<campaign>/assets/icons/sun.png`. Sizes and formats for every kind of asset are on [Asset specifications](/manual/core-concepts/asset-specifications.html).
 
 A missing file reports:
 
