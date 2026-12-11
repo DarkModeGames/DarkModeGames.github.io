@@ -45,12 +45,24 @@ User=isometry
 ExecStart=/opt/isometry/isometry \
   --campaign=mygame --network=server --port=5000 \
   --username=server --secret=secret
+Environment=ISOMETRY_ADMIN_SECRET=change-me
+ExecStop=/opt/isometry/isometry --headless --control=shutdown --port=5000
 Restart=always
 RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
 ```
+
+### Saving and stopping
+
+The server saves each player when they leave, every 5 minutes, and when it is stopped with
+`--control=shutdown` (see the [command line reference](/reference/cli.html)).
+
+Stop a server with `--control=shutdown`, as `ExecStop` does above. A server stopped any other way (Ctrl+C, `kill`,
+a crash) quits at once: whatever its players did since the last save every 5 minutes is lost.
+
+A server that cannot open its port (another server already uses it) prints why and exits with code 1.
 
 ### Port Configuration
 
@@ -63,6 +75,8 @@ WantedBy=multi-user.target
 - Encryption keys are generated on first server launch and stored locally.
 - Client passwords are encrypted during transmission.
 - The engine checks everyone is on the same campaign version.
+- Each connection gets one login attempt. A wrong secret, or a different campaign version, ends the connection.
+  One address may try to log in at most 20 times a minute.
 - The maximum client count is configurable (default: 4095).
 
 ## Where to next

@@ -5,6 +5,48 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v1.522 — Bug bash
+
+A full sweep of the engine for bugs: over forty fixes. Campaigns, saves and servers from 1.480 work as before.
+
+### For players
+- **Settings stick.** Changing something on the Options page no longer undoes keybinds, volume or zoom you set
+  elsewhere. A display mode you turn down at "Keep these display settings?" is no longer saved anyway. Rebinds made
+  in your first session are no longer undone the next time you start.
+- **Rebinding keys:** letting go of Ctrl (or Shift, Alt) before the other key no longer leaves the capture stuck, and
+  Esc always cancels. On a gamepad, combos with LT or RT can be bound again.
+- **A dialog or menu from the game waits** while you are in a menu or answering a question, instead of pulling you out.
+- **Speed:** a slow or haste no longer gets stuck when two overlap, carries through a gate, or survives logging out.
+- **Instant skills don't lock you** for a second any more.
+- **Tab** no longer goes back to a target it just visited.
+- **Walking into a gate** right after brushing past a prop takes you through.
+- The launch form's Interface Scale matches the Options page (60% to 300%, steps of 20%).
+
+### For server hosts
+- **Autosave:** a host or server saves every player every 5 minutes. Stop a server with `--control=shutdown` to save
+  everyone at once (see [hosting](/guide/hosting.html)).
+- A server whose port is taken now says so and exits, instead of hanging.
+- Players who connect while the server is still loading are asked to log in.
+- **Logins are safer:** a client can no longer change its own body's form, map or login on the host. Each connection
+  gets one login try (and an address at most 20 a minute); a bad one is disconnected. A player who quits mid-login no
+  longer locks their name.
+- A username's capitals no longer decide which save it loads.
+- A bad username or secret says so on the client instead of waiting forever.
+
+### For campaign makers
+- **Fixed:** each map shows its own overlays (rain, fog), not the last map's everywhere.
+- **Fixed:** a Timer's newly rolled interval takes effect at once, not one tick late. An interval of 0 waits 0.05 s,
+  and `interval` is required. `total` counts ticks (the docs said seconds).
+- **Fixed:** `on_start` runs only on a player's first login, not again when they respawn. `on_map_exited` now fires.
+- **Fixed:** `time: 0` on a skill no longer locks the caster for one second.
+- **Fixed:** `change_strategy` keeps the actor's target. `use_track` no longer skips a point after a detour.
+- **`.ogg` sounds load and play.**
+- **The validator catches more:** a Behavior whose `action` isn't an Action, an unknown Condition operator (it used to
+  pass), and a negative Resource `default`. Whole numbers like `time: 2` are accepted where a decimal is expected.
+- **Fixed:** `value: '1e3'` set 13; tooltip dice ranges like `d6+2d6` showed wrong numbers.
+- **Faster:** assets already loaded are no longer read from the campaign zip again on every use.
+- Interrupting an actor still ends its AI for good; the docs now say so.
+
 ## v1.480 — Big area effects reach everyone
 
 ### For campaign makers

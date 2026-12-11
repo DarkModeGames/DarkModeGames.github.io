@@ -25,7 +25,7 @@ Action:
     parameters: null  # Array[Parameter]
     # KeyRef to anther action. To be run if the `if` condition succeeds after the `do` action function is complete.
     then: null  # Action
-    # Seconds, as a float. On a skill's start action, how long the caster is locked. On a `wait` action, how long before its `then` runs. Elsewhere unused.
+    # Seconds, as a float. On a skill's start action, how long the caster is locked (0, the default, locks nothing). On a `wait` action, how long before its `then` runs. Elsewhere unused.
     time: 0.0  # Float
 ```
 
@@ -55,9 +55,9 @@ Actor:
     name: null  # String
     # Action triggered when this actor enters a map.
     on_map_entered: null  # Action
-    # Action triggered when this actor exits a map.
+    # Action triggered when this actor leaves a map: a change_map_* moves it, or its player leaves the game. Caller and target are the actor.
     on_map_exited: null  # Action
-    # Action triggered on the player's first login (login_count == 1).
+    # Action triggered on the player's first login (login_count == 1), on the body that login spawns; not again on a respawn, change of form or map move.
     on_start: null  # Action
     # Action triggered when another actor touches this actor.
     on_touch: null  # Action
@@ -569,7 +569,7 @@ Resource:
     bar_color: null  # String
     # If true, changes to this resource float up as numbers over the actor (combat text) for its own player, the player who caused the change, and players targeting or focusing the actor. Default false.
     combat_text: null  # Boolean
-    # Default starting value.
+    # Default starting value: 0 or more (resource values are never negative).
     default: null  # Integer
     # Description text displayed in UI.
     description: null  # String
@@ -908,16 +908,16 @@ TileSet:
 <a id="timer"></a>
 ## Timer
 
-Timer Entity Executes an action at intervals or after a total duration.
+Timer Entity Runs an action every interval, for ever or for a set number of times.
 
 ```yaml
 Timer:
   exampleTimer:
     # Action entity to execute at intervals or completion.
     action: null  # Action
-    # Interval between action executions in seconds (dice expression).
+    # Seconds between runs (dice expression, required). It is rolled again after each run and that gap is used for the next one. Shortest gap 0.05 s: an interval that rolls 0 ticks that often.
     interval: null  # Dice
-    # Total duration in seconds (dice expression, e.g., "60" or "2d6").
+    # How many times the action runs before the Timer stops: a count of ticks, not seconds (dice expression, rolled once when the Timer starts). 0 or empty runs for ever.
     total: null  # Dice
 ```
 

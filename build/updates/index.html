@@ -48,6 +48,14 @@
 <p>Adding a release: copy the most recent <code>## vX.Y — date</code> block to the top and fill in
 grouped bullets in plain language.</p>
 </blockquote>
+<h2>v1.480 — Big area effects reach everyone</h2>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong>Fixed:</strong> an area effect with a big radius (1000 px or more, such as one that reaches every player on the map)
+  could silently skip actors on a busy map: past about 2048 physics shapes (props, walls, sight and click areas)
+  the rest were never looked at. A big area now finds every actor with a <code>base</code> in it, however full the map is.
+  Smaller areas work as before.</li>
+</ul>
 <h2>v1.479 — Isometry is version 1</h2>
 <p>Isometry leaves its beta. Campaigns, saves and servers from 0.477 work as before.</p>
 <h3>For players</h3>
@@ -477,7 +485,7 @@ documentation site.</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.479 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.480 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

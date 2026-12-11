@@ -74,9 +74,9 @@ You use a timer for effects that should repeat on their own: health regeneration
 
 ### Define a timer
 
-A Timer entity has three fields, all optional:
+A Timer entity has three fields. `interval` is required; the other two are optional:
 
-- `interval` is a [dice expression](/manual/core-concepts/dice-expressions.html) giving the number of seconds between runs. It is rolled again before every run, so the gap can vary.
+- `interval` is a [dice expression](/manual/core-concepts/dice-expressions.html) giving the number of seconds between runs. It is rolled again after every run, and that roll is the wait before the next one, so the gap can vary. The shortest gap is 0.05 seconds: an interval that rolls 0 runs that often.
 - `total` is a dice expression giving the number of *times* to run before the timer stops. It is rolled once when the timer starts.
 - `action` is a KeyRef to the [Action](/manual/guides/define-actions.html) to run each time.
 

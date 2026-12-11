@@ -253,7 +253,7 @@ Parameter:
 <a id="change_strategy"></a>
 ## change_strategy
 
-Interrupts current strategy and switches caller to new AI strategy.
+Switches the caller to another AI strategy, starting at its first behavior. The caller stops where it stands but keeps its target, so a boss changing phase stays on the player it is fighting.
 
 ```yaml
 Action:
@@ -513,7 +513,7 @@ Parameter:
 <a id="interrupt_self"></a>
 ## interrupt_self
 
-Immediately stops all in-progress animations/actions on the caller and snaps it to idle.
+Immediately stops all in-progress animations/actions on the caller and snaps it to idle. It also ends the caller's AI for good: its Strategy stops and does not come back (Triggers and Timers keep running). Use it when a mob dies.
 
 ```yaml
 Action:
@@ -525,7 +525,7 @@ Action:
 <a id="interrupt_target"></a>
 ## interrupt_target
 
-Immediately stops all in-progress animations/actions on the target and snaps it to idle.
+Immediately stops all in-progress animations/actions on the target and snaps it to idle. It also ends the target's AI for good: its Strategy stops and does not come back (Triggers and Timers keep running). Use it when a mob dies.
 
 ```yaml
 Action:
@@ -1140,7 +1140,7 @@ Parameter:
 <a id="set_speed_self"></a>
 ## set_speed_self
 
-Permanently sets caller's movement speed.
+Permanently sets caller's movement speed. During a temp speed, the new speed applies once the temp speeds end.
 
 ```yaml
 Action:
@@ -1157,7 +1157,7 @@ Parameter:
 <a id="set_speed_target"></a>
 ## set_speed_target
 
-Permanently sets target's movement speed.
+Permanently sets target's movement speed. During a temp speed, the new speed applies once the temp speeds end.
 
 ```yaml
 Action:
@@ -1681,7 +1681,7 @@ Parameter:
 <a id="temp_speed_self"></a>
 ## temp_speed_self
 
-Temporarily changes caller's speed, then restores original speed after duration.
+Temporarily changes caller's speed for duration seconds. While temp speeds overlap, the most recent one applies; when all have ended, the speed is back to its base.
 
 ```yaml
 Action:
@@ -1702,7 +1702,7 @@ Parameter:
 <a id="temp_speed_target"></a>
 ## temp_speed_target
 
-Temporarily changes target's speed, then restores original speed after duration.
+Temporarily changes target's speed for duration seconds. While temp speeds overlap, the most recent one applies; when all have ended, the speed is back to its base.
 
 ```yaml
 Action:

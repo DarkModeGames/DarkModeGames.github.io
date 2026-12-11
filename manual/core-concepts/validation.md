@@ -177,7 +177,7 @@ The asset phase runs only when the campaign is loaded from a `.zip` archive. It 
 These fields are checked, and the allowed extensions:
 
 - Image (`png`, `jpg`, `jpeg`): `Sprite.texture`, `Resource.icon`, `Measure.icon`, `Skill.icon`, `Waypoint.icon`, `Floor.texture`, `TileSet.texture`, `Parallax.texture`.
-- Sound (`mp3`, `wav`, `ogg`): `Sound.source`. Use `mp3`; the other two pass validation but are unreliable at runtime.
+- Sound (`mp3`, `wav`, `ogg`): `Sound.source`. Use `mp3` or `ogg` (Ogg Vorbis); `wav` passes validation but is unreliable at runtime.
 - Layer grids: `Layer.source`. A grid file has **no extension** (for example `/maps/town/ground`), and extensionless files are not extension-checked.
 
 Path matching is forgiving: a leading `/` is stripped, then a match succeeds if any file in the archive ends with the path you gave. So `/assets/icons/sun.png` matches a file stored at that path inside the archive.

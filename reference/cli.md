@@ -44,7 +44,7 @@ Here `--headless` is an engine flag that suppresses the window; the rest are {{ 
 | `--dir` | absolute path or subdirectory name | (see below) | Folder that holds campaign archives. |
 | `--resolution` | WIDTHxHEIGHT | saved option | Window size, e.g. 1920x1080; overrides the saved option. |
 | `--fullscreen` | (flag) | saved option | Opens the game fullscreen; overrides the saved option (Godot reads the flag, the game keeps it). |
-| `--interface_scale` | number 0.5-3.0 | saved option | Scales the menus and HUD; 1.0 is normal size. |
+| `--interface_scale` | number 0.6-3.0 | saved option | Scales the menus and HUD; 1.0 is normal size. |
 | `--log-level` | NONE/FATAL/ERROR/WARN/INFO/DEBUG/TRACE | NONE | Minimum severity written to the log file. |
 | `--validate` | campaign directory or .zip path | - | Validates a campaign, prints the result and exits (0 = passed). |
 | `--dump-schemas` | output file path (optional) | stdout | Writes the entity/validation spec as JSON and exits. |
@@ -171,8 +171,9 @@ too, fullscreen wins.
 ### `--interface_scale=FACTOR`
 
 Scales the menus and HUD so they read well on different monitors. `1.0` is normal size;
-values above enlarge the interface and values below shrink it. The factor is clamped to
-the range `0.5`–`3.0`. The isometric world is not affected — only the interface.
+values above enlarge the interface and values below shrink it. The factor is rounded to
+the nearest of the options menu's steps, `0.6` to `3.0` in steps of `0.2` (so `1.25` becomes `1.2`).
+The isometric world is not affected — only the interface.
 
 ```bash
 --interface_scale=1.5
@@ -218,7 +219,7 @@ One command a line; `#` starts a comment; "quoted text" keeps its spaces.
 |---|---|
 | `ready [seconds]` | Waits until the player is in the world (in play, or in a dialog such as a new character's welcome). |
 | `wait <seconds>` / `mark "<text>"` / `quit` | Waits; logs a marker with the frame number; stops. |
-| `press <action>` / `hold <action> <seconds>` | A bound action (Keybinds name, e.g. `toggle_quests_view`, `action_3`), as bound now. |
+| `press <action>` / `hold <action> <seconds>` | A bound action (Keybinds name, e.g. `toggle_quests_view`, `action_3`), as bound now. A misspelt or unbound action fails the line. |
 | `key <key>` | A raw key by name (`escape`, `enter`, `tab`, `f1`, ...). |
 | `click "<text>"` / `click_node <Name>` | The visible button or reply whose text contains `<text>`; the visible control with that node name. |
 | `hover_node <Name>` | Rests the mouse on a control, so its tooltip opens (then `wait` and `expect_text`). |
@@ -226,7 +227,7 @@ One command a line; `#` starts a comment; "quoted text" keeps its spaces.
 | `click_near_player <dx> <dy> [left\|right]` | A point offset from the player, in world pixels. |
 | `type "<text>"` | Characters into whatever has focus. |
 | `expect_state <STATE>` | The UI state (`GAMEPLAY`, `INTERACTION`, `MENU_QUESTS`, `MENU_CHARACTER`, ...). |
-| `expect_visible <Name>` / `expect_hidden <Name>` | A node by name is (not) visible. |
+| `expect_visible <Name>` / `expect_hidden <Name>` | A node by name is (not) visible. `expect_hidden` fails when no node has that name. |
 | `expect_text "<text>"` / `expect_no_text "<text>"` | Text in any visible label, rich text or button. |
 | `expect <dice> <op> <dice>` | Dice read with the player as caller and target, e.g. `expect $core_gold_resource >= 10`. |
 | `expect_target <actor\|none>` / `expect_map <map>` | The player's target (Actor key) and map. |

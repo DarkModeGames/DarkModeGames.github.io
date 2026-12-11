@@ -1,12 +1,12 @@
 # Slows that don't stack
 
-**Problem.** A frost bolt should slow its target for a few seconds. Two slows close together leave the target slow
-for good.
+**Problem.** A frost bolt should slow its target for a few seconds, and a second bolt during the slow should not
+make it last longer.
 
-**Pattern.** `temp_speed_target` sets a speed for `duration` seconds, then puts back the speed it **saw when it
-started**. A second slow during the first sees the slowed speed and later restores that, so the target stays
-slow. Guard each slow with a lock resource on the target that lasts at least as long as the slow, and count it down
-on the target.
+**Pattern.** `temp_speed_target` sets a speed for `duration` seconds. While temp speeds overlap, the most recent one
+applies, and when all have ended the target is back at its normal speed. So a second slow during the first keeps
+the target slow until the second one ends. To stop that, guard each slow with a lock resource on the target that
+lasts at least as long as the slow, and count it down on the target.
 
 ```yaml
 Resource:
@@ -97,7 +97,7 @@ Actor:
 **Gotchas.**
 
 - `speed` is a multiplier: `1.0` is normal, `0.5` half, `0` stopped.
-- Make the lock a second longer than the slow, so the speed is always back to normal before another slow can land.
+- Make the lock a second longer than the slow, so one slow has always ended before another can land.
 - Put the lock on the **target**, not the caster. Two mages slowing the same ogre must share one lock.
 - `set_speed_*` changes speed for good; use it for a permanent change, not a timed effect.
 - Damage goes in the same chain; the slow is only the movement part.

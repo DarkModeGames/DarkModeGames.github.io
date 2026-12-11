@@ -127,7 +127,7 @@ This is why `scale` uses dice expressions rather than a decimal pitch: the integ
 
 ### Timer total and interval
 
-A `Timer` runs an [action](/manual/guides/define-actions.html) on a schedule. Its `interval` is the seconds between runs and its `total` is the overall duration; both accept dice expressions, so a timer's timing can vary each time it starts. A `regenTimer` that fires its action every `1d12` seconds:
+A `Timer` runs an [action](/manual/guides/define-actions.html) on a schedule. Its `interval` is the seconds between runs and its `total` is how many times it runs (a count, not seconds); both accept dice expressions, so a timer's timing can vary each time it starts. A `regenTimer` that fires its action every `1d12` seconds:
 
 ```yaml
 Timer:

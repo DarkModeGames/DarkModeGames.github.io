@@ -60,7 +60,7 @@ Sound:
     loop: true
 ```
 
-The `source` path is relative to the root of the campaign archive. Use **`.mp3`** files. `.ogg` and `.wav` pass validation but are not reliable at runtime, so convert them to MP3 first. With `loop` set to `true`, the track restarts the moment it ends, which is what you want for background music.
+The `source` path is relative to the root of the campaign archive. Use **`.mp3`** or **`.ogg`** (Ogg Vorbis) files. `.wav` passes validation but is not reliable at runtime, so convert it to MP3 or Ogg first. With `loop` set to `true`, the track restarts the moment it ends, which is what you want for background music.
 
 To attach it, list `bgMusic` in the map's `audio` array, as shown above.
 

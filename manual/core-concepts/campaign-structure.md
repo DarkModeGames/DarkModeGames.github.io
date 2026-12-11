@@ -134,7 +134,7 @@ Asset files travel in the archive alongside your data files and are loaded on de
 
 - `.png`, `.jpg`, `.jpeg` — loaded as image textures.
 - `.mp3` — loaded as audio. **Use MP3 for all sound.**
-- `.wav` and `.ogg` pass validation but are not reliable at runtime; convert them to MP3.
+- `.wav` passes validation but is not reliable at runtime; convert it to MP3 or Ogg Vorbis.
 - `.txt` — loaded as text, used for layer tile grids and similar data.
 
 Reference an asset by its path relative to the campaign prefix, for example `assets/hero.png`. The engine prepends the prefix when it reads the file.
