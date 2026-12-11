@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Architecture &middot; Isometry</title>
+    <meta name="description" content="Isometry: a data-driven isometric RPG framework. Build a multiplayer game by writing JSON or YAML, not code.">
+    <meta name="author" content="Dark Mode Games">
+    <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+    
+    <link rel="stylesheet" href="/css/custom.css">
+    
+    <link rel="stylesheet" href="/css/default.css">
+    
+</head>
+<body>
+    <header class="site-header">
+        <div class="bar">
+            <a class="brand" href="/"><img class="brand-logo" src="/assets/img/logo.svg" alt="" width="30" height="30">Isometry</a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">&#9776;</label>
+            <nav class="site-nav">
+                
+                <a href="/">Home</a>
+                
+                <a href="/platform/">Download</a>
+                
+                <a href="/guide/">Player Guide</a>
+                
+                <a href="/manual/">Manual</a>
+                
+                <a href="/reference/">Reference</a>
+                
+                <a href="/recipes/">Recipes</a>
+                
+                <a href="/updates/">Updates</a>
+                
+                <a href="/about/">About</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="content">
+        <h1>Campaign Architecture</h1>
+<p>How to organise a campaign that grows past a few files: folders, key names, shared systems, generated content and the checks that keep it working. Nothing here is required by the engine, which merges every data file into one set whatever it is called. These are habits that keep a large campaign readable for you, your collaborators and any AI assistant you work with.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li><a href="/manual/core-concepts/campaign-structure.html">Campaign structure</a>: the archive, the file format, plugins.</li>
+<li><a href="/manual/core-concepts/entities-and-keyrefs.html">Entities and KeyRefs</a></li>
+</ul>
+<h2>Decide the model first</h2>
+<p>Everything in an Isometry game is one of a few kinds of entity. Before you write content, decide what each part of your game is made of. The usual answers:</p>
+<table>
+<thead>
+<tr>
+<th>Your game has</th>
+<th>Model it as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health, mana, gold, XP, level</td>
+<td>A <a href="/reference/entities.html#resource">Resource</a> each</td>
+</tr>
+<tr>
+<td>Attack power, armour, max health</td>
+<td>A <a href="/reference/entities.html#measure">Measure</a>: a dice expression over Resources, worked out when read</td>
+</tr>
+<tr>
+<td>An item in a bag</td>
+<td>A Resource holding how many the actor owns, with a <code>menu</code> for Use / Equip / Drop (<a href="/recipes/items-as-resources.html">recipe</a>)</td>
+</tr>
+<tr>
+<td>Whether an item is worn</td>
+<td>A second Resource, <code>0</code> or <code>1</code></td>
+</tr>
+<tr>
+<td>A quest's progress</td>
+<td>One Resource whose value is the step, shown by a <a href="/reference/entities.html#quest">Quest</a> (<a href="/recipes/quest-steps.html">recipe</a>)</td>
+</tr>
+<tr>
+<td>A cooldown, a flag, a tag such as "is an enemy"</td>
+<td>A hidden Resource (<code>reveal: 999999</code>)</td>
+</tr>
+<tr>
+<td>A hotbar ability</td>
+<td>A <a href="/reference/entities.html#skill">Skill</a> running an <a href="/reference/entities.html#action">Action</a></td>
+</tr>
+<tr>
+<td>Regeneration, damage over time</td>
+<td>A <a href="/reference/entities.html#timer">Timer</a></td>
+</tr>
+<tr>
+<td>Death, level-up, "when X changes"</td>
+<td>A <a href="/reference/entities.html#trigger">Trigger</a> on that Resource</td>
+</tr>
+<tr>
+<td>Monster AI</td>
+<td>A <a href="/reference/entities.html#strategy">Strategy</a> of Behaviors</td>
+</tr>
+<tr>
+<td>A wall, tree, chest or building</td>
+<td>An <a href="/reference/entities.html#actor">Actor</a> with <code>targetable: false</code>, never a tile</td>
+</tr>
+<tr>
+<td>A shop, a conversation</td>
+<td>A <a href="/reference/entities.html#menu">Menu</a> and <a href="/reference/entities.html#dialog">Dialogs</a> on an NPC</td>
+</tr>
+</tbody>
+</table>
+<p>Two engine rules shape this model:</p>
+<ul>
+<li><strong>Every actor holds every Resource</strong>, each at its <code>default</code>. A wolf has a gold count and a quest step too. Per-actor values such as "this is an enemy" are set when the actor spawns, with a <a href="/recipes/spawn-hook.html">spawn hook</a>.</li>
+<li><strong>Area effects reach everyone in range</strong>, the caster and allies included. Tag actors with Resources and filter with an <code>if</code> (<a href="/recipes/tags-and-area-filters.html">recipe</a>).</li>
+</ul>
+<h2>Folders</h2>
+<p>Split by <strong>area</strong>, then by <strong>topic</strong>, one topic per file. A layout that scales:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">MyCampaign</span><span class="o">/</span>
+<span class="w">  </span><span class="n">main</span><span class="o">.</span><span class="n">yaml</span><span class="w">                 </span><span class="n">the</span><span class="w"> </span><span class="n">Main</span><span class="w"> </span><span class="n">entity</span><span class="p">,</span><span class="w"> </span><span class="n">nothing</span><span class="w"> </span><span class="k">else</span>
+<span class="w">  </span><span class="n">content</span><span class="o">/</span>
+<span class="w">    </span><span class="n">core</span><span class="o">/</span><span class="w">                   </span><span class="n">systems</span><span class="w"> </span><span class="n">every</span><span class="w"> </span><span class="n">area</span><span class="w"> </span><span class="n">uses</span>
+<span class="w">      </span><span class="n">stats</span><span class="o">.</span><span class="n">yaml</span><span class="w">            </span><span class="n">health</span><span class="p">,</span><span class="w"> </span><span class="n">mana</span><span class="p">,</span><span class="w"> </span><span class="n">XP</span><span class="p">,</span><span class="w"> </span><span class="n">level</span><span class="p">,</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Measures</span>
+<span class="w">      </span><span class="n">combat</span><span class="o">.</span><span class="n">yaml</span><span class="w">           </span><span class="n">damage</span><span class="p">,</span><span class="w"> </span><span class="n">death</span><span class="p">,</span><span class="w"> </span><span class="n">respawn</span>
+<span class="w">      </span><span class="n">items</span><span class="o">.</span><span class="n">yaml</span><span class="w">            </span><span class="n">the</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="n">Resources</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">their</span><span class="w"> </span><span class="n">menus</span>
+<span class="w">      </span><span class="n">quests</span><span class="o">.</span><span class="n">yaml</span>
+<span class="w">    </span><span class="n">town</span><span class="o">/</span>
+<span class="w">      </span><span class="n">npcs</span><span class="o">.</span><span class="n">yaml</span><span class="w">             </span><span class="n">town</span><span class="w"> </span><span class="n">actors</span><span class="p">,</span><span class="w"> </span><span class="n">their</span><span class="w"> </span><span class="n">dialogs</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">menus</span>
+<span class="w">      </span><span class="n">map</span><span class="o">.</span><span class="n">yaml</span><span class="w">              </span><span class="n">the</span><span class="w"> </span><span class="n">Map</span><span class="p">,</span><span class="w"> </span><span class="n">TileMap</span><span class="p">,</span><span class="w"> </span><span class="n">Layers</span><span class="p">,</span><span class="w"> </span><span class="n">Deployments</span><span class="p">,</span><span class="w"> </span><span class="n">Vectors</span>
+<span class="w">    </span><span class="n">forest</span><span class="o">/</span>
+<span class="w">      </span><span class="n">mobs</span><span class="o">.</span><span class="n">yaml</span>
+<span class="w">      </span><span class="n">map</span><span class="o">.</span><span class="n">yaml</span>
+<span class="w">    </span><span class="n">generated</span><span class="o">/</span><span class="w">              </span><span class="n">files</span><span class="w"> </span><span class="n">written</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">own</span><span class="w"> </span><span class="n">tools</span><span class="p">:</span><span class="w"> </span><span class="n">never</span><span class="w"> </span><span class="n">edit</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">hand</span>
+<span class="w">  </span><span class="n">maps</span><span class="o">/</span>
+<span class="w">    </span><span class="n">town</span><span class="o">/</span><span class="n">ground</span><span class="w">             </span><span class="n">layer</span><span class="w"> </span><span class="n">grids</span><span class="w"> </span><span class="p">(</span><span class="n">no</span><span class="w"> </span><span class="n">extension</span><span class="p">)</span>
+<span class="w">    </span><span class="n">forest</span><span class="o">/</span><span class="n">ground</span>
+<span class="w">  </span><span class="n">assets</span><span class="o">/</span>
+<span class="w">    </span><span class="n">sprites</span><span class="o">/</span><span class="w">  </span><span class="n">tiles</span><span class="o">/</span><span class="w">  </span><span class="n">icons</span><span class="o">/</span><span class="w">  </span><span class="n">sounds</span><span class="o">/</span>
+<span class="w">  </span><span class="n">plugins</span><span class="o">/</span>
+<span class="w">    </span><span class="n">actors</span><span class="o">/</span><span class="n">goblin</span><span class="o">.</span><span class="n">zip</span><span class="w">       </span><span class="n">reusable</span><span class="w"> </span><span class="n">packs</span><span class="p">:</span><span class="w"> </span><span class="n">sprite</span><span class="p">,</span><span class="w"> </span><span class="n">animations</span><span class="p">,</span><span class="w"> </span><span class="n">sounds</span>
+<span class="w">  </span><span class="n">tools</span><span class="o">/</span><span class="w">                    </span><span class="n">your</span><span class="w"> </span><span class="n">generators</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">checks</span><span class="w"> </span><span class="p">(</span><span class="ow">not</span><span class="w"> </span><span class="n">needed</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">zip</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><strong>Keep systems in <code>core/</code>.</strong> An area's files use the core Resources and Actions; they never redefine them.</li>
+<li><strong>Keep an area's map, deployments and NPCs together</strong>, so moving or removing an area touches one folder.</li>
+<li><strong>Leave out of the zip</strong> what the engine doesn't read: tools, notes, design documents, source art.</li>
+</ul>
+<h2>Key names</h2>
+<p>Keys share <strong>one namespace</strong> across the whole campaign and every plugin. A clash skips an entity and fails validation. Pick a scheme on day one:</p>
+<div class="codehilite"><pre><span></span><code><span class="p">&lt;</span><span class="nx">area</span><span class="p">&gt;</span><span class="nx">_</span><span class="p">&lt;</span><span class="nx">subject</span><span class="p">&gt;</span><span class="nx">_</span><span class="p">&lt;</span><span class="k">type</span><span class="p">&gt;</span>
+<span class="nx">town_smith_actor</span>
+<span class="nx">core_health_resource</span>
+<span class="nx">forest_wolf_bite_action</span>
+<span class="nx">item_iron_sword_resource</span>
+</code></pre></div>
+
+<ul>
+<li>The <strong>type goes last</strong>, so any key tells you what it is: <code>_actor</code>, <code>_resource</code>, <code>_action</code>, <code>_condition</code>, <code>_dialog</code>.</li>
+<li>The <strong>area goes first</strong>, so all of an area's keys sort together and a search finds them.</li>
+<li>Use lowercase snake case. Keep keys stable once saves exist: a save file stores Resource keys, so renaming one loses that value in players' saves.</li>
+</ul>
+<h2>Generate repetitive content</h2>
+<p>Fifty items, each with a Resource, an equipped Resource, a menu, Equip / Unequip / Drop actions and conditions, is thousands of lines of near-identical YAML. Write it once as a table and generate the rest:</p>
+<ul>
+<li>Keep the table (<code>items.json</code>, a spreadsheet export) as the source of truth.</li>
+<li>A small script writes <code>content/generated/items.yaml</code> from it.</li>
+<li>Never edit the generated file; change the table or the script and run it again.</li>
+<li>Run every generator from one build script, before you pack the zip.</li>
+</ul>
+<p>The same works for map deployments, skill ranks, loot tables and talent trees. The engine doesn't care how a file was made, and validation checks generated files like any other.</p>
+<h2>Shared patterns</h2>
+<p>Build each system once, as a small pattern, then reuse it. The <a href="/recipes/">recipes</a> hold tested versions of the common ones:</p>
+<ul>
+<li>Death and respawn: <a href="/recipes/respawn-on-death.html">respawn on death</a>, <a href="/recipes/respawning-monsters.html">respawning monsters</a></li>
+<li>Levels: <a href="/recipes/xp-and-levels.html">XP and levels</a>, <a href="/recipes/talent-trees.html">talent trees</a></li>
+<li>Combat: <a href="/recipes/skill-cooldowns.html">skill cooldowns</a>, <a href="/recipes/threat-and-taunt.html">threat and taunt</a>, <a href="/recipes/mob-ai-strategy.html">mob AI</a></li>
+<li>Items and money: <a href="/recipes/items-as-resources.html">items as resources</a>, <a href="/recipes/loot-drop-and-pickup.html">loot</a>, <a href="/recipes/vendor-with-gold-check.html">vendors</a></li>
+<li>Quests: <a href="/recipes/quest-steps.html">quest steps</a>, <a href="/recipes/quest-log.html">quest log</a></li>
+</ul>
+<p>When you need a variation, copy the recipe into <code>core/</code> under your own key names and change it there.</p>
+<h2>Hide what players shouldn't see</h2>
+<p>A Resource shows in the player's bag once its value reaches <code>reveal</code>. Give every internal Resource (cooldowns, flags, tags, quest steps) <code>reveal: 999999</code> so the bag shows only real items. Give every Resource explicit <code>min</code> and <code>max</code>: an empty <code>max</code> holds the value at 0.</p>
+<h2>Check it at every step</h2>
+<p>Make these one command, and run it after every change:</p>
+<ol>
+<li>Run your generators.</li>
+<li>Pack the zip.</li>
+<li><code>isometry --headless --validate=MyCampaign.zip</code>: must exit 0.</li>
+<li>Your own lint: rules the engine can't know, such as "every item has an icon" or "every area effect has a tag filter".</li>
+<li>A scripted run with <a href="/manual/guides/test-with-ui-scripts.html">UI scripts</a> for the paths players take.</li>
+</ol>
+<p>See <a href="/manual/guides/testing-your-campaign.html">Testing your campaign</a>. A campaign that validates can still be unplayable; only running it shows that.</p>
+<h2>Working with an AI assistant</h2>
+<p>An assistant writes good Isometry data when it has the rules, not guesses. Point it at:</p>
+<ul>
+<li><a href="/reference/llm-cheat-sheet.html">The LLM cheat sheet</a>: the rules on one page.</li>
+<li><code>isometry --dump-schemas</code>: every entity, field and action, machine-readable, from the engine you run.</li>
+<li>Your own conventions: a short file at the top of your campaign naming your folders, key scheme, generators and check command.</li>
+</ul>
+<p>Have it validate after every change and fix what validation reports, rather than trusting what it wrote.</p>
+<h2>See also</h2>
+<ul>
+<li><a href="/manual/core-concepts/asset-specifications.html">Asset specifications</a></li>
+<li><a href="/manual/core-concepts/campaign-structure.html">Campaign structure</a></li>
+<li><a href="/recipes/">Recipes</a></li>
+<li><a href="/manual/guides/shipping-and-launchers.html">Shipping your campaign</a></li>
+</ul>
+    </main>
+
+    <footer class="site-footer">
+        <div class="bar">
+            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
+            <span class="links">
+                <a href="/updates/">Updates</a>
+                <a href="/about/">About</a>
+                <span class="lic">Dark Mode Games &mdash; CC BY-NC 4.0</span>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>

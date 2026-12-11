@@ -92,7 +92,7 @@
 <span class="w">    </span><span class="nt">loop</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 
-<p>The <code>source</code> path is relative to the root of the campaign archive. Use <strong><code>.mp3</code></strong> files. <code>.ogg</code> and <code>.wav</code> pass validation but are not reliable at runtime, so convert them to MP3 first. With <code>loop</code> set to <code>true</code>, the track restarts the moment it ends, which is what you want for background music.</p>
+<p>The <code>source</code> path is relative to the root of the campaign archive. Use <strong><code>.mp3</code></strong> or <strong><code>.ogg</code></strong> (Ogg Vorbis) files. <code>.wav</code> passes validation but is not reliable at runtime, so convert it to MP3 or Ogg first. With <code>loop</code> set to <code>true</code>, the track restarts the moment it ends, which is what you want for background music.</p>
 <p>To attach it, list <code>bgMusic</code> in the map's <code>audio</code> array, as shown above.</p>
 <h3>Control pitch with scale</h3>
 <p>The <code>scale</code> field is a <a href="/manual/getting-started/glossary.html#terms">dice expression</a>. The engine rolls it, divides the result by <code>100.0</code>, and applies that number as the audio player's pitch scale.</p>
@@ -167,7 +167,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.480 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

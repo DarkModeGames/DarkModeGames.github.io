@@ -123,11 +123,11 @@
 <h3>Asset errors (phase 3)</h3>
 <p><strong><code>Asset 'path' not found in campaign archive</code></strong> — A field that names a file points at a path the <code>.zip</code> does not contain. Asset checks run only when a <code>.zip</code> is loaded, so this never fires on a raw directory load.</p>
 <p><strong><code>Asset 'path' has invalid extension '.x', expected one of: ...</code></strong> — The file exists but has the wrong type for that field.</p>
-<p>Path matching is suffix-based: an archive entry counts as a match when its path ends with the asset path (after stripping a leading slash). So a small difference in the leading directory is forgiven, but the filename and trailing folders must match. The accepted extensions are:</p>
+<p>Paths are matched exactly, under the campaign's top folder (a leading <code>/</code> is ignored), so every folder and the file name must match. The accepted extensions are:</p>
 <ul>
-<li>Texture and icon fields (<code>Sprite.texture</code>, <code>Resource.icon</code>, <code>Measure.icon</code>, <code>Skill.icon</code>, <code>Waypoint.icon</code>, <code>Floor.texture</code>, <code>TileSet.texture</code>, <code>Parallax.texture</code>): <code>png</code>, <code>jpg</code>, <code>jpeg</code>.</li>
+<li>Texture fields (<code>Sprite.texture</code>, <code>Floor.texture</code>, <code>TileSet.texture</code>, <code>Parallax.texture</code>) and every icon field (<code>Resource.icon</code>, <code>Measure.icon</code>, <code>Skill.icon</code>, <code>Waypoint.icon</code>, <code>Group.icon</code>, <code>Tree.icon</code>, <code>Talent.icon</code>, <code>Actor.icon</code>, <code>Quest.icon</code>, <code>Slot.icon</code>, <code>Stat.icon</code>): <code>png</code>, <code>jpg</code>, <code>jpeg</code>.</li>
 <li><code>Sound.source</code>: <code>mp3</code>, <code>wav</code>, <code>ogg</code>.</li>
-<li><code>Layer.source</code>: <code>tmj</code>.</li>
+<li><code>Layer.source</code>: no extension (the usual form, not checked), or <code>tmj</code>. The path must start with <code>/</code>.</li>
 </ul>
 <h3>Dice errors (phase 4)</h3>
 <p><strong><code>Invalid dice expression 'E' - invalid character 'c' at position N</code></strong> — A dice field contains a character outside the allowed set <code>0123456789()*%/+-dD&lt;&gt;</code>. The fields checked are <code>Measure.expression</code>, <code>Sound.scale</code>, <code>Timer.total</code>, and <code>Timer.interval</code>. See <a href="/manual/core-concepts/dice-expressions.html">Dice expressions</a> for valid notation.</p>
@@ -198,7 +198,7 @@
 <p>If the behavior still does not fire, check that its goal Conditions can actually be true. An unsatisfiable goal means the behavior never runs. See <a href="/manual/guides/add-npc-ai.html">Add NPC AI</a> for the full pattern.</p>
 <h2>Asset paths and templating</h2>
 <p>Two smaller traps round out the list.</p>
-<p><strong>Wrong asset path.</strong> When a campaign loads from a <code>.zip</code> but an icon or texture does not show, the path field probably does not match an archive entry. Because matching is suffix-based, the failure is usually a wrong filename or trailing folder rather than a wrong leading directory. Check the exact path against the files inside the <code>.zip</code>.</p>
+<p><strong>Wrong asset path.</strong> When a campaign loads from a <code>.zip</code> but an icon or texture does not show, the path field probably does not match an archive entry. Paths are matched exactly under the campaign's top folder, so check every folder and the file name against the files inside the <code>.zip</code> (<code>unzip -l</code>).</p>
 <p><strong>Broken dialog text.</strong> <a href="/manual/getting-started/glossary.html">Dialog</a> text shows live actor values with template placeholders. Use <code>{{@resource}}</code> for the target actor and <code>{{$resource}}</code> for the caller. Use these tokens only inside a Dialog entity's <code>text</code> field.</p>
 <div class="codehilite"><pre><span></span><code><span class="x">HP: </span><span class="cp">{{</span><span class="err">@</span><span class="nv">health</span><span class="cp">}}</span><span class="x"> / Your luck: </span><span class="cp">{{</span><span class="err">$</span><span class="nv">luck</span><span class="cp">}}</span>
 </code></pre></div>
@@ -226,7 +226,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.480 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

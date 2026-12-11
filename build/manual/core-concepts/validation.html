@@ -163,15 +163,16 @@
 <p>Note: This check confirms only that <code>parameters</code> is non-empty when the function requires parameters. It does not yet verify that each specific parameter name is present, so a wrong parameter name still passes Phase 2. As an example, <code>set_destination_self</code> requires a <code>destination</code> parameter, a KeyRef to a <a href="/reference/entities.html#vector">Vector</a>.</p>
 </blockquote>
 <p>For the full list of functions and their parameters, see <a href="/manual/guides/define-actions.html">Define actions</a>.</p>
+<p><a id="phase-3-asset-checks"></a></p>
 <h2>Phase 3: asset checks</h2>
 <p>The asset phase runs only when the campaign is loaded from a <code>.zip</code> archive. It confirms that every file an entity points to actually exists inside the archive and has an allowed extension.</p>
 <p>These fields are checked, and the allowed extensions:</p>
 <ul>
-<li>Image (<code>png</code>, <code>jpg</code>, <code>jpeg</code>): <code>Sprite.texture</code>, <code>Resource.icon</code>, <code>Measure.icon</code>, <code>Skill.icon</code>, <code>Waypoint.icon</code>, <code>Floor.texture</code>, <code>TileSet.texture</code>, <code>Parallax.texture</code>.</li>
-<li>Sound (<code>mp3</code>, <code>wav</code>, <code>ogg</code>): <code>Sound.source</code>. Use <code>mp3</code>; the other two pass validation but are unreliable at runtime.</li>
+<li>Image (<code>png</code>, <code>jpg</code>, <code>jpeg</code>): <code>Sprite.texture</code>, <code>Floor.texture</code>, <code>TileSet.texture</code>, <code>Parallax.texture</code>, and every icon field: <code>Resource.icon</code>, <code>Measure.icon</code>, <code>Skill.icon</code>, <code>Waypoint.icon</code>, <code>Group.icon</code>, <code>Tree.icon</code>, <code>Talent.icon</code>, <code>Actor.icon</code>, <code>Quest.icon</code>, <code>Slot.icon</code>, <code>Stat.icon</code>.</li>
+<li>Sound (<code>mp3</code>, <code>wav</code>, <code>ogg</code>): <code>Sound.source</code>. Use <code>mp3</code> or <code>ogg</code> (Ogg Vorbis); <code>wav</code> passes validation but is unreliable at runtime.</li>
 <li>Layer grids: <code>Layer.source</code>. A grid file has <strong>no extension</strong> (for example <code>/maps/town/ground</code>), and extensionless files are not extension-checked.</li>
 </ul>
-<p>Path matching is forgiving: a leading <code>/</code> is stripped, then a match succeeds if any file in the archive ends with the path you gave. So <code>/assets/icons/sun.png</code> matches a file stored at that path inside the archive.</p>
+<p>Paths are matched exactly, at the place the engine will load the file from: the campaign's top folder, then the path you gave, with a leading <code>/</code> ignored. So <code>/assets/icons/sun.png</code> and <code>assets/icons/sun.png</code> both name <code>&lt;campaign&gt;/assets/icons/sun.png</code>. Sizes and formats for every kind of asset are on <a href="/manual/core-concepts/asset-specifications.html">Asset specifications</a>.</p>
 <p>A missing file reports:</p>
 <div class="codehilite"><pre><span></span><code><span class="o">[</span><span class="n">ASSET_NOT_FOUND</span><span class="o">]</span><span class="w"> </span><span class="n">Sprite</span><span class="p">.</span><span class="n">heroSprite</span><span class="p">.</span><span class="nl">texture</span><span class="p">:</span><span class="w"> </span><span class="n">Asset</span><span class="w"> </span><span class="o">/</span><span class="n">assets</span><span class="o">/</span><span class="n">heroSprite</span><span class="p">.</span><span class="n">png</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="k">found</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">campaign</span><span class="w"> </span><span class="n">archive</span>
 </code></pre></div>
@@ -207,7 +208,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.480 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

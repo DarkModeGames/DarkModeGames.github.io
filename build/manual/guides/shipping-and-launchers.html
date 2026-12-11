@@ -73,7 +73,18 @@ such as <code>--fullscreen</code> don't count: <code>isometry --fullscreen</code
 </code></pre></div>
 
 <p>The engine looks for a <code>campaigns</code> folder next to itself, so the form lists your campaign straight away. Run
-<code>isometry --print-paths</code> to see every folder it checks.</p>
+<code>isometry --print-paths</code> to see every folder it checks. It uses the first of these that exists:</p>
+<ol>
+<li>The folder given with <code>--dir</code>.</li>
+<li><code>campaigns/</code> next to the engine (next to the <code>.app</code> on macOS, not inside it).</li>
+<li><code>maps/target/</code> next to the engine.</li>
+<li><code>campaigns/</code> in the engine's data folder.</li>
+</ol>
+<p>Every <code>.zip</code> in that folder is listed, except plugin archives ending in <code>.merged.zip</code>.</p>
+<p><strong>macOS: clear the download quarantine.</strong> A downloaded <code>.app</code> that still has the quarantine mark runs from a
+temporary copy (Gatekeeper's "translocation"), so the <code>campaigns</code> folder beside it is not found and the log warns
+about it. Tell players to run <code>xattr -dr com.apple.quarantine Isometry.app</code> once, or move the app with Finder first.
+A launcher can avoid the problem by passing an absolute <code>--dir</code>.</p>
 <h2>Building your own launcher</h2>
 <p>A launcher is any program that runs the engine with flags. Build one when you want your own look, a news panel, a
 server list, or a download step. The engine doesn't care what the launcher is written in.</p>
@@ -87,6 +98,8 @@ server list, or a download step. The engine doesn't care what the launcher is wr
    <code>--resolution</code>, <code>--interface_scale</code> and <code>--fullscreen</code> set up the window. The <a href="/reference/cli.html">CLI reference</a>
    lists every flag.
 4. <strong>Keep the secret out of logs and saved settings.</strong> Pass it on the command line; don't store it.</p>
+<p><strong>Values with <code>=</code> in them</strong> are fine in the <code>--key=value</code> form: only the first <code>=</code> splits, so <code>--secret=a=b</code> reads
+as <code>a=b</code> (since 1.524). A value that starts with <code>--</code> must use that form; <code>--secret --x</code> reads as an empty secret.</p>
 <h3>Running a server from a launcher</h3>
 <p>Start the server with a fresh admin secret (<code>--admin-secret=&lt;random&gt;</code>, kept in memory only). Then talk to it on the
 admin port (game port + 1, this computer only):</p>
@@ -107,7 +120,7 @@ force it, kill only the process ID your launcher started.</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.480 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

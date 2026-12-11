@@ -260,7 +260,7 @@
 
 <p><a id="change_strategy"></a></p>
 <h2>change_strategy</h2>
-<p>Interrupts current strategy and switches caller to new AI strategy.</p>
+<p>Switches the caller to another AI strategy, starting at its first behavior. The caller stops where it stands but keeps its target, so a boss changing phase stays on the player it is fighting.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">change_strategy</span>
@@ -472,7 +472,7 @@
 
 <p><a id="interrupt_self"></a></p>
 <h2>interrupt_self</h2>
-<p>Immediately stops all in-progress animations/actions on the caller and snaps it to idle.</p>
+<p>Immediately stops all in-progress animations/actions on the caller and snaps it to idle. It also ends the caller's AI for good: its Strategy stops and does not come back (Triggers and Timers keep running). Use it when a mob dies.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interrupt_self</span>
@@ -481,7 +481,7 @@
 
 <p><a id="interrupt_target"></a></p>
 <h2>interrupt_target</h2>
-<p>Immediately stops all in-progress animations/actions on the target and snaps it to idle.</p>
+<p>Immediately stops all in-progress animations/actions on the target and snaps it to idle. It also ends the target's AI for good: its Strategy stops and does not come back (Triggers and Timers keep running). Use it when a mob dies.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">interrupt_target</span>
@@ -989,7 +989,7 @@
 
 <p><a id="set_speed_self"></a></p>
 <h2>set_speed_self</h2>
-<p>Permanently sets caller's movement speed.</p>
+<p>Permanently sets caller's movement speed. During a temp speed, the new speed applies once the temp speeds end.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set_speed_self</span>
@@ -1003,7 +1003,7 @@
 
 <p><a id="set_speed_target"></a></p>
 <h2>set_speed_target</h2>
-<p>Permanently sets target's movement speed.</p>
+<p>Permanently sets target's movement speed. During a temp speed, the new speed applies once the temp speeds end.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set_speed_target</span>
@@ -1434,7 +1434,7 @@
 
 <p><a id="temp_speed_self"></a></p>
 <h2>temp_speed_self</h2>
-<p>Temporarily changes caller's speed, then restores original speed after duration.</p>
+<p>Temporarily changes caller's speed for duration seconds. While temp speeds overlap, the most recent one applies; when all have ended, the speed is back to its base.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temp_speed_self</span>
@@ -1452,7 +1452,7 @@
 
 <p><a id="temp_speed_target"></a></p>
 <h2>temp_speed_target</h2>
-<p>Temporarily changes target's speed, then restores original speed after duration.</p>
+<p>Temporarily changes target's speed for duration seconds. While temp speeds overlap, the most recent one applies; when all have ended, the speed is back to its base.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Action</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleAction</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">do</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temp_speed_target</span>
@@ -1515,7 +1515,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.480 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

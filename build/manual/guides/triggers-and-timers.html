@@ -98,9 +98,9 @@
 <p>A <strong>Timer</strong> runs an action over and over on an interval. Unlike a trigger, it does not watch anything; it acts on a clock.</p>
 <p>You use a timer for effects that should repeat on their own: health regeneration, a recurring scan, ongoing damage over time.</p>
 <h3>Define a timer</h3>
-<p>A Timer entity has three fields, all optional:</p>
+<p>A Timer entity has three fields. <code>interval</code> is required; the other two are optional:</p>
 <ul>
-<li><code>interval</code> is a <a href="/manual/core-concepts/dice-expressions.html">dice expression</a> giving the number of seconds between runs. It is rolled again before every run, so the gap can vary.</li>
+<li><code>interval</code> is a <a href="/manual/core-concepts/dice-expressions.html">dice expression</a> giving the number of seconds between runs. It is rolled again after every run, and that roll is the wait before the next one, so the gap can vary. The shortest gap is 0.05 seconds: an interval that rolls 0 runs that often.</li>
 <li><code>total</code> is a dice expression giving the number of <em>times</em> to run before the timer stops. It is rolled once when the timer starts.</li>
 <li><code>action</code> is a KeyRef to the <a href="/manual/guides/define-actions.html">Action</a> to run each time.</li>
 </ul>
@@ -178,7 +178,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.480 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

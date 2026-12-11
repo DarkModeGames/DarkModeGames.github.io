@@ -172,7 +172,7 @@
 
 <p>This is why <code>scale</code> uses dice expressions rather than a decimal pitch: the integer-only engine has no <code>0.5</code>, so you write <code>50</code> and the engine divides for you. See <a href="/manual/guides/audio-and-backgrounds.html">Audio and backgrounds</a> for more on sounds.</p>
 <h3>Timer total and interval</h3>
-<p>A <code>Timer</code> runs an <a href="/manual/guides/define-actions.html">action</a> on a schedule. Its <code>interval</code> is the seconds between runs and its <code>total</code> is the overall duration; both accept dice expressions, so a timer's timing can vary each time it starts. A <code>regenTimer</code> that fires its action every <code>1d12</code> seconds:</p>
+<p>A <code>Timer</code> runs an <a href="/manual/guides/define-actions.html">action</a> on a schedule. Its <code>interval</code> is the seconds between runs and its <code>total</code> is how many times it runs (a count, not seconds); both accept dice expressions, so a timer's timing can vary each time it starts. A <code>regenTimer</code> that fires its action every <code>1d12</code> seconds:</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Timer</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">regenTimer</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">total</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;0&#39;</span>
@@ -214,7 +214,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.480 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

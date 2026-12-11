@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Specifications &middot; Isometry</title>
+    <meta name="description" content="Isometry: a data-driven isometric RPG framework. Build a multiplayer game by writing JSON or YAML, not code.">
+    <meta name="author" content="Dark Mode Games">
+    <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+    
+    <link rel="stylesheet" href="/css/custom.css">
+    
+    <link rel="stylesheet" href="/css/default.css">
+    
+</head>
+<body>
+    <header class="site-header">
+        <div class="bar">
+            <a class="brand" href="/"><img class="brand-logo" src="/assets/img/logo.svg" alt="" width="30" height="30">Isometry</a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">&#9776;</label>
+            <nav class="site-nav">
+                
+                <a href="/">Home</a>
+                
+                <a href="/platform/">Download</a>
+                
+                <a href="/guide/">Player Guide</a>
+                
+                <a href="/manual/">Manual</a>
+                
+                <a href="/reference/">Reference</a>
+                
+                <a href="/recipes/">Recipes</a>
+                
+                <a href="/updates/">Updates</a>
+                
+                <a href="/about/">About</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="content">
+        <h1>Asset Specifications</h1>
+<p>Every image, sound and grid file a campaign uses, with the sizes and formats the engine expects. Use this page when you draw or export art. The guides linked from each section show the files in use.</p>
+<h2>Quick table</h2>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Field</th>
+<th>Formats</th>
+<th>Size and layout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tile atlas</td>
+<td><code>TileSet.texture</code></td>
+<td>PNG, JPEG</td>
+<td>A grid of <strong>32 × 32</strong> cells, read left to right, then top to bottom</td>
+</tr>
+<tr>
+<td>Actor sprite sheet</td>
+<td><code>Sprite.texture</code></td>
+<td>PNG, JPEG</td>
+<td>A grid of equal frames; the frame size is the Sprite's <code>size</code> Vector</td>
+</tr>
+<tr>
+<td>Particle sheet</td>
+<td><code>Particle.texture</code></td>
+<td>PNG, JPEG</td>
+<td>A grid of equal frames; the frame size is the Particle's <code>size</code> Vector</td>
+</tr>
+<tr>
+<td>Overlay sheet</td>
+<td><code>Overlay.texture</code></td>
+<td>PNG, JPEG</td>
+<td>A grid of equal frames, stretched over the whole screen (or tiled, with <code>tile: true</code>)</td>
+</tr>
+<tr>
+<td>Floor picture</td>
+<td><code>Floor.texture</code></td>
+<td>PNG, JPEG</td>
+<td>Any size, drawn under the tiles at a Vector</td>
+</tr>
+<tr>
+<td>Parallax background</td>
+<td><code>Parallax.texture</code></td>
+<td>PNG, JPEG</td>
+<td>Any size; repeats to fill the view, so make its edges meet</td>
+</tr>
+<tr>
+<td>Icon</td>
+<td><code>icon</code> on Resource, Measure, Skill, Waypoint, Group, Tree, Talent, Actor, Quest, Slot, Stat</td>
+<td>PNG, JPEG</td>
+<td>Square. Shown at about <strong>28 × 28</strong> at interface scale 1; draw it at <strong>32 × 32</strong> or <strong>64 × 64</strong></td>
+</tr>
+<tr>
+<td>Sound</td>
+<td><code>Sound.source</code></td>
+<td><strong>MP3</strong>, <strong>Ogg Vorbis</strong></td>
+<td>44,100 Hz. <code>.wav</code> passes validation but does not play reliably</td>
+</tr>
+<tr>
+<td>Layer grid</td>
+<td><code>Layer.source</code></td>
+<td>Plain text, <strong>no extension needed</strong></td>
+<td>One character per cell; the path <strong>starts with <code>/</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>Use <strong>PNG with transparency</strong> for anything that sits on the map: tiles, sprites, particles, icons. JPEG has no transparency, so it suits only full-frame pictures such as a parallax sky or a floor. The engine reads the file's bytes to tell PNG from JPEG, so the file name's extension only has to pass validation.</p>
+<p>All paths are relative to the campaign's top folder: <code>assets/hero.png</code> is read from <code>&lt;campaign&gt;/assets/hero.png</code> in the archive. Validation checks that each file exists at exactly that path, and that its extension is allowed for the field (see <a href="/manual/core-concepts/validation.html#phase-3-asset-checks">Validation</a>).</p>
+<p><a id="tiles"></a></p>
+<h2>Tiles: how a 32 × 32 picture becomes a cell</h2>
+<p>The map is a grid of <strong>diamond cells, 32 px wide and 16 px tall</strong> on screen. A tile's picture is a <strong>32 × 32</strong> cell of the TileSet's atlas. The engine draws that picture <strong>centred on its cell, as a small cube</strong>:</p>
+<div class="codehilite"><pre><span></span><code>   x: 0        16        32
+ y 0  .  .  .  /\  .  .  .      top half (y 0-16): the ROOF,
+      .  .  /        \  .  .    a 32 x 16 diamond.
+ y 8  .  &lt;      NW | NE   &gt;     This is the ground people walk on.
+      .  |  \        /  |  .
+ y 16 .  |  W   \/    E |  .    bottom half (y 8-32): the SIDES
+      .  |      |       |  .    W / SW on the left, E / SE on the right,
+ y 24 .   \ SW  |  SE  /   .    16 px tall: the cube&#39;s walls.
+      .      \  |   /      .
+ y 32 .  .  .  \/  .  .  .
+</code></pre></div>
+
+<ul>
+<li><strong>The roof is the top half.</strong> The diamond with corners at (16, 0), (32, 8), (16, 16) and (0, 8) is the cube's top. It is made of the two faces <code>northwest</code> and <code>northeast</code>.</li>
+<li><strong>The sides are below it.</strong> <code>west</code>, <code>southwest</code>, <code>southeast</code> and <code>east</code> hang 16 px under the roof's edges.</li>
+<li>A <a href="/reference/entities.html#face">Face</a> entity names which of these six faces are walkable (<code>navigation</code>), walls (<code>obstacle</code>) or a hard edge (<code>boundary</code>). Ordinary walkable ground is <code>northeast: true</code> and <code>northwest: true</code> in <code>navigation</code>.</li>
+</ul>
+<p><strong>Flat ground:</strong> paint only the roof diamond and leave the rest of the 32 × 32 cell transparent. Anything painted below the diamond draws over the cell beneath it on screen. That is right for a raised block or a ledge, and wrong for a floor.</p>
+<p><strong>Raised blocks and cliffs:</strong> paint the roof and the side faces. Mark the faces that should stop walkers as <code>obstacle</code>.</p>
+<p><strong>Tall things don't go in tiles.</strong> A cell's picture is only 32 px tall. Draw walls, trees, doors and buildings as their own actors so they sort in front of and behind walkers (see <a href="/recipes/tall-art-props.html">Tall art as props</a>). Put an invisible <code>ghost</code> obstacle tile under each one if it should block movement.</p>
+<p><strong>Larger ground art:</strong> a 64 × 32 diamond covers a 2 × 2 block of cells. Cut it into four 32 × 32 tiles, each holding its own quarter of the diamond in its top half, and place the four symbols together in the grid.</p>
+<h3>The atlas</h3>
+<ul>
+<li>The atlas is a grid of 32 × 32 cells with no gaps. <code>TileSet.columns</code> is the image width ÷ 32.</li>
+<li><code>Tile.index</code> counts cells left to right, then top to bottom, from 0.</li>
+<li>One map uses one TileSet. Several maps may share one.</li>
+<li><code>Tile.symbol</code> is a single character. <strong>Symbols are matched across the whole campaign</strong>, so no two tiles in any TileSet may share one. Spaces, tabs and newlines are never symbols.</li>
+</ul>
+<p><a id="layer-grids"></a></p>
+<h2>Layer grids</h2>
+<p>A layer is a text file with one character per cell. Each character is matched to a tile's <code>symbol</code>; a space leaves the cell empty.</p>
+<ul>
+<li><strong>No extension is needed</strong>, and grids are usually stored without one (<code>/maps/town/ground</code>). Validation skips the extension check for a file without one.</li>
+<li><strong><code>Layer.source</code> must start with <code>/</code>.</strong> The engine joins it to the campaign name as it is.</li>
+<li>The line number in the file is the cell's <code>x</code>, and the character's place on the line is its <code>y</code>, counted downward. <a href="/manual/guides/build-a-map.html#how-grid-characters-become-tile-positions">Build a map</a> shows how cells map to world pixels.</li>
+<li>A map may stack several layers (ground, then a ghost layer of obstacles).</li>
+</ul>
+<p><a id="sprites"></a></p>
+<h2>Actor sprite sheets</h2>
+<ul>
+<li><strong>One sheet, equal frames.</strong> The engine cuts the sheet into frames of the Sprite's <code>size</code> (a Vector) and numbers them left to right, then top to bottom, from 0. A 512 px wide sheet of 64 px frames has 8 frames per row.</li>
+<li><strong>Eight directions.</strong> Give every Animation frames for all of <code>N</code>, <code>NE</code>, <code>E</code>, <code>SE</code>, <code>S</code>, <code>SW</code>, <code>W</code> and <code>NW</code>. If your art has fewer directions, reuse frames: list the same frames for <code>NE</code> and <code>E</code>.</li>
+<li><strong>Speed.</strong> Animations play at 5 frames a second × the Animation's <code>rate</code>.</li>
+<li><strong>Seat the feet with an Inset.</strong> The Sprite's <code>margin</code> is an <a href="/reference/entities.html#inset">Inset</a> of empty pixels around the art on each edge. <code>bottom</code> is the gap under the feet, so the feet stand on the ground; all four edges also set the clickable area. Without one, the art is taken to fill the whole frame.</li>
+<li><strong>Size.</strong> Characters are commonly drawn in 64 × 64 frames, about two cells wide. Any frame size works.</li>
+<li><strong>Clips the engine looks for.</strong> The AnimationSet names the <code>idle</code>, walking and running clips. An action's <code>animation</code> must name a clip of that actor's own set, or the actor plays idle instead.</li>
+</ul>
+<p>See <a href="/manual/guides/visuals-sprites-animations.html">Visuals: sprites and animations</a>.</p>
+<p><a id="icons"></a></p>
+<h2>Icons</h2>
+<ul>
+<li>Square PNG with a transparent background.</li>
+<li>Draw at 32 × 32 or 64 × 64. The interface shows icons at about 28 × 28, scaled up with the interface scale, so 64 × 64 stays sharp on large screens.</li>
+<li>An icon that is missing or can't be read shows a "?" placeholder instead of failing the load.</li>
+<li>A Resource with a <code>color</code> draws a border of that colour around its icon, so leave a pixel or two of margin.</li>
+</ul>
+<p><a id="sounds"></a></p>
+<h2>Sounds</h2>
+<ul>
+<li><strong>MP3 or Ogg Vorbis, at 44,100 Hz.</strong> Other sample rates play at the wrong pitch.</li>
+<li><code>.wav</code> passes validation but does not play reliably. Convert it first, for example <code>ffmpeg -i in.wav -ar 44100 out.mp3</code>.</li>
+<li>Mono is fine for effects. Sounds placed in the world fade out over the Sound's <code>reach</code> (2,000 px by default).</li>
+<li>Map music and ambience loop with <code>loop: true</code>. Trim silence at the ends, or you'll hear a gap at each loop.</li>
+</ul>
+<p>See <a href="/manual/guides/audio-and-backgrounds.html">Audio and backgrounds</a>.</p>
+<h2>Backgrounds, floors and effects</h2>
+<ul>
+<li><strong>Parallax:</strong> a picture behind the whole map that scrolls slower than the world. It repeats in both directions, so make it seamless.</li>
+<li><strong>Floor:</strong> one picture drawn under the tiles at a Vector, for painted ground that doesn't fit the tile grid.</li>
+<li><strong>Overlay:</strong> a full-screen animated sheet (rain, fog) between the world and the interface, stretched to the screen or tiled.</li>
+<li><strong>Particle:</strong> a small animated sheet attached to one actor (a glow, sparks). It uses the same frame layout as a sprite.</li>
+</ul>
+<p>See <a href="/recipes/backgrounds-and-floors.html">Backgrounds and floors</a> and <a href="/manual/guides/effects-overlays-particles.html">Screen effects and particles</a>.</p>
+<h2>Licences and credits</h2>
+<p>Record where every asset came from and its licence in your campaign. The <a href="/recipes/campaign-credits.html">campaign credits recipe</a> shows them in game.</p>
+<h2>See also</h2>
+<ul>
+<li><a href="/manual/core-concepts/campaign-structure.html">Campaign structure</a></li>
+<li><a href="/manual/core-concepts/campaign-architecture.html">Campaign architecture</a></li>
+<li><a href="/manual/guides/build-a-map.html">Build a map</a></li>
+<li><a href="/reference/entities.html">Entity reference</a></li>
+</ul>
+    </main>
+
+    <footer class="site-footer">
+        <div class="bar">
+            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
+            <span class="links">
+                <a href="/updates/">Updates</a>
+                <a href="/about/">About</a>
+                <span class="lic">Dark Mode Games &mdash; CC BY-NC 4.0</span>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>

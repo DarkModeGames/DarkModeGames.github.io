@@ -63,7 +63,7 @@
 <span class="w">    </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Array[Parameter]</span>
 <span class="w">    </span><span class="c1"># KeyRef to anther action. To be run if the `if` condition succeeds after the `do` action function is complete.</span>
 <span class="w">    </span><span class="nt">then</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Action</span>
-<span class="w">    </span><span class="c1"># Seconds, as a float. On a skill&#39;s start action, how long the caster is locked. On a `wait` action, how long before its `then` runs. Elsewhere unused.</span>
+<span class="w">    </span><span class="c1"># Seconds, as a float. On a skill&#39;s start action, how long the caster is locked (0, the default, locks nothing). On a `wait` action, how long before its `then` runs. Elsewhere unused.</span>
 <span class="w">    </span><span class="nt">time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span><span class="w">  </span><span class="c1"># Float</span>
 </code></pre></div>
 
@@ -90,9 +90,9 @@
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># String</span>
 <span class="w">    </span><span class="c1"># Action triggered when this actor enters a map.</span>
 <span class="w">    </span><span class="nt">on_map_entered</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Action</span>
-<span class="w">    </span><span class="c1"># Action triggered when this actor exits a map.</span>
+<span class="w">    </span><span class="c1"># Action triggered when this actor leaves a map: a change_map_* moves it, or its player leaves the game. Caller and target are the actor.</span>
 <span class="w">    </span><span class="nt">on_map_exited</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Action</span>
-<span class="w">    </span><span class="c1"># Action triggered on the player&#39;s first login (login_count == 1).</span>
+<span class="w">    </span><span class="c1"># Action triggered on the player&#39;s first login (login_count == 1), on the body that login spawns; not again on a respawn, change of form or map move.</span>
 <span class="w">    </span><span class="nt">on_start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Action</span>
 <span class="w">    </span><span class="c1"># Action triggered when another actor touches this actor.</span>
 <span class="w">    </span><span class="nt">on_touch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Action</span>
@@ -536,9 +536,11 @@
 <span class="w">    </span><span class="nt">bar</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Boolean</span>
 <span class="w">    </span><span class="c1"># The bar&#39;s colour, a hex code or colour name (optional; default a neutral grey-blue).</span>
 <span class="w">    </span><span class="nt">bar_color</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># String</span>
+<span class="w">    </span><span class="c1"># The item&#39;s colour, a hex code or colour name (optional), e.g. to show its quality. Its tile gets a border in this colour, and its name is shown in it: tooltips, the resources menu, the menu it opens and the character page.</span>
+<span class="w">    </span><span class="nt">color</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># String</span>
 <span class="w">    </span><span class="c1"># If true, changes to this resource float up as numbers over the actor (combat text) for its own player, the player who caused the change, and players targeting or focusing the actor. Default false.</span>
 <span class="w">    </span><span class="nt">combat_text</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Boolean</span>
-<span class="w">    </span><span class="c1"># Default starting value.</span>
+<span class="w">    </span><span class="c1"># Default starting value: 0 or more (resource values are never negative).</span>
 <span class="w">    </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Integer</span>
 <span class="w">    </span><span class="c1"># Description text displayed in UI.</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># String</span>
@@ -831,14 +833,14 @@
 
 <p><a id="timer"></a></p>
 <h2>Timer</h2>
-<p>Timer Entity Executes an action at intervals or after a total duration.</p>
+<p>Timer Entity Runs an action every interval, for ever or for a set number of times.</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Timer</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">exampleTimer</span><span class="p">:</span>
 <span class="w">    </span><span class="c1"># Action entity to execute at intervals or completion.</span>
 <span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Action</span>
-<span class="w">    </span><span class="c1"># Interval between action executions in seconds (dice expression).</span>
+<span class="w">    </span><span class="c1"># Seconds between runs (dice expression, required). It is rolled again after each run and that gap is used for the next one. Shortest gap 0.05 s: an interval that rolls 0 ticks that often.</span>
 <span class="w">    </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Dice</span>
-<span class="w">    </span><span class="c1"># Total duration in seconds (dice expression, e.g., &quot;60&quot; or &quot;2d6&quot;).</span>
+<span class="w">    </span><span class="c1"># How many times the action runs before the Timer stops: a count of ticks, not seconds (dice expression, rolled once when the Timer starts). 0 or empty runs for ever.</span>
 <span class="w">    </span><span class="nt">total</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">  </span><span class="c1"># Dice</span>
 </code></pre></div>
 
@@ -903,7 +905,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.480 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

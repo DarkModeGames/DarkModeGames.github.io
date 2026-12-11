@@ -137,7 +137,7 @@ them (see <a href="/manual/guides/shipping-and-launchers.html">Shipping your cam
 </tr>
 <tr>
 <td><code>--interface_scale</code></td>
-<td>number 0.5-3.0</td>
+<td>number 0.6-3.0</td>
 <td>saved option</td>
 <td>Scales the menus and HUD; 1.0 is normal size.</td>
 </tr>
@@ -328,8 +328,9 @@ too, fullscreen wins.</p>
 
 <h3><code>--interface_scale=FACTOR</code></h3>
 <p>Scales the menus and HUD so they read well on different monitors. <code>1.0</code> is normal size;
-values above enlarge the interface and values below shrink it. The factor is clamped to
-the range <code>0.5</code>–<code>3.0</code>. The isometric world is not affected — only the interface.</p>
+values above enlarge the interface and values below shrink it. The factor is rounded to
+the nearest of the options menu's steps, <code>0.6</code> to <code>3.0</code> in steps of <code>0.2</code> (so <code>1.25</code> becomes <code>1.2</code>).
+The isometric world is not affected — only the interface.</p>
 <div class="codehilite"><pre><span></span><code>--interface_scale<span class="o">=</span><span class="m">1</span>.5
 </code></pre></div>
 
@@ -374,7 +375,7 @@ client on someone else's server. Every check prints <code>UI-SCRIPT PASS|FAIL &l
 </tr>
 <tr>
 <td><code>press &lt;action&gt;</code> / <code>hold &lt;action&gt; &lt;seconds&gt;</code></td>
-<td>A bound action (Keybinds name, e.g. <code>toggle_quests_view</code>, <code>action_3</code>), as bound now.</td>
+<td>A bound action (Keybinds name, e.g. <code>toggle_quests_view</code>, <code>action_3</code>), as bound now. A misspelt or unbound action fails the line.</td>
 </tr>
 <tr>
 <td><code>key &lt;key&gt;</code></td>
@@ -406,7 +407,7 @@ client on someone else's server. Every check prints <code>UI-SCRIPT PASS|FAIL &l
 </tr>
 <tr>
 <td><code>expect_visible &lt;Name&gt;</code> / <code>expect_hidden &lt;Name&gt;</code></td>
-<td>A node by name is (not) visible.</td>
+<td>A node by name is (not) visible. <code>expect_hidden</code> fails when no node has that name.</td>
 </tr>
 <tr>
 <td><code>expect_text "&lt;text&gt;"</code> / <code>expect_no_text "&lt;text&gt;"</code></td>
@@ -503,7 +504,7 @@ client on someone else's server. Every check prints <code>UI-SCRIPT PASS|FAIL &l
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.480 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

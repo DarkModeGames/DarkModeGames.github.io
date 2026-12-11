@@ -145,11 +145,12 @@
 <h2>Assets</h2>
 <p>Asset files travel in the archive alongside your data files and are loaded on demand by the entities that reference them. The loader recognizes these extensions:</p>
 <ul>
-<li><code>.png</code>, <code>.jpg</code>, <code>.jpeg</code> — loaded as image textures.</li>
-<li><code>.mp3</code> — loaded as audio. <strong>Use MP3 for all sound.</strong></li>
-<li><code>.wav</code> and <code>.ogg</code> pass validation but are not reliable at runtime; convert them to MP3.</li>
-<li><code>.txt</code> — loaded as text, used for layer tile grids and similar data.</li>
+<li><code>.png</code>, <code>.jpg</code>, <code>.jpeg</code> — loaded as image textures. Use PNG for anything with transparency.</li>
+<li><code>.mp3</code>, <code>.ogg</code> (Ogg Vorbis) — loaded as audio.</li>
+<li><code>.wav</code> passes validation but is not reliable at runtime; convert it to MP3 or Ogg Vorbis.</li>
+<li>Layer tile grids are plain text, usually stored with no extension (<code>.txt</code> works too).</li>
 </ul>
+<p>Sizes, frame layouts and the tile drawing rules are on <a href="/manual/core-concepts/asset-specifications.html">Asset specifications</a>.</p>
 <p>Reference an asset by its path relative to the campaign prefix, for example <code>assets/hero.png</code>. The engine prepends the prefix when it reads the file.</p>
 <p><a id="plugins"></a></p>
 <h2>Plugins</h2>
@@ -195,7 +196,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.480 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>
