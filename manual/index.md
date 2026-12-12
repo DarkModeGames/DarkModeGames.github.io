@@ -25,7 +25,7 @@ Then take what you need from the [recipes](/recipes/).
 - [Entities and KeyRefs](/manual/core-concepts/entities-and-keyrefs.html)
 - [Campaign structure](/manual/core-concepts/campaign-structure.html)
 - [Validation](/manual/core-concepts/validation.html)
-- [Dice expressions](/manual/core-concepts/dice-expressions.html)
+- [Dice expressions](/manual/core-concepts/dice-expressions.html): Isometry's own dice notation (`+` before `-`, whole numbers, never below zero)
 - [Asset specifications](/manual/core-concepts/asset-specifications.html): image sizes, tile drawing, sprite sheets, icons, sounds
 - [Campaign architecture](/manual/core-concepts/campaign-architecture.html): organising a large campaign
 
@@ -44,9 +44,18 @@ Then take what you need from the [recipes](/recipes/).
 - [Audio and backgrounds](/manual/guides/audio-and-backgrounds.html)
 - [Screen effects and particles](/manual/guides/effects-overlays-particles.html)
 - [Menus, dialogs, and waypoints](/manual/guides/menus-dialogs-waypoints.html)
-- [Testing your campaign](/manual/guides/testing-your-campaign.html)
 - [Shipping your campaign and launchers](/manual/guides/shipping-and-launchers.html)
-- [Test your campaign with UI scripts](/manual/guides/test-with-ui-scripts.html)
+
+## Testing
+
+Check your campaign at every step: validation catches broken data in seconds, and scripted runs show whether it
+plays.
+
+- [Testing your campaign](/manual/guides/testing-your-campaign.html): the full workflow, from `--validate` to a
+  two-player run, with a checklist
+- [Test with UI scripts](/manual/guides/test-with-ui-scripts.html): drive the game with key presses, clicks and
+  checks that pass or fail
+- [A test loop](/manual/guides/testing-your-campaign.html#a-test-loop): one command that runs every check
 
 ## Multiplayer
 

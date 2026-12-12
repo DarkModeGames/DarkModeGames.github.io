@@ -8,6 +8,27 @@ A dice expression lets a value vary at runtime. Instead of writing a flat `10`, 
 
 Dice expressions appear in a handful of fields (listed [below](#which-fields-accept-dice-expressions)) and in many action parameters, such as damage amounts and radii. They can also read live values from actors with `$key` and `@key`. Knowing which fields are dice fields, and which characters they accept, keeps your campaign from failing [validation](/manual/core-concepts/validation.html).
 
+<a id="at-a-glance"></a>
+## Isometry dice at a glance
+
+Isometry's notation looks like tabletop dice, but it has its own rules. The ones that catch people out:
+
+| Rule | Example | Result |
+|---|---|---|
+| **`+` is worked out before `-`** | `10-2+3` | `5`, read as `10-(2+3)`. Put subtractions last: `10+3-2` |
+| **Whole numbers only:** no decimal point | `1d4*0.5` | invalid; scale up instead (`50` for 50 %) |
+| **Never below zero:** subtraction and the result stop at `0` | `3-5` | `0` |
+| **Division rounds toward zero** | `10/3` | `3` |
+| **Dividing by zero gives `0`** | `7/0` | `0` |
+| **Keep highest / lowest** with `>` and `<` | `4d6>3` | the best three of four dice |
+| **`$key` reads the caller, `@key` the target** | `$attackPowerMeasure+1d6` | the caller's attack power plus a die |
+| **A missing value reads `0`** | `$noSuchKey+1` | `1` |
+| **No spaces, no functions:** only `0-9 ( ) * / % + - d D < >` and `$`/`@` references | `max(1, $x)` | invalid |
+| **Every dice field is a string** in YAML | `max: '20'` | quote it |
+| **Rolled again each time it is read**, so a Measure of `1d20` changes every read | `luckMeasure: 1d20` | a new roll each time |
+
+The rest of this page explains each rule.
+
 ## Prerequisites
 
 Read these pages first:
@@ -93,6 +114,7 @@ That last rule matters for measures: a `Measure` with no `expression` field is v
 
 > Note: All `Measure` fields, including `expression`, are optional.
 
+<a id="which-fields-accept-dice-expressions"></a>
 ## Which fields accept dice expressions
 
 These entity fields are dice fields:

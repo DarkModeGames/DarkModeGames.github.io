@@ -87,7 +87,7 @@ real action, with only the setup faked, means the test breaks when the real chai
 
 ## 5. Drive the interface with a UI script
 
-For menus, keys and the HUD, `--ui-script` plays a list of key presses, clicks and checks against a real window and
+For menus, keys and the HUD, `--ui-script` plays a list of key presses, clicks and checks against the real interface (headless or in a window) and
 prints a `PASS` or `FAIL` line for each check. See
 [Test your campaign with UI scripts](/manual/guides/test-with-ui-scripts.html).
 
@@ -108,6 +108,70 @@ HOME=/tmp/client isometry --campaign=MyCampaign --dir=/path/to/campaigns \
 Then compare the two logs, and look at the client's frames: does the client see the same mobs, hear the same sounds,
 and keep its progress when it reconnects?
 
+<a id="test-character"></a>
+## 7. Make a test character
+
+To look at late-game content (rare gear, a high level, a quest half done) without playing up to it, make a save and
+edit it:
+
+1. Start a host in its own home folder with an admin port, as the player you want to create:
+
+   ```bash
+   HOME=/tmp/gear isometry --headless --campaign=MyCampaign --dir=/path/to/campaigns --network=host \
+     --port=5900 --username=gearcheck --secret=colours --admin-port=5901 --admin-secret=qa
+   ```
+
+2. Once it has loaded, save and stop it from a second terminal. `shutdown` saves every player first:
+
+   ```bash
+   HOME=/tmp/gear isometry --headless --control=shutdown --uri=127.0.0.1 --admin-port=5901 --admin-secret=qa
+   ```
+
+3. Open the save, `<home>/…/isometry/data/<number>.MyCampaign.json` (`isometry --print-paths` shows the folder). Its
+   `resources` object holds every Resource by key: set the values you want, such as `"swordResource": 1` or
+   `"levelResource": 10`.
+4. Start the host again with the same username and password, and the character has them. Check it kept them: shut it
+   down again and read the save.
+
+The file's number comes from the username and password, so the same save works in any home folder. Copy it into your
+own data folder to play it from the normal game. It is a new file, so your own saves are untouched.
+
+<a id="keep-runs-apart"></a>
+## Keep test runs apart, and clean up
+
+- **One home folder per run** (`HOME=/tmp/run1 isometry …`). Logs, saves, options and login records then stay out of
+  your own game and out of each other's way, and two runs can go at once.
+- **Use test usernames** (`qa`, `qa2`) and delete their saves between rounds, so each round starts fresh.
+- **Delete frame captures when you are done.** Movie Maker writes one PNG per frame; long captures fill a disk fast.
+- **Don't rebuild what someone is playing.** Replacing a running game's files can break it mid-session.
+
+<a id="a-test-loop"></a>
+## A test loop
+
+Put the checks in one script and run it after every change. Stop at the first failure:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+python3 tools/generate_all.py          # your generators, if you have any
+(cd src && zip -qr ../build/MyCampaign.zip MyCampaign)
+isometry --headless --validate="$PWD/build/MyCampaign.zip"
+python3 tools/lint.py                  # your own rules (see below)
+T=$(mktemp -d)
+HOME=$T isometry --headless --campaign=MyCampaign --dir="$PWD/build" --network=host \
+  --username=qa --secret=qa --ui-script=tests/smoke.txt
+rm -rf "$T"
+```
+
+**Write your own lint.** Validation checks what the engine knows; your campaign has rules of its own. A short script
+that reads your YAML can check them:
+
+- every Resource has `min` and `max`, and every internal one has `reveal: 999999`;
+- every area effect's action has an `if` that filters by tag;
+- every Trigger's action has an `if`;
+- every item has an icon, a description and a menu;
+- every key follows your naming scheme.
+
 ## A testing checklist
 
 - [ ] `--validate` passes on the zip.
@@ -117,6 +181,7 @@ and keep its progress when it reconnects?
 - [ ] New interface flows pass a UI script.
 - [ ] Anything a client does has been tried with a client connected.
 - [ ] Saves: log out and back in, and check the character kept what it should.
+- [ ] Late content has been seen on a [test character](#test-character).
 - [ ] Every place players should reach is walkable ground. The keys can't leave walkable ground, so a spot clicks can't reach is a spot the keys can't reach either.
 
 ## Related

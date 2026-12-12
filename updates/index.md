@@ -5,6 +5,16 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v1.525 — Dialog item colours
+
+- **Item names in dialog match the bag.** An item link in dialog text shows the item's quality colour, or plain text
+  for an item without one (it was always the theme's accent colour).
+- **Docs:** testing has its own section in the [manual](/manual/), with new parts on
+  [test characters](/manual/guides/testing-your-campaign.html#test-character) and a
+  [test loop](/manual/guides/testing-your-campaign.html#a-test-loop). The
+  [dice page](/manual/core-concepts/dice-expressions.html#at-a-glance) opens with how Isometry's notation differs
+  from tabletop dice.
+
 ## v1.524 — Item quality, JPEG images, new guides
 
 Campaigns, saves and servers from 1.522 work as before.
