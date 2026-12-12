@@ -88,8 +88,7 @@ Multiplying by an <code>..._equipped</code> flag (0 or 1) switches a bonus on an
 <ul>
 <li>A Measure shows on the owner's plate only if it has <code>private: true</code> <strong>and</strong> is listed in the actor's
   <code>measures:</code>.</li>
-<li>Dice work out <code>*</code> and <code>/</code> before <code>+</code>, and <code>+</code> before <code>-</code>. So <code>a-b+c</code> means <code>a-(b+c)</code>. Put subtractions last or
-  use parentheses.</li>
+<li>Dice work out <code>*</code>, <code>/</code> and <code>%</code> before <code>+</code> and <code>-</code>, each level left to right, as in ordinary arithmetic.</li>
 <li>A result is never below <code>0</code>, and is rounded to a whole number.</li>
 <li>Measures are read, never written. To change the stat, change the Resources behind it.</li>
 <li>See <a href="/recipes/items-as-resources.html">Items as resources</a> for the menus that set <code>..._equipped</code>.</li>
@@ -98,7 +97,7 @@ Multiplying by an <code>..._equipped</code> flag (0 or 1) switches a bonus on an
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.524 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

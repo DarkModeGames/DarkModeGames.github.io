@@ -47,6 +47,76 @@
 <h2>Introduction</h2>
 <p>A dice expression lets a value vary at runtime. Instead of writing a flat <code>10</code>, you write <code>1d20</code> and the engine rolls a twenty-sided die each time the value is read. This page covers where dice expressions are allowed, the exact set of characters they may contain, the operators the engine understands, and the integer-only rules that govern the result.</p>
 <p>Dice expressions appear in a handful of fields (listed <a href="#which-fields-accept-dice-expressions">below</a>) and in many action parameters, such as damage amounts and radii. They can also read live values from actors with <code>$key</code> and <code>@key</code>. Knowing which fields are dice fields, and which characters they accept, keeps your campaign from failing <a href="/manual/core-concepts/validation.html">validation</a>.</p>
+<p><a id="at-a-glance"></a></p>
+<h2>Isometry dice at a glance</h2>
+<p>Isometry's notation looks like tabletop dice, but it has its own rules. The ones that catch people out:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>*</code> <code>/</code> <code>%</code> before <code>+</code> <code>-</code>; each level left to right</strong>, as in ordinary arithmetic (since 1.526)</td>
+<td><code>10-2+3</code>, <code>8/2*2</code></td>
+<td><code>11</code>, <code>8</code></td>
+</tr>
+<tr>
+<td><strong>Whole numbers only:</strong> no decimal point</td>
+<td><code>1d4*0.5</code></td>
+<td>invalid; scale up instead (<code>50</code> for 50 %)</td>
+</tr>
+<tr>
+<td><strong>Never below zero:</strong> each subtraction and the result stop at <code>0</code></td>
+<td><code>3-5</code>, <code>3-5+10</code></td>
+<td><code>0</code>, <code>10</code> (not <code>8</code>)</td>
+</tr>
+<tr>
+<td><strong>Division rounds toward zero</strong></td>
+<td><code>10/3</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><strong>Dividing by zero gives <code>0</code></strong></td>
+<td><code>7/0</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><strong>Keep highest / lowest</strong> with <code>&gt;</code> and <code>&lt;</code></td>
+<td><code>4d6&gt;3</code></td>
+<td>the best three of four dice</td>
+</tr>
+<tr>
+<td><strong><code>$key</code> reads the caller, <code>@key</code> the target</strong></td>
+<td><code>$attackPowerMeasure+1d6</code></td>
+<td>the caller's attack power plus a die</td>
+</tr>
+<tr>
+<td><strong>A missing value reads <code>0</code></strong></td>
+<td><code>$noSuchKey+1</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><strong>No spaces, no functions:</strong> only <code>0-9 ( ) * / % + - d D &lt; &gt;</code> and <code>$</code>/<code>@</code> references</td>
+<td><code>max(1, $x)</code></td>
+<td>invalid</td>
+</tr>
+<tr>
+<td><strong>Every dice field is a string</strong> in YAML</td>
+<td><code>max: '20'</code></td>
+<td>quote it</td>
+</tr>
+<tr>
+<td><strong>Rolled again each time it is read</strong>, so a Measure of <code>1d20</code> changes every read</td>
+<td><code>luckMeasure: 1d20</code></td>
+<td>a new roll each time</td>
+</tr>
+</tbody>
+</table>
+<p>The rest of this page explains each rule.</p>
 <h2>Prerequisites</h2>
 <p>Read these pages first:</p>
 <ul>
@@ -83,14 +153,12 @@
 <li>Parentheses, innermost first.</li>
 <li>Filters (<code>&gt;</code> and <code>&lt;</code>).</li>
 <li>Dice pools (<code>NdM</code>).</li>
-<li>Multiplication (<code>*</code>).</li>
-<li>Division (<code>/</code>).</li>
-<li>Modulus (<code>%</code>).</li>
-<li>Addition (<code>+</code>).</li>
-<li>Subtraction (<code>-</code>).</li>
+<li>Multiplication, division and modulus (<code>*</code>, <code>/</code>, <code>%</code>), left to right.</li>
+<li>Addition and subtraction (<code>+</code>, <code>-</code>), left to right.</li>
 </ol>
+<p>So <code>10-2+3</code> is <code>11</code> and <code>8/2*2</code> is <code>8</code>, as in ordinary arithmetic.</p>
 <blockquote>
-<p>Warning: Because addition happens before subtraction, <code>10-2+3</code> means <code>10-(2+3)</code> = <code>5</code>, not <code>11</code>. Put subtractions last (<code>10+3-2</code>) or use parentheses (<code>(10-2)+3</code>).</p>
+<p>Note: Before version 1.526, each operator had its own step, in the order <code>*</code>, <code>/</code>, <code>%</code>, <code>+</code>, <code>-</code>. <code>10-2+3</code> was <code>10-(2+3)</code> = <code>5</code>, and <code>8/2*2</code> was <code>8/(2*2)</code> = <code>2</code>. An expression that keeps its subtractions last, or uses parentheses, gives the same result in both versions.</p>
 </blockquote>
 <p>Use parentheses to group a sub-expression and force it to resolve first. An <code>attackSound</code> that rolls a hundred-sided die inside parentheses, then adds <code>50</code>:</p>
 <div class="codehilite"><pre><span></span><code><span class="nt">Sound</span><span class="p">:</span>
@@ -115,6 +183,7 @@
 <blockquote>
 <p>Note: All <code>Measure</code> fields, including <code>expression</code>, are optional.</p>
 </blockquote>
+<p><a id="which-fields-accept-dice-expressions"></a></p>
 <h2>Which fields accept dice expressions</h2>
 <p>These entity fields are dice fields:</p>
 <table>
@@ -214,7 +283,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.524 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

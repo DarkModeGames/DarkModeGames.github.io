@@ -104,7 +104,8 @@
 <li><code>NdM</code> rolls N M-sided dice. <code>4d6&gt;3</code> keeps the highest 3, and <code>4d6&lt;3</code> the lowest 3.</li>
 <li><code>$key</code> reads the <strong>caller's</strong> Resource or Measure, and <code>@key</code> the <strong>target's</strong>. A missing value reads 0.</li>
 <li>Allowed characters: <code>0-9 ( ) * / % + - d D &lt; &gt;</code>, plus <code>$key</code> and <code>@key</code>. <strong>Integers only:</strong> no <code>.</code>.</li>
-<li>Order: parentheses, filters, dice, <code>*</code>, <code>/</code>, <code>%</code>, <code>+</code>, then <code>-</code>. <strong><code>+</code> runs before <code>-</code></strong>, so <code>10-2+3</code> is <code>5</code>. Put subtractions last.</li>
+<li>Order: parentheses, filters, dice, then <code>*</code> <code>/</code> <code>%</code> left to right, then <code>+</code> <code>-</code> left to right: <code>10-2+3</code> is <code>11</code> (since 1.526; before, <code>+</code> ran first and it was <code>5</code>).</li>
+<li>Each subtraction stops at <code>0</code> on its own, so <code>3-5+10</code> is <code>10</code>. Parenthesise where that matters.</li>
 <li>Division rounds toward zero. Subtraction and the result never go below 0.</li>
 </ul>
 <p>See <a href="/manual/core-concepts/dice-expressions.html">Dice expressions</a>.</p>
@@ -175,7 +176,7 @@
 <li>A Resource without <code>max</code>: its value is stuck at 0.</li>
 <li>A Trigger whose action changes its own Resource, with no <code>if</code> to stop it: it fires again and loops.</li>
 <li>Expecting <code>on_start</code> to run for monsters: use a spawn hook.</li>
-<li><code>a-b+c</code> read as <code>(a-b)+c</code>: it is <code>a-(b+c)</code>.</li>
+<li><code>$a-$b+$c</code> when <code>$b</code> can exceed <code>$a</code>: the subtraction stops at <code>0</code> first, so it reads <code>$c</code>, not <code>$a-$b+$c</code>.</li>
 <li>Walls drawn as tiles: they don't sort in front of actors. Make them Actors.</li>
 <li>A layer <code>source</code> without a leading <code>/</code>.</li>
 <li>Two tiles with the same <code>symbol</code> in different TileSets: symbols are matched campaign-wide.</li>
@@ -195,7 +196,7 @@
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.524 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

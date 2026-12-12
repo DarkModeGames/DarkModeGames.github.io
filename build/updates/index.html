@@ -48,6 +48,46 @@
 <p>Adding a release: copy the most recent <code>## vX.Y — date</code> block to the top and fill in
 grouped bullets in plain language.</p>
 </blockquote>
+<h2>v1.526 — Dice arithmetic, dialog item colours</h2>
+<ul>
+<li><strong>Dice follow ordinary arithmetic.</strong> <code>*</code>, <code>/</code> and <code>%</code> come first, then <code>+</code> and <code>-</code>, each worked left to right:
+  <code>10-2+3</code> is <code>11</code> and <code>8/2*2</code> is <code>8</code>. Before, every operator had its own step (<code>+</code> before <code>-</code>, <code>*</code> before <code>/</code>), so
+  <code>10-2+3</code> was <code>5</code>. An expression that kept its subtractions last, or used parentheses, gives the same result as
+  before. See <a href="/manual/core-concepts/dice-expressions.html#at-a-glance">dice expressions</a>.</li>
+<li><strong>Item names in dialog match the bag.</strong> An item link in dialog text shows the item's quality colour, or plain text
+  for an item without one (it was always the theme's accent colour).</li>
+<li><strong>Docs:</strong> testing has its own section in the <a href="/manual/">manual</a>, with new parts on
+  <a href="/manual/guides/testing-your-campaign.html#test-character">test characters</a> and a
+  <a href="/manual/guides/testing-your-campaign.html#a-test-loop">test loop</a>. The
+  <a href="/manual/core-concepts/dice-expressions.html#at-a-glance">dice page</a> opens with how Isometry's notation differs
+  from tabletop dice.</li>
+</ul>
+<h2>v1.524 — Item quality, JPEG images, new guides</h2>
+<p>Campaigns, saves and servers from 1.522 work as before.</p>
+<h3>For players</h3>
+<ul>
+<li><strong>Item quality colours.</strong> A campaign can colour an item: its tile gets a border in that colour, and its name shows
+  in it in tooltips, the bag, the item's menu and the Character page.</li>
+<li><strong>The launch form accepts any password,</strong> including one with <code>=</code> in it.</li>
+</ul>
+<h3>For campaign makers</h3>
+<ul>
+<li><strong>New: Resource <code>color</code></strong> (a hex code or colour name) for item quality. Items without one look as before. See
+  <a href="/recipes/items-as-resources.html">items as resources</a>.</li>
+<li><strong>Fixed: JPEG images load.</strong> <code>.jpg</code> and <code>.jpeg</code> always passed validation but showed as "?" (or not at all). Every
+  image field now reads PNG and JPEG.</li>
+<li><strong>Fixed:</strong> a flag value with <code>=</code> in it is kept whole: <code>--secret=a=b</code> reads as <code>a=b</code>, not <code>a</code>.</li>
+<li><strong>New guides:</strong> <a href="/manual/core-concepts/asset-specifications.html">Asset specifications</a> (image sizes, how a tile is
+  drawn, sprite sheets, icons, sounds), <a href="/manual/core-concepts/campaign-architecture.html">Campaign architecture</a>
+  (organising a large campaign), and an <a href="/reference/llm-cheat-sheet.html">LLM cheat sheet</a> with an
+  <a href="/assets/llms.txt"><code>llms.txt</code></a> index for AI assistants.</li>
+<li>The <a href="/reference/">reference index</a> lists all 44 entity types, and the asset-field lists name every icon field.</li>
+</ul>
+<h3>Isometry Editor</h3>
+<ul>
+<li><strong>Build Launcher is gone.</strong> The engine's built-in launch form replaces it: see
+  <a href="/manual/guides/shipping-and-launchers.html">shipping and launchers</a>.</li>
+</ul>
 <h2>v1.522 — Bug bash</h2>
 <p>A full sweep of the engine for bugs: over forty fixes. Campaigns, saves and servers from 1.480 work as before.</p>
 <h3>For players</h3>
@@ -528,7 +568,7 @@ documentation site.</p>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.522 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.524 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>
