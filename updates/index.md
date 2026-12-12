@@ -5,6 +5,16 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v1.530 — Character page details, tidier item borders
+
+Campaigns, saves and servers from 1.526 work as before.
+
+- **The Character page describes items at its foot,** like the Resources page: the chosen slot or item's name (in
+  its quality colour), description, and Equipped / Empty / how many you carry. Resting the mouse on a slot or item
+  chooses it, so mouse and gamepad share one selection. No more floating tooltip over the other slots, and none left
+  on screen after the page closes. See [a character page](/recipes/character-page.html).
+- **Item quality borders match the other borders:** as thin, with the same rounded corners.
+
 ## v1.526 — Dice arithmetic, dialog item colours
 
 - **Dice follow ordinary arithmetic.** `*`, `/` and `%` come first, then `+` and `-`, each worked left to right:

@@ -159,5 +159,7 @@ Actor:
 - Two ring slots can list the same rings; give each ring its own `_equipped` flag per slot if both can be worn.
 - With `paired: true`, list `worn` and `choices` in the same order (one flag per item, same position). Validation
   rejects a paired slot whose lists differ in length. The list of choices then marks the worn item with a gold
-  border, and its tooltip says "Equipped". Without `paired`, nothing in the list is marked.
-- Resting the mouse on a slot or on an item in its list shows that item's name and description.
+  border, and its description says "Equipped". Without `paired`, nothing in the list is marked.
+- The chosen slot or item (resting the mouse on one chooses it) is described at the foot of the page: its name, in
+  its `color` if it has one, its description, and "Equipped", "Empty" or how many you carry. That area is as tall as
+  the longest description, so keep item descriptions short.
