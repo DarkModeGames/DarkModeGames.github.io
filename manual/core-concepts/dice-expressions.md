@@ -15,9 +15,9 @@ Isometry's notation looks like tabletop dice, but it has its own rules. The ones
 
 | Rule | Example | Result |
 |---|---|---|
-| **`+` is worked out before `-`** | `10-2+3` | `5`, read as `10-(2+3)`. Put subtractions last: `10+3-2` |
+| **`*` `/` `%` before `+` `-`; each level left to right**, as in ordinary arithmetic (since 1.526) | `10-2+3`, `8/2*2` | `11`, `8` |
 | **Whole numbers only:** no decimal point | `1d4*0.5` | invalid; scale up instead (`50` for 50 %) |
-| **Never below zero:** subtraction and the result stop at `0` | `3-5` | `0` |
+| **Never below zero:** each subtraction and the result stop at `0` | `3-5`, `3-5+10` | `0`, `10` (not `8`) |
 | **Division rounds toward zero** | `10/3` | `3` |
 | **Dividing by zero gives `0`** | `7/0` | `0` |
 | **Keep highest / lowest** with `>` and `<` | `4d6>3` | the best three of four dice |
@@ -77,13 +77,12 @@ You can combine dice pools and numbers with arithmetic. The engine evaluates an 
 1. Parentheses, innermost first.
 2. Filters (`>` and `<`).
 3. Dice pools (`NdM`).
-4. Multiplication (`*`).
-5. Division (`/`).
-6. Modulus (`%`).
-7. Addition (`+`).
-8. Subtraction (`-`).
+4. Multiplication, division and modulus (`*`, `/`, `%`), left to right.
+5. Addition and subtraction (`+`, `-`), left to right.
 
-> Warning: Because addition happens before subtraction, `10-2+3` means `10-(2+3)` = `5`, not `11`. Put subtractions last (`10+3-2`) or use parentheses (`(10-2)+3`).
+So `10-2+3` is `11` and `8/2*2` is `8`, as in ordinary arithmetic.
+
+> Note: Before version 1.526, each operator had its own step, in the order `*`, `/`, `%`, `+`, `-`. `10-2+3` was `10-(2+3)` = `5`, and `8/2*2` was `8/(2*2)` = `2`. An expression that keeps its subtractions last, or uses parentheses, gives the same result in both versions.
 
 Use parentheses to group a sub-expression and force it to resolve first. An `attackSound` that rolls a hundred-sided die inside parentheses, then adds `50`:
 

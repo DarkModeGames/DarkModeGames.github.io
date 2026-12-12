@@ -50,8 +50,7 @@ Use it anywhere dice are allowed, for example a hit of `'1d6+$attackPowerMeasure
 
 - A Measure shows on the owner's plate only if it has `private: true` **and** is listed in the actor's
   `measures:`.
-- Dice work out `*` and `/` before `+`, and `+` before `-`. So `a-b+c` means `a-(b+c)`. Put subtractions last or
-  use parentheses.
+- Dice work out `*`, `/` and `%` before `+` and `-`, each level left to right, as in ordinary arithmetic.
 - A result is never below `0`, and is rounded to a whole number.
 - Measures are read, never written. To change the stat, change the Resources behind it.
 - See [Items as resources](/recipes/items-as-resources.html) for the menus that set `..._equipped`.

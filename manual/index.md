@@ -25,7 +25,7 @@ Then take what you need from the [recipes](/recipes/).
 - [Entities and KeyRefs](/manual/core-concepts/entities-and-keyrefs.html)
 - [Campaign structure](/manual/core-concepts/campaign-structure.html)
 - [Validation](/manual/core-concepts/validation.html)
-- [Dice expressions](/manual/core-concepts/dice-expressions.html): Isometry's own dice notation (`+` before `-`, whole numbers, never below zero)
+- [Dice expressions](/manual/core-concepts/dice-expressions.html): Isometry's own dice notation (whole numbers, never below zero, keep-highest filters)
 - [Asset specifications](/manual/core-concepts/asset-specifications.html): image sizes, tile drawing, sprite sheets, icons, sounds
 - [Campaign architecture](/manual/core-concepts/campaign-architecture.html): organising a large campaign
 

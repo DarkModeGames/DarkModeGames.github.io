@@ -167,8 +167,7 @@ menu.
   depletion starts half-grown.
 - `(1-$bogIronSwordResource)` is the "room for it" factor: with a `max` of `1` it hides the recipe once the player
   has one. Use `(max-$item)` for stackable items.
-- Dice read `a-b+c` as `a-(b+c)`. `($have+1-5)` is fine (`+` first, then `-`), but keep each factor in its own
-  parentheses.
+- Keep each factor in its own parentheses, so its subtraction stops at `0` on its own: `($have+1-5)*($gold+1-40)`.
 - Gear the player can craft should beat a same-tier drop a little, or nobody bothers gathering.
 - Roll a table for rarer finds: `1d100` into a resource, then give an uncommon material when it is above `70` (see
   [Loot drop and pickup](/recipes/loot-drop-and-pickup.html)).

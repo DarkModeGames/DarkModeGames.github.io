@@ -5,8 +5,12 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
-## v1.525 — Dialog item colours
+## v1.526 — Dice arithmetic, dialog item colours
 
+- **Dice follow ordinary arithmetic.** `*`, `/` and `%` come first, then `+` and `-`, each worked left to right:
+  `10-2+3` is `11` and `8/2*2` is `8`. Before, every operator had its own step (`+` before `-`, `*` before `/`), so
+  `10-2+3` was `5`. An expression that kept its subtractions last, or used parentheses, gives the same result as
+  before. See [dice expressions](/manual/core-concepts/dice-expressions.html#at-a-glance).
 - **Item names in dialog match the bag.** An item link in dialog text shows the item's quality colour, or plain text
   for an item without one (it was always the theme's accent colour).
 - **Docs:** testing has its own section in the [manual](/manual/), with new parts on

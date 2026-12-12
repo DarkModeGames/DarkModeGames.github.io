@@ -70,7 +70,8 @@ A [Condition](/reference/entities.html#condition) compares `left` and `right` (b
 - `NdM` rolls N M-sided dice. `4d6>3` keeps the highest 3, and `4d6<3` the lowest 3.
 - `$key` reads the **caller's** Resource or Measure, and `@key` the **target's**. A missing value reads 0.
 - Allowed characters: `0-9 ( ) * / % + - d D < >`, plus `$key` and `@key`. **Integers only:** no `.`.
-- Order: parentheses, filters, dice, `*`, `/`, `%`, `+`, then `-`. **`+` runs before `-`**, so `10-2+3` is `5`. Put subtractions last.
+- Order: parentheses, filters, dice, then `*` `/` `%` left to right, then `+` `-` left to right: `10-2+3` is `11` (since 1.526; before, `+` ran first and it was `5`).
+- Each subtraction stops at `0` on its own, so `3-5+10` is `10`. Parenthesise where that matters.
 - Division rounds toward zero. Subtraction and the result never go below 0.
 
 See [Dice expressions](/manual/core-concepts/dice-expressions.html).
@@ -108,7 +109,7 @@ Triggers, Timers and the Strategy belong to an Actor: list them in its `triggers
 2. A Resource without `max`: its value is stuck at 0.
 3. A Trigger whose action changes its own Resource, with no `if` to stop it: it fires again and loops.
 4. Expecting `on_start` to run for monsters: use a spawn hook.
-5. `a-b+c` read as `(a-b)+c`: it is `a-(b+c)`.
+5. `$a-$b+$c` when `$b` can exceed `$a`: the subtraction stops at `0` first, so it reads `$c`, not `$a-$b+$c`.
 6. Walls drawn as tiles: they don't sort in front of actors. Make them Actors.
 7. A layer `source` without a leading `/`.
 8. Two tiles with the same `symbol` in different TileSets: symbols are matched campaign-wide.
