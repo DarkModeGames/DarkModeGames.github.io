@@ -5,6 +5,15 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v1.535 — Fix: keys and stick right after a big map loads
+
+Campaigns, saves and servers from 1.534 work as before.
+
+- **Moving by keys or stick works from the moment you arrive.** For a second or two after a map with a lot of
+  walkable ground loaded, keys and stick could only walk you one way (toward the map's corner); other directions
+  stopped dead. The same cause as 1.534's fix: the engine now ignores the walkable-ground answers it gets before a
+  map's ground is ready, and never judges your steps against another map's ground.
+
 ## v1.534 — Fix: characters moved away just after a big map loads
 
 Campaigns, saves and servers from 1.533 work as before.
