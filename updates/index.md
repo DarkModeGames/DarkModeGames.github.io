@@ -5,6 +5,15 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v1.536 — Fix: a face button alone acting like the trigger combo
+
+Campaigns, saves and servers from 1.535 work as before.
+
+- **Fixed: pad buttons firing skills on their own.** After a quick, light squeeze of a trigger, the engine could go on
+  treating that trigger as held, so pressing Y alone fired the skill on LT+Y (and X, A and B their LT skills) until
+  the trigger was pressed again. A press that comes and goes within a single frame now counts once and is never left
+  held.
+
 ## v1.535 — Fix: keys and stick right after a big map loads
 
 Campaigns, saves and servers from 1.534 work as before.
