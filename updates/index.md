@@ -5,6 +5,31 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v1.534 — Fix: characters moved away just after a big map loads
+
+Campaigns, saves and servers from 1.530 work as before.
+
+- **Characters stay put while a big map loads.** In 1.533, for a moment after a map with a lot of walkable ground
+  loaded, the new rescue for stuck characters could move characters, players included, to the map's corner, and
+  from there onto another map. It now only puts a character back on its own map's walkable ground, and only once
+  the engine has that ground ready.
+
+## v1.533 — See through what hides you, no more stuck characters
+
+Campaigns, saves and servers from 1.530 work as before.
+
+- **Tall things can fade when they hide you.** Give an Actor or a Tile `see_through: true` and, while it stands in
+  front of your own character and hides it, it fades to half on your screen, then back once you step out from behind
+  it. Other players still see it solid. Use it on buildings, walls and trees; tiles fade on y-sorted layers. Nothing
+  changes for campaigns that don't set it. It works on props whose click area you keep small (so they never get in
+  the way of touches): what counts is the picture as drawn. See
+  [trees, walls and other tall art](/recipes/tall-art-props.html).
+- **Characters can't get stuck off the floor.** A walking character that ends up off the walkable ground (pushed,
+  spawned inside a wall, squeezed into a corner) is put back on the nearest walkable ground after about a second.
+  This applies to players and non-player characters alike; fliers are left alone.
+- **Docs:** the [entity reference](/reference/entities.html) is regenerated from the engine and now lists every field
+  added since November.
+
 ## v1.530 — Character page details, tidier item borders
 
 Campaigns, saves and servers from 1.526 work as before.

@@ -37,22 +37,34 @@ Actor Entity A controllable or AI-driven character in the game world.
 ```yaml
 Actor:
   exampleActor:
+    # Skill this actor repeats while auto-interacting with its target (its `start` action is one repeat: a sword swing, a heal, a harvest; tickets 268, 301).
+    auto_interact: null  # Skill
+    # Seconds between repeats. Default 2.0.
+    auto_interact_interval: 2.0  # Float
+    # How close the target must be for each repeat, in isometric pixels; farther away the actor walks in. 0 = bases touching.
+    auto_interact_range: 0  # Integer
+    # How fast it repeats, in percent (ticket 303): a dice expression read before each repeat ($ = this actor, @ = its target). The wait between repeats is auto_interact_interval x 100 / speed: '100' (the default) keeps it, '125' is a quarter faster, '50' twice as slow. E.g. '100+$haste' for haste. Floored at 10.
+    auto_interact_speed: '100'  # Dice
     # Size of actor's base circle in pixels. An actor with base 0 (the default) has no base collider, so area effects never hit it.
     base: null  # Integer
-    # The direction the actor aims, in degrees 0-359 (0 east, 90 down the screen). Set at run time: a player aims with the mouse, the arrow keys or the right stick; a mob aims at what it attacks. Read it with the `heading` measure.
-    heading: 0  # Integer
     # Dialog entity shown when a player interacts with this actor.
     dialog: null  # Dialog
     # If true, the actor starts flying: it ignores walls and the navmesh (moves straight to its destination) and is stopped only by boundary tiles. Toggle at runtime with the fly_*/land_* actions.
     flying: null  # Boolean
     # Group entity for faction/team membership and outline color.
     group: null  # Group
+    # The direction the actor aims, in degrees 0-359 (0 east, 90 down the screen). Set at run time: a player aims with the mouse, the arrow keys or the right stick; a mob aims at what it attacks. Read it with the `heading` measure.
+    heading: 0  # Integer
+    # Image shown for this actor on the HUD, e.g. its chip on the minion strip (ticket 273). Optional.
+    icon: null  # String
     # Measure entities associated with this actor.
     measures: null  # Array[Measure]
     # Menu entity for custom interaction options.
     menu: null  # Menu
     # Human-readable name displayed in UI.
     name: null  # String
+    # Action run when a player interacts with this actor (right-click, the Interact flag, Enter), with caller = the player and target = this actor, instead of walking up to open its dialog or menu (ticket 267). E.g. start_auto_interact on something the player should keep acting on (an enemy, a crop, a patient).
+    on_interact: null  # Action
     # Action triggered when this actor enters a map.
     on_map_entered: null  # Action
     # Action triggered when this actor leaves a map: a change_map_* moves it, or its player leaves the game. Caller and target are the actor.
@@ -67,22 +79,26 @@ Actor:
     perception: null  # Integer
     # Private resources visible only on own data plate.
     private: null  # Array[Resource]
-    # If true, the player whose minion this is (its master) may give it a name with the rename_target action, e.g. a hunter's pet. The owner remembers the name for this kind of actor, so it comes back named when summoned again.
-    renamable: false  # Boolean
-    # If true and this actor is a player's minion (its master), it sees for that player: the fog lifts around it on their screen and whatever it sees shows there, like a ward, a scout or a familiar. Its perception sets how far. Targeting still needs the player's own view.
-    vision: false  # Boolean
     # Public resources visible on target focus plate when other actors view this actor.
     public: null  # Array[Resource]
+    # Action this actor runs when another actor acts on it (ticket 302): after any action chain in which another actor's action acted on this one (a `_target` action or transfer_resource; an area effect counts for each actor it reaches), with caller = this actor and target = the actor who acted. Once per chain; what a reaction does never causes reactions. Filter with its `if` (e.g. fight back only at enemies: `@is_enemy == 1`). Players can turn their own off in the options ("React automatically").
+    reaction: null  # Action
+    # If true, the player whose minion this is (its master) may give it a name with the rename_target action, e.g. a hunter's pet. The owner remembers the name for this kind of actor, so it comes back named when summoned again.
+    renamable: false  # Boolean
     # Resource entities associated with this actor.
     resources: null  # Array[Resource]
     # How far away, in pixels, others can notice this actor: the radius across of its own ellipse (half that up and down). Another actor sees it when their sight ellipses overlap. 0 = never seen or drawn. Example: 10.
     salience: null  # Integer
-    # Every skill this body knows, any number (ticket 339). The first nine are its bar (keys 1-9) until the player places others there in the Skills menu; each body keeps its own bar. A skill whose `if` fails is shown greyed but can't be cast or placed.
+    # If true, when this actor stands in front of a player's own character and hides it, it fades to half on that player's screen, and back when it stops hiding them. For tall scenery such as buildings, walls and trees.
+    see_through: false  # Boolean
+    # The Character page: equipment slots and stat lines (ticket 282). Optional.
+    sheet: null  # Sheet
+    # Every skill this body knows, any number (ticket 339). The first nine are its bar (keys 1-9) until the player places others there in the Skills menu; each body keeps its own bar. A skill whose `if` fails is shown but locked.
     skills: null  # Array[Skill]
     # Optional Skin entity applying a color remap to this actor's sprite texture at render time. Lets many Actor entities share one Sprite/texture with different recolors. Omit for the sprite's unmodified colors.
     skin: null  # Skin
     # Movement speed multiplier. Defaults to 0: an actor without speed cannot move. 1.0 is normal walking pace, 2.0 twice as fast, 0.5 half.
-    speed: 0.0  # Float
+    speed: null  # Float
     # Reference to Sprite entity for visual representation.
     sprite: null  # Sprite
     # Strategy entity for AI behavior control.
@@ -91,26 +107,12 @@ Actor:
     targetable: true  # Boolean
     # Timer entities that execute actions at intervals or after duration.
     timers: null  # Array[Timer]
-    # Trigger entities that monitor resource changes and execute actions.
-    triggers: null  # Array[Trigger]
     # Talent trees this actor learns from in the Talents menu (ticket 264).
     trees: null  # Array[Tree]
-    # Action run when a player interacts with this actor (right-click, the Interact flag, Enter), with caller = the player and target = this actor, instead of walking up to open its dialog or menu (ticket 267). E.g. start_auto_interact on something the player should keep acting on (an enemy, a crop, a patient).
-    on_interact: null  # Action
-    # Action this actor runs when another actor acts on it (ticket 302): after any action chain in which another actor's action acted on this one (a `_target` action or transfer_resource; an area effect counts for each actor it reaches), with caller = this actor and target = the actor who acted. Once per chain; what a reaction does never causes reactions. Filter with its `if` (e.g. fight back only at enemies: `@is_enemy == 1`). Players can turn their own off in the options ("React automatically").
-    reaction: null  # Action
-    # Skill this actor repeats while auto-interacting with its target (its `start` action is one repeat: a sword swing, a heal, a harvest; tickets 268, 301).
-    auto_interact: null  # Skill
-    # How close the target must be for each repeat, in isometric pixels; farther away the actor walks in. 0 = bases touching.
-    auto_interact_range: 0  # Integer
-    # Seconds between repeats. Default 2.0.
-    auto_interact_interval: 2.0  # Float
-    # How fast it repeats, in percent (ticket 303): a dice expression read before each repeat ($ = this actor, @ = its target). The wait between repeats is auto_interact_interval x 100 / speed: '100' (the default) keeps it, '125' is a quarter faster, '50' twice as slow. E.g. '100+$haste' for haste. Floored at 10.
-    auto_interact_speed: '100'  # Dice
-    # Image shown for this actor on the HUD, e.g. its chip on the minion strip (ticket 273). Optional.
-    icon: null  # String
-    # The Character page: equipment slots and stat lines (ticket 282). Optional.
-    sheet: null  # Sheet
+    # Trigger entities that monitor resource changes and execute actions.
+    triggers: null  # Array[Trigger]
+    # If true and this actor is a player's minion (its master), it sees for that player: the fog lifts around it on their screen and whatever it sees shows there, like a ward, a scout or a familiar. Its perception sets how far. Targeting still needs the player's own view.
+    vision: false  # Boolean
 ```
 
 <a id="animation"></a>
@@ -163,7 +165,7 @@ AnimationSet:
     idle: null  # Animation
     # Human-readable animation set name.
     name: null  # String
-    # The stance played while standing still in a fight (engaged: it acted on, or was acted on by, another actor lately), in place of idle. Optional: without it, a fight stands in the idle clip as before.
+    # Ticket 361: the stance played while standing still in a fight (engaged: it acted on, or was acted on by, another actor lately), in place of idle. Optional: without it, a fight stands in the idle clip as before. Written `ready` in a campaign; held as `ready_` (Entity.KEY_ALIASES: Node already has a `ready` signal).
     ready: null  # Animation
     # Animation used for fast ground movement (running).
     run: null  # Animation
@@ -179,9 +181,9 @@ Behavior Entity A goal-action pair for AI decision making.
 ```yaml
 Behavior:
   exampleBehavior:
-    # Action entity to execute when goals are satisfied.
+    # The Action (by key) the behavior runs each AI tick while its goals are not all met. It must name an Action entity, not an action function. With no action the behavior waits until its goals hold.
     action: null  # Action
-    # Condition entities that must be met to activate this behavior.
+    # Condition entities this behavior works towards. While any of them fails, the behavior runs its action; once all hold, the Strategy moves on to its next behavior. With no goals the behavior is passed over.
     goals: null  # Array[Condition]
 ```
 
@@ -193,14 +195,14 @@ Condition Entity A boolean comparison used in action if/else logic.
 ```yaml
 Condition:
   exampleCondition:
+    # Other Conditions that must all hold too, for the same caller and target (ticket 281): one Condition can then test several things at once, e.g. a menu option shown only while a quest is done AND the next one isn't started.
+    all: null  # Array[Condition]
     # Left operand of comparison. Supports a plain number, a dice expression (e.g. "2d6+3"), or a $/@ resource reference.
     left: null  # String
-    # Comparison operator (==, !=, <, >, <=, >=). NOT NULL.
+    # Comparison operator: ==, !=, <, >, <= or >= (= and <> also work). NOT NULL. Any other operator fails validation.
     operator: ''  # String
     # Right operand of comparison. Supports a plain number, a dice expression (e.g. "2d6+3"), or a $/@ resource reference.
     right: null  # String
-    # Other Conditions that must all hold too, for the same caller and target (ticket 281): one Condition can then test several things at once, e.g. a menu option shown only while a quest is done AND the next one isn't started.
-    all: []  # Array[Condition]
 ```
 
 <a id="deployment"></a>
@@ -215,8 +217,8 @@ Deployment:
     actor: null  # Actor
     # Vector entity defining spawn position (x, y).
     location: null  # Vector
-    # Seconds after its actor leaves the world for good (despawns; a change of form doesn't count) before the deployment spawns again, fresh, at its location. It waits while a player stands within 400 isometric pixels of the spot. 0 (the default) means never.
-    respawn: 0  # Integer
+    # Seconds after its actor leaves the world for good (despawns; a change of form doesn't count) before the deployment spawns again, fresh, at its location. It waits while a player stands near the spot. 0 (the default) means never.
+    respawn: null  # Integer
 ```
 
 <a id="dialog"></a>
@@ -327,54 +329,54 @@ Main:
   exampleMain:
     # Player-controlled Actor entity. Optional — omit it and the player starts as a built-in null actor: invisible, immovable, infinite-reach, and all-seeing: every actor on its map is visible and targetable to it (salience 0 still hides an actor), however far away.
     actor: null  # Actor
-    # Starting Map entity where campaign begins.
-    map: ''  # Map
-    # Campaign notes or description. Default empty.
-    notes: ''  # String
+    # Ticket 351: Players can rearrange their skill bar in the Skills page. Default true.
+    allow_bar_changes: true  # Boolean
+    # Ticket 351: Players can open the chat. Default true.
+    allow_chat: true  # Boolean
+    # Ticket 351: rename_target may rename a player's renamable minion. Default true.
+    allow_minion_renaming: true  # Boolean
+    # Ticket 351: Players can reset a talent tree's points themselves (the Talents page's Reset). Default true.
+    allow_talent_changes: true  # Boolean
+    # Ticket 351: Floating damage and heal numbers (a Resource's combat_text) show at all; each player can still turn them off. Default true.
+    combat_text: true  # Boolean
     # The campaign's credits, as BBCode ([b], [i], [br], [color], [url] ...). Players read them from the System menu's Credits button. Default empty.
     credits: ''  # String
+    # Ticket 351: The "Mouse-over casting" option's value until a player changes it. Default true.
+    default_mouse_over_casting: true  # Boolean
+    # Ticket 351: The "React automatically" option's value until a player changes it. Default true.
+    default_react_automatically: true  # Boolean
+    # Ticket 351: Players start walking rather than running (the Walk / Run key still switches). Default false.
+    default_walk: false  # Boolean
+    # Ticket 338: seconds an actor stays engaged after its action acts on another actor, or another actor's action acts on it (moving, placing, acting on oneself and dialog or menu choices don't count). While engaged, the player can't change the skill bar. Default 9.
+    engaged_seconds: 9.0  # Float
+    # Ticket 351: The skill bar can't change while the player is engaged (engaged_seconds). Default true.
+    lock_bar_while_engaged: true  # Boolean
+    # Starting Map entity where campaign begins.
+    map: ''  # Map
+    # Ticket 351: The most players logged in at once (the host's own player counts); 0 is no limit. Default 0.
+    max_players: 0  # Integer
+    # Campaign notes or description. Default empty.
+    notes: ''  # String
     # Plugin resolution order (nested-zip basenames); earlier = higher priority. The campaign top-level always wins; unlisted plugins rank lowest. Default empty.
     plugins: []  # Array[String]
+    # Ticket 351: Multiplies every Deployment's respawn time; 0 means nothing respawns. Default 1.
+    respawn_scale: 1.0  # Float
+    # Ticket 351: The Character page is available. Default true.
+    show_character: true  # Boolean
+    # Ticket 351: The Map page is available from its key, HUD button and main menu. Using a waypoint still opens its travel list. Default true.
+    show_map: true  # Boolean
+    # Ticket 351: The Quests page is available. Default true.
+    show_quests: true  # Boolean
+    # Ticket 351: The Resources page is available. Default true.
+    show_resources: true  # Boolean
+    # Ticket 351: The Skills page is available. Default true.
+    show_skills: true  # Boolean
+    # Ticket 351: The Talents page (its key, HUD button and main-menu entry) is available. Default true.
+    show_talents: true  # Boolean
+    # Ticket 351: The Map page's waypoint list travels from wherever the player stands, not only at a waypoint. Default false.
+    travel_from_anywhere: false  # Boolean
     # Save-compatibility version. Bump when an entity change would invalidate older player saves; saves from a lower version are migrated, higher are discarded. Default 0.
     version: 0  # Integer
-    # Seconds an actor stays engaged after its action acts on another actor, or another actor's action acts on it (moving, placing, acting on oneself and dialog or menu choices don't count). While engaged the player can't change the skill bar: the Skills menu says "Not while engaged" (ticket 338). Default 9.
-    engaged_seconds: 9.0  # Float
-    # The Talents page is available (its key, HUD button and main-menu entry). Default true.
-    show_talents: true  # Boolean
-    # The Map page is available from its key, HUD button and main menu. Using a waypoint still opens its travel list. Default true.
-    show_map: true  # Boolean
-    # The Resources page is available. Default true.
-    show_resources: true  # Boolean
-    # The Character page is available. Default true.
-    show_character: true  # Boolean
-    # The Skills page is available. Default true.
-    show_skills: true  # Boolean
-    # The Quests page is available. Default true.
-    show_quests: true  # Boolean
-    # Players can open the chat. Default true.
-    allow_chat: true  # Boolean
-    # Players can rearrange their skill bar in the Skills page; false keeps every bar as the campaign builds it ("Your skills are fixed"). Default true.
-    allow_bar_changes: true  # Boolean
-    # The skill bar can't change while the player is engaged (engaged_seconds). Default true.
-    lock_bar_while_engaged: true  # Boolean
-    # Players can reset a talent tree themselves: the Talents page's Reset gives every point in it back (not while engaged). A talent's on_learn is not undone; gate what a talent grants on its rank. Default true.
-    allow_talent_changes: true  # Boolean
-    # The Map page's waypoint list travels from wherever the player stands, not only while standing at a found waypoint. Default false.
-    travel_from_anywhere: false  # Boolean
-    # rename_target may rename a player's renamable minion. Default true.
-    allow_minion_renaming: true  # Boolean
-    # Floating damage and heal numbers (a Resource's combat_text) show at all; each player can still turn them off in Options. Default true.
-    combat_text: true  # Boolean
-    # The "React automatically" option's value until a player changes it. Default true.
-    default_react_automatically: true  # Boolean
-    # The "Mouse-over casting" option's value until a player changes it. Default true.
-    default_mouse_over_casting: true  # Boolean
-    # Players start walking rather than running; the Walk / Run key still switches. Default false.
-    default_walk: false  # Boolean
-    # Multiplies every Deployment's respawn time; 0 means nothing respawns. Default 1.
-    respawn_scale: 1.0  # Float
-    # The most players logged in at once (the host's own player counts); a login past it is refused with "The server is full". 0 is no limit. Default 0.
-    max_players: 0  # Integer
 ```
 
 <a id="map"></a>
@@ -441,7 +443,7 @@ Measure:
     public: null  # Boolean
     # Visibility threshold. Measure only visible when value >= reveal. 0 = always visible.
     reveal: null  # Integer
-    # Short words that sort this entry into categories in the resources view, e.g. [gear, head] or [material, ore]. The view shows one filter chip per tag. Optional.
+    # Short words that sort this entry into categories in the resources view, e.g. [gear, head] or [material, ore]. The view's tag filter steps through them one at a time. Optional.
     tags: []  # Array[String]
 ```
 
@@ -555,6 +557,28 @@ Particle:
     texture: null  # String
 ```
 
+<a id="quest"></a>
+## Quest
+
+Quest Entity A quest in the player's Quests page (ticket 275). Its state is one Resource the campaign already sets: 0 means not started (not listed); the Step with the highest `value` at or below the resource's value is the current one; a Step with `done: true` moves the quest to Completed. No actions of its own.
+
+```yaml
+Quest:
+  exampleQuest:
+    # A line about the quest, shown under its name.
+    description: null  # String
+    # Image shown beside the quest in the list.
+    icon: null  # String
+    # The quest's name in the Quests page and the tracker.
+    name: null  # String
+    # Where the quest sits in the lists (lowest first; then by name). Default 0.
+    order: 0  # Integer
+    # Resource holding the quest's progress on the player (0 = not started).
+    resource: ''  # Resource
+    # The quest's steps, each shown while the resource is at or past its value.
+    steps: null  # Array[Step]
+```
+
 <a id="resource"></a>
 ## Resource
 
@@ -563,11 +587,11 @@ Resource Entity A trackable numeric value associated with an actor (health, mana
 ```yaml
 Resource:
   exampleResource:
-    # On target and focus plates, draw this resource as a thin bar (its icon, a line from min to max, and the value) instead of a tile, when it is one of the actor's public resources and has a real maximum. Default false.
+    # Ticket 355: on target and focus plates, draw this resource as a thin bar (its icon, a line from min to max, and the value) instead of a tile, when it is one of the actor's public resources and has a real maximum. Default false: the engine knows nothing of health; a campaign picks which resources read best as bars.
     bar: null  # Boolean
     # The bar's colour, a hex code or colour name (optional; default a neutral grey-blue).
     bar_color: null  # String
-    # The item's colour, a hex code or colour name (optional), e.g. to show its quality. Its tile gets a border in this colour, and its name is shown in it: tooltips, the resources menu, the menu it opens and the character page's description.
+    # The item's colour, a hex code or colour name (optional), e.g. to show its quality. Its tile gets a border in this colour, and its name is shown in it: tooltips, the resources menu, the menu it opens and the character page. (Ticket 408.)
     color: null  # String
     # If true, changes to this resource float up as numbers over the actor (combat text) for its own player, the player who caused the change, and players targeting or focusing the actor. Default false.
     combat_text: null  # Boolean
@@ -593,7 +617,7 @@ Resource:
     name: null  # String
     # Visibility threshold. Resource only visible when value >= reveal. 0 = always visible.
     reveal: null  # Integer
-    # Short words that sort this entry into categories in the resources view, e.g. [gear, head] or [material, ore]. The view shows one filter chip per tag. Optional.
+    # Short words that sort this entry into categories in the resources view, e.g. [gear, head] or [material, ore]. The view's tag filter steps through them one at a time. Optional.
     tags: []  # Array[String]
 ```
 
@@ -610,55 +634,9 @@ Sheet:
     # The page's title.
     name: null  # String
     # Equipment cells, each at its own column and row.
-    slots: []  # Array[Slot]
+    slots: null  # Array[Slot]
     # Summary lines, each at its own column and row.
-    stats: []  # Array[Stat]
-```
-
-<a id="slot"></a>
-## Slot
-
-Slot Entity One equipment cell on a Character page (ticket 282). It shows the first of its `worn` Resources that is above 0 (that Resource's icon and name); empty, it shows its own icon and name. Picking it lists the `choices` the player owns (above 0); each opens that Resource's own menu (Equip, Unequip, Drop: whatever the campaign gave it).
-
-```yaml
-Slot:
-  exampleSlot:
-    # Item Resources that fit this slot; those the player owns are listed when the slot is picked.
-    choices: []  # Array[Resource]
-    # Column on the page's grid, from 0 at the left.
-    column: 0  # Integer
-    # Image shown while the slot is empty.
-    icon: null  # String
-    # The slot's name, shown while it is empty ("Main hand").
-    name: null  # String
-    # If true, `worn` and `choices` are pairs by position: `worn[i]` is above 0 while `choices[i]` is worn. The page then marks the worn item in the list of choices. Both lists must then be the same length (ticket 298).
-    paired: false  # Boolean
-    # Row on the page's grid, from 0 at the bottom.
-    row: 0  # Integer
-    # Resources that mean "something is worn here" (e.g. one `<item>_equipped` flag per item); the first above 0 shows.
-    worn: []  # Array[Resource]
-```
-
-<a id="stat"></a>
-## Stat
-
-Stat Entity One summary line on a Character page (ticket 282): a name and a value read from the player.
-
-```yaml
-Stat:
-  exampleStat:
-    # Column of the stats grid, from 0 at the left.
-    column: 0  # Integer
-    # What the line explains, shown when it is hovered.
-    description: null  # String
-    # Image beside the label.
-    icon: null  # String
-    # The line's label ("Strength").
-    name: null  # String
-    # Row of the stats grid, from 0 at the top.
-    row: 0  # Integer
-    # The value: a dice expression over the player's resources and measures, e.g. "$core_strength_measure".
-    value: ''  # String
+    stats: null  # Array[Stat]
 ```
 
 <a id="skill"></a>
@@ -671,25 +649,25 @@ Skill:
   exampleSkill:
     # Maximum charge value for charging skills. 0 = no charging. Default 0.
     charge: 0  # Integer
-    # Description text displayed in UI tooltips. Default empty. {{$key}} shows the reader's values; {{dice: <dice>}} shows it as dice plus one number ("1d6+16") and {{range: <dice>}} the lowest and highest result ("17–22") (ticket 288).
+    # Description text displayed in UI tooltips. Default empty.
     description: ''  # String
     # Action triggered when skill button is released.
     end: null  # Action
-    # A Condition on the player (caller and target) that holds when the skill can be cast now (its cost, its cooldown). While it fails, the skill's hotbar slot is greyed (ticket 289). Optional.
-    ready: null  # Condition
-    # A Condition with the player as caller and the current target as target that holds when the target is close enough. While a target is held and it fails, the slot is darkened too (ticket 289). Optional.
-    in_range: null  # Condition
     # Icon path for UI display in skill bar.
     icon: null  # String
-    # A Condition on the player (caller and target) that holds while the skill can be used at all (a level, a talent). While it fails the skill is locked: listed in the Skills menu, greyed, with `locked` as the reason; it can't be cast or put on the bar. When it starts to hold in play, the engine puts the skill on the first empty key, else on a key holding a locked skill (ticket 339). Optional.
+    # Ticket 339: a Condition on the player (caller and target) that holds while the skill can be used at all (a level, a talent). While it fails the skill is locked: known, shown greyed with `locked`, but it can't be cast or put on the bar. Optional: no Condition, never locked.
     if: null  # Condition
-    # Why the skill is locked, shown while its `if` fails (for example "Level 4"). Default "Not yet".
+    # Ticket 289: a Condition with the player as caller and the current target as target that holds when the target is close enough. While a target is held and it fails, the slot is darkened too. Optional.
+    in_range: null  # Condition
+    # Ticket 339: why the skill is locked, shown while its `if` fails (for example "Level 4"). Default "Not yet".
     locked: Not yet  # String
     # Human-readable name displayed in UI.
     name: null  # String
+    # Ticket 289: a Condition on the player (caller and target) that holds when the skill can be cast now (its cost, its cooldown). While it fails, the skill's hotbar slot is greyed. Optional.
+    ready: null  # Condition
     # Action triggered when skill button is pressed.
     start: null  # Action
-    # Short strings the Skills menu filters by, one tag at a time (for example [attack, fire]), as Resource tags. Optional.
+    # Ticket 342: short strings the Skills menu filters by (for example [attack, fire]), as Resource tags. Default none.
     tags: []  # Array[String]
 ```
 
@@ -705,6 +683,30 @@ Skin:
     masks: null  # Array[Mask]
     # Display name for this skin.
     title: null  # String
+```
+
+<a id="slot"></a>
+## Slot
+
+Slot Entity One equipment cell on a Character page (ticket 282). It shows the first of its `worn` Resources that is above 0 (that Resource's icon and name); empty, it shows its own icon and name. Picking it lists the `choices` the player owns (above 0); each opens that Resource's own menu (Equip, Unequip, Drop: whatever the campaign gave it).
+
+```yaml
+Slot:
+  exampleSlot:
+    # Item Resources that fit this slot; those the player owns are listed when the slot is picked.
+    choices: null  # Array[Resource]
+    # Column on the page's grid, from 0 at the left.
+    column: 0  # Integer
+    # Image shown while the slot is empty.
+    icon: null  # String
+    # The slot's name, shown while it is empty ("Main hand").
+    name: null  # String
+    # If true, `worn` and `choices` are pairs by position: `worn[i]` is above 0 while `choices[i]` is worn. The page then marks the worn item in the list of choices. Both lists must then be the same length (ticket 298).
+    paired: false  # Boolean
+    # Row on the page's grid, from 0 at the bottom.
+    row: 0  # Integer
+    # Resources that mean "something is worn here" (e.g. one `<item>_equipped` flag per item); the first above 0 shows.
+    worn: null  # Array[Resource]
 ```
 
 <a id="sound"></a>
@@ -745,60 +747,26 @@ Sprite:
     texture: null  # String
 ```
 
-<a id="strategy"></a>
-## Strategy
+<a id="stat"></a>
+## Stat
 
-Strategy Entity AI behavior strategy defining goal-based decision making.
-
-```yaml
-Strategy:
-  exampleStrategy:
-    # Behavior entities evaluated to determine AI actions.
-    behaviors: null  # Array[Behavior]
-```
-
-<a id="surface"></a>
-## Surface
-
-Surface Entity The kind of ground a Tile is: snow, bog, road, lamplight. Named by Tile.surface. An actor standing on it moves at its pace, hears its footsteps while it walks or runs, and has its on_enter and on_exit actions run on it. Where layers stack, the topmost tile with a surface wins. Flying actors stand on no surface. See the recipe [Ground that changes pace and footsteps](/recipes/ground-surfaces.html).
+Stat Entity One summary line on a Character page (ticket 282): a name and a value read from the player.
 
 ```yaml
-Surface:
-  exampleSurface:
-    # Display name of the ground (optional).
-    name: null  # String
-    # Reference to an Action entity run each time an actor steps onto this ground (caller = target = the actor, like a Trigger). Runs on the host.
-    on_enter: null  # Action
-    # Reference to an Action entity run each time an actor steps off this ground, before the next ground's on_enter (caller = target = the actor). Taking off into flight counts as stepping off. Runs on the host.
-    on_exit: null  # Action
-    # Reference to a Sound entity: the footsteps while the actor plays its run clip here, in place of that clip's own sound. Absent = the clip's sound.
-    run_sound: null  # Sound
-    # Pace on this ground, multiplied into the actor's speed (0.5 = half pace, 1.5 = half again). Default 1.0. It never changes the actor's own speed, so speed actions, slows and roots stack with it. Must be above 0 (at least 0.01).
-    speed: 1.0  # Float
-    # Reference to a Sound entity: the footsteps while the actor plays its walk clip here, in place of that clip's own sound. Absent = the clip's sound.
-    walk_sound: null  # Sound
-```
-
-<a id="quest"></a>
-## Quest
-
-Quest Entity A quest in the player's Quests page (ticket 275). Its state is one Resource the campaign already sets: 0 means not started (not listed); the Step with the highest `value` at or below the resource's value is the current one; a Step with `done: true` moves the quest to Completed. No actions of its own.
-
-```yaml
-Quest:
-  exampleQuest:
-    # A line about the quest, shown under its name.
+Stat:
+  exampleStat:
+    # Column of the stats grid, from 0 at the left.
+    column: 0  # Integer
+    # What the line explains, shown when it is hovered.
     description: null  # String
-    # Image shown beside the quest in the list.
+    # Image beside the label.
     icon: null  # String
-    # The quest's name in the Quests page and the tracker.
+    # The line's label ("Strength").
     name: null  # String
-    # Where the quest sits in the lists (lowest first; then by name). Default 0.
-    order: 0  # Integer
-    # Resource holding the quest's progress on the player (0 = not started).
-    resource: ''  # Resource
-    # The quest's steps, each shown while the resource is at or past its value.
-    steps: []  # Array[Step]
+    # Row of the stats grid, from 0 at the top.
+    row: 0  # Integer
+    # The value: a dice expression over the player's resources and measures, e.g. "$core_strength_measure".
+    value: ''  # String
 ```
 
 <a id="step"></a>
@@ -815,6 +783,40 @@ Step:
     text: ''  # String
     # The quest resource's value from which this step is the current one.
     value: 0  # Integer
+```
+
+<a id="strategy"></a>
+## Strategy
+
+Strategy Entity AI behavior strategy defining goal-based decision making.
+
+```yaml
+Strategy:
+  exampleStrategy:
+    # Behavior entities evaluated to determine AI actions.
+    behaviors: null  # Array[Behavior]
+```
+
+<a id="surface"></a>
+## Surface
+
+Surface Entity The kind of ground a Tile is: snow, bog, road, lamplight. Named by Tile.surface. An actor standing on it moves at its pace, hears its footsteps while it walks or runs, and has its on_enter and on_exit actions run on it. Where layers stack, the topmost tile with a surface wins. Flying actors stand on no surface.
+
+```yaml
+Surface:
+  exampleSurface:
+    # Display name of the ground (optional).
+    name: null  # String
+    # Reference to an Action entity run each time an actor steps onto this ground (caller = target = the actor, like a Trigger). Runs on the host.
+    on_enter: null  # Action
+    # Reference to an Action entity run each time an actor steps off this ground, before the next ground's on_enter (caller = target = the actor). Taking off into flight counts as stepping off. Runs on the host.
+    on_exit: null  # Action
+    # Reference to a Sound entity: the footsteps while the actor plays its run clip here, in place of that clip's own sound. Absent = the clip's sound.
+    run_sound: null  # Sound
+    # Pace on this ground, multiplied into the actor's speed (0.5 = half pace, 1.5 = half again). Default 1.0. It never changes the actor's own speed, so speed actions, slows and roots stack with it. Must be above 0.
+    speed: 1.0  # Float
+    # Reference to a Sound entity: the footsteps while the actor plays its walk clip here, in place of that clip's own sound. Absent = the clip's sound.
+    walk_sound: null  # Sound
 ```
 
 <a id="talent"></a>
@@ -842,7 +844,7 @@ Talent:
     # Action run on the player (caller and target) after each rank is learned, e.g. set_skill_self to grant a skill.
     on_learn: null  # Action
     # Talents that need at least one rank before this one opens; the menu draws a line from each to this one.
-    requires: []  # Array[Talent]
+    requires: null  # Array[Talent]
     # Resource holding this talent's rank (0 = not learned). Give it min 0 and a max of at least `max`.
     resource: ''  # Resource
     # Row in the tree's grid, from 0 at the bottom.
@@ -871,6 +873,8 @@ Tile:
     obstacle: null  # Face
     # Y-sort origin offset for rendering layering.
     origin: null  # Integer
+    # If true and the tile is on a y-sorted layer, it fades to half on a player's screen while it stands in front of that player's own character and hides it, and back when it stops.
+    see_through: null  # Boolean
     # Reference to a Surface entity: the kind of ground this tile is (its pace, footsteps and enter/exit actions). Absent = plain ground.
     surface: null  # Surface
     # Symbol identifier for this tile type.
@@ -918,7 +922,7 @@ Timer:
     # Action entity to execute at intervals or completion.
     action: null  # Action
     # Seconds between runs (dice expression, required). It is rolled again after each run and that gap is used for the next one. Shortest gap 0.05 s: an interval that rolls 0 ticks that often.
-    interval: null  # Dice
+    interval: ''  # Dice
     # How many times the action runs before the Timer stops: a count of ticks, not seconds (dice expression, rolled once when the Timer starts). 0 or empty runs for ever.
     total: null  # Dice
 ```
@@ -940,7 +944,7 @@ Tree:
     # Resource holding the points this tree spends: the campaign grants them (e.g. a Trigger on level-up).
     points: ''  # Resource
     # The talents in this tree.
-    talents: []  # Array[Talent]
+    talents: null  # Array[Talent]
 ```
 
 <a id="trigger"></a>

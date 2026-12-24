@@ -12,12 +12,16 @@ Executes action on every actor in an area centred on the caller's target (the ca
 Action:
   exampleAction:
     do: area_of_effect_at_aim
-    parameters: [p_action, p_radius, p_range, p_actor]
+    parameters: [p_action, p_actor, p_radius, p_range]
 Parameter:
   p_action:
     # KeyRef to Action entity to execute on each affected actor (required)
     key: action
     value:  # Action
+  p_actor:
+    # KeyRef to Actor entity spawned at the centre first, to show where it lands, e.g. a burst that despawns itself (optional)
+    key: actor
+    value:  # Actor
   p_radius:
     # Radius in isometric pixels: hits every actor whose centre is within it, r px sideways and r/2 px up or down on screen (required)
     key: radius
@@ -26,10 +30,6 @@ Parameter:
     # The farthest the centre may land, in isometric pixels (required)
     key: range
     value:  # Dice
-  p_actor:
-    # KeyRef to Actor entity spawned at the centre first, to show where it lands, e.g. a burst that despawns itself (optional)
-    key: actor
-    value:  # Actor
 ```
 
 <a id="area_of_effect_at_self"></a>
@@ -270,7 +270,7 @@ Parameter:
 <a id="clear_overlays"></a>
 ## clear_overlays
 
-No parameters required. Hides every foreground effect, on the same screens show_overlay reaches.
+No parameters required Hides every foreground effect, on the same screens show_overlay reaches.
 
 ```yaml
 Action:
@@ -318,7 +318,7 @@ Action:
 <a id="control_target"></a>
 ## control_target
 
-The caller (a player) steers the target for `duration` seconds: the camera follows the target, the player's right-click, Interact flag and WASD / stick move it, a target the player picks becomes its target, and right-click on another actor starts the target's auto_interact on it (or walks up to it). The player's own body stands still, the target's Strategy waits, and the fog lifts around the target on the player's screen. It ends when the time runs out, when either actor leaves the world or the map (a death by change of form counts), or with release_control_self. Nothing happens when the caller is not a player, the target is a player or the caller, the target is on another map, or another player already controls it; any other rule (only your own pet, only a weakened enemy) goes in the action's `if`. Casting it again on the same target renews the time; on another target, control moves there. The built-in measures `$controlling` (on the player) and `$controlled` (on the target) are 1 meanwhile.
+The caller (a player) steers the target for that long: the camera follows the target, the player's right-click, Interact flag and WASD / stick move it, a target the player picks becomes its target, and right-click on another actor starts the target's auto_interact on it (or walks up to it). The player's own body stands still, the target's Strategy waits, and the fog lifts around the target on the player's screen. It ends when the time runs out, when either actor leaves the world or the map (a death by change of form counts), or with release_control_self. Nothing happens when the caller is not a player, the target is a player or the caller, the target is on another map, or another player already controls it; any other rule (only your own pet, only a weakened enemy) goes in the action's `if`. Casting it again on the same target renews the time; on another target, control moves there. The built-in measures $controlling (on the player) and $controlled (on the target) are 1 meanwhile.
 
 ```yaml
 Action:
@@ -327,7 +327,7 @@ Action:
     parameters: [p_duration]
 Parameter:
   p_duration:
-    # Seconds the control lasts (required)
+    # seconds the control lasts (required)
     key: duration
     value:  # Dice
 ```
@@ -626,34 +626,7 @@ No parameters. Walks the caller back to where it spawned: its Deployment's locat
 Action:
   exampleAction:
     do: move_home_self
-```
-
-<a id="start_auto_interact"></a>
-## start_auto_interact
-
-The caller starts auto-interacting with the target: it walks into its Actor's auto_interact_range and repeats its auto_interact skill every auto_interact_interval seconds until the target changes, is gone, leaves, or the caller moves by hand. Typically an actor's on_interact (right-click it to keep acting on it: an enemy to fight, a crop to tend), or a `reaction` (fight back). Needs an Actor.auto_interact. See the [Auto-attack recipe](/recipes/auto-attack.html).
-
-```yaml
-Action:
-  exampleAction:
-    do: start_auto_interact
-    parameters: [p_chase]
-Parameter:
-  p_chase:
-    # "false": never walk after the target; repeat only while it is within reach, and stop once it isn't (optional; default true)
-    key: chase
-    value:  # true | false
-```
-
-<a id="stop_auto_interact_self"></a>
-## stop_auto_interact_self
-
-No parameters. The caller stops auto-interacting.
-
-```yaml
-Action:
-  exampleAction:
-    do: stop_auto_interact_self
+    parameters: []
 ```
 
 <a id="move_to_self_radial"></a>
@@ -744,6 +717,18 @@ Parameter:
     value:  # Menu
 ```
 
+<a id="open_options"></a>
+## open_options
+
+No parameters required Opens the options/settings menu. Currently a placeholder.
+
+```yaml
+Action:
+  exampleAction:
+    do: open_options
+    parameters: []
+```
+
 <a id="open_waypoints"></a>
 ## open_waypoints
 
@@ -756,21 +741,9 @@ Action:
     parameters: [p_from]
 Parameter:
   p_from:
-    # "waypoint" (travel only while standing at a found waypoint) or "anywhere" (a portable waypoint) (optional; default waypoint)
+    # choice (optional)
     key: from
-    value: anywhere
-```
-
-<a id="open_options"></a>
-## open_options
-
-No parameters required Opens the options/settings menu. Currently a placeholder.
-
-```yaml
-Action:
-  exampleAction:
-    do: open_options
-    parameters: []
+    value:  # waypoint | anywhere
 ```
 
 <a id="play_keyframe_self"></a>
@@ -1204,7 +1177,7 @@ Shoots a projectile toward the caller's target (the cast's target, else the one 
 Action:
   exampleAction:
     do: shoot_projectile
-    parameters: [p_action, p_actor, p_range, p_group, p_pierce, p_speed, p_width]
+    parameters: [p_action, p_actor, p_group, p_pierce, p_range, p_speed, p_width]
 Parameter:
   p_action:
     # KeyRef to Action entity run on each actor hit, with the caller as caller and the actor hit as target (required)
@@ -1214,10 +1187,6 @@ Parameter:
     # KeyRef to Actor entity: how the projectile looks. It is spawned at the caller and moved by the engine; give it no Strategy (required)
     key: actor
     value:  # Actor
-  p_range:
-    # How far it flies, in isometric pixels (required)
-    key: range
-    value:  # Dice
   p_group:
     # KeyRef to Group entity: only its members are hit (optional; default every targetable actor)
     key: group
@@ -1226,6 +1195,10 @@ Parameter:
     # true: it goes on through what it hits, hitting each actor once; false (default): the first hit ends it
     key: pierce
     value:  # true | false
+  p_range:
+    # How far it flies, in isometric pixels (required)
+    key: range
+    value:  # Dice
   p_speed:
     # Isometric pixels a second (default 600)
     key: speed
@@ -1251,7 +1224,7 @@ Action:
 <a id="show_overlay"></a>
 ## show_overlay
 
-Shows a full-screen foreground effect (rain/fire/fog) between the world and the UI: on the caller's player's screen (or the target's player's when the caller isn't a player); when neither is a player, on every player's screen. Effects stack: each Overlay is its own layer, the one shown last on top. Showing one that is already shown restarts it.
+Shows a full-screen foreground effect (rain/fire/fog) between the world and the UI: on the caller's player's screen (or the target's player's when the caller isn't a player); when neither is a player, on every player's screen.
 
 ```yaml
 Action:
@@ -1347,6 +1320,35 @@ Parameter:
     # Angle in degrees (0-360) relative to caller's heading (required)
     key: radial
     value:  # Dice
+```
+
+<a id="start_auto_interact"></a>
+## start_auto_interact
+
+The caller starts auto-interacting with the target: it walks into its Actor's auto_interact_range and repeats its auto_interact skill every auto_interact_interval seconds until the target changes, is gone, leaves, or the caller moves by hand. Typically an actor's on_interact (right-click it to keep acting on it: an enemy to fight, a crop to tend). Needs an Actor.auto_interact. Optional `chase` ("true" or "false", default "true"; ticket 302): with "false" the caller never walks after the target; it repeats only while the target is within reach and stops once it isn't (e.g. fighting back from a reaction without chasing anyone).
+
+```yaml
+Action:
+  exampleAction:
+    do: start_auto_interact
+    parameters: [p_chase]
+Parameter:
+  p_chase:
+    # choice (optional)
+    key: chase
+    value:  # true | false
+```
+
+<a id="stop_auto_interact_self"></a>
+## stop_auto_interact_self
+
+No parameters. The caller stops auto-interacting.
+
+```yaml
+Action:
+  exampleAction:
+    do: stop_auto_interact_self
+    parameters: []
 ```
 
 <a id="swap_positions"></a>
@@ -1526,7 +1528,7 @@ Parameter:
 <a id="teleport"></a>
 ## teleport
 
-Teleports caller forward in current heading by specified distance.
+Teleports caller forward in current heading direction by specified distance.
 
 ```yaml
 Action:

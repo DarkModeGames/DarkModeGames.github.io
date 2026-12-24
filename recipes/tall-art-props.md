@@ -4,9 +4,10 @@
 and nothing stops them walking through the trunk.
 
 **Pattern.** Tiles are for flat ground. Anything tall is an **actor**, so it is depth-sorted with the characters:
-a static actor with `targetable: false`, so it is never picked by clicks, Tab or monsters. Actors don't block each
-other, so put a **ghost obstacle tile** under the trunk. It blocks movement but stays invisible and doesn't block
-sight.
+a static actor with `targetable: false`, so it is never picked by clicks, Tab or monsters, and `see_through: true`,
+so it fades to half while it stands in front of your own character, and you can still see yourself behind it.
+Actors don't block each other, so put a **ghost obstacle tile** under the trunk. It blocks movement but stays
+invisible and doesn't block sight.
 
 ```yaml
 Face:
@@ -37,6 +38,7 @@ Actor:
     name: Oak
     sprite: oakTreeSprite
     targetable: false
+    see_through: true
     base: 8
     salience: 260
 
@@ -60,6 +62,8 @@ In the layer grid, write `t` in the cell under the trunk instead of `g`.
 - Give props a `salience`. It is how far away they can be seen, so with too small a value the prop pops in late.
 - Depth sorting uses one point per actor (its feet). Split a long wall into short pieces, one actor each, so the
   player sorts correctly against every piece.
+- `see_through` fades the tree only on the screen of the player it hides, and only while it hides them. Other
+  players still see it solid. Tiles on a y-sorted layer take `see_through: true` too.
 - Ghost tiles under walls stop walking; an `obstacle` face without `ghost` would also block line of sight.
 - Area effects still reach `targetable: false` actors. Filter area effects by tags (see
   [Tags and area filters](/recipes/tags-and-area-filters.html)).

@@ -196,14 +196,16 @@ exactly as it does from the inventory. A <code>Stat</code> is a label and a dice
 <li>Two ring slots can list the same rings; give each ring its own <code>_equipped</code> flag per slot if both can be worn.</li>
 <li>With <code>paired: true</code>, list <code>worn</code> and <code>choices</code> in the same order (one flag per item, same position). Validation
   rejects a paired slot whose lists differ in length. The list of choices then marks the worn item with a gold
-  border, and its tooltip says "Equipped". Without <code>paired</code>, nothing in the list is marked.</li>
-<li>Resting the mouse on a slot or on an item in its list shows that item's name and description.</li>
+  border, and its description says "Equipped". Without <code>paired</code>, nothing in the list is marked.</li>
+<li>The chosen slot or item (resting the mouse on one chooses it) is described at the foot of the page: its name, in
+  its <code>color</code> if it has one, its description, and "Equipped", "Empty" or how many you carry. That area is as tall as
+  the longest description, so keep item descriptions short.</li>
 </ul>
     </main>
 
     <footer class="site-footer">
         <div class="bar">
-            <span>Isometry v1.526 &middot; &copy; Dark Mode Games</span>
+            <span>Isometry v1.530 &middot; &copy; Dark Mode Games</span>
             <span class="links">
                 <a href="/updates/">Updates</a>
                 <a href="/about/">About</a>

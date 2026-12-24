@@ -83,9 +83,9 @@ Each [Tile](/reference/entities.html#tile) field controls one thing:
 
 > Tip: A tile defaults to neither walkable nor solid (both references absent). A floor tile you want actors to cross needs `navigation` pointing at a walkable `Face`, as `grass` shows. Reuse one `Face` entity (like `roof`) across many tiles.
 
-> Note: A map's walkable ground is exactly where players can go. Moving with the keys or a stick stops at the edge of the walkable tiles, just as a click does, so a gap with no wall and no walkable tiles stops them too. Fliers are the exception: they fly over walls and water.
+> Note: A map's walkable ground is exactly where players can go. Moving with the keys or a stick stops at the edge of the walkable tiles, just as a click does, so a gap with no wall and no walkable tiles stops them too. Fliers are the exception: they fly over walls and water. If something leaves a walking actor off the walkable ground (a push, a spawn point inside a wall, a teleport into a corner), it is put back on the nearest walkable ground after about a second, players and non-player characters alike.
 
-Two more Tile fields exist for special cases. `origin` adjusts what draws in front, and `ghost` makes a tile invisible while it still blocks movement. Leave both off unless you have a specific need; the example uses neither.
+Three more Tile fields exist for special cases. `origin` adjusts what draws in front, `ghost` makes a tile invisible while it still blocks movement, and `see_through` fades a tall tile to half while it stands in front of your own character (on a y-sorted layer). Leave them off unless you have a specific need; the example uses none of them.
 
 > Warning: Do not set `ghost` on your main floor tiles. A ghost tile is never drawn, so a ghosted floor leaves the terrain invisible.
 
