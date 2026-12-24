@@ -7,7 +7,7 @@ Release notes for Isometry, newest first.
 
 ## v1.534 — Fix: characters moved away just after a big map loads
 
-Campaigns, saves and servers from 1.530 work as before.
+Campaigns, saves and servers from 1.533 work as before.
 
 - **Characters stay put while a big map loads.** In 1.533, for a moment after a map with a lot of walkable ground
   loaded, the new rescue for stuck characters could move characters, players included, to the map's corner, and
