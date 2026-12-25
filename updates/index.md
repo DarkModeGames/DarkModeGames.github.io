@@ -5,6 +5,15 @@ Release notes for Isometry, newest first.
 > Adding a release: copy the most recent `## vX.Y — date` block to the top and fill in
 > grouped bullets in plain language.
 
+## v1.537 — Fix: letting go of a button no longer ends a skill you never started
+
+Campaigns, saves and servers from 1.536 work as before.
+
+- **Fixed: skills firing when you let go of a button.** A skill on a combo (on a gamepad, LT+Y and the like) ran its
+  release action whenever any one of the combo's buttons was let go, even if the combo was never pressed: letting go
+  of Y alone counted as letting go of LT+Y. A skill that does something on release (an aimed shot, say) fired on a
+  plain Y press. Now a combo only counts as released after it was actually held.
+
 ## v1.536 — Fix: a face button alone acting like the trigger combo
 
 Campaigns, saves and servers from 1.535 work as before.
